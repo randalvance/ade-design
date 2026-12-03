@@ -1,0 +1,15 @@
+<!-- @dsCard group="Display" height=220 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Empty — preview</title>
+</head>
+<body>
+<div id="root" class="pp-stage"></div>
+<script>
+  var P = window.Primepaw, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h(P.Empty,{icon:'factory',title:'No factories yet',description:'A factory runs a Kanban board of work through Plan, Implement, Review, Test and Merge.'}, h(P.Button,{icon:'plus'},'New factory'))
+  );
+</script>
+</body>
+</html>

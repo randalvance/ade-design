@@ -1,0 +1,17 @@
+<!-- @dsCard group="Factories" height=230 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>KanbanCard — preview</title>
+</head>
+<body>
+<div id="root" class="pp-stage"></div>
+<script>
+  var P = window.Primepaw, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pp-stack',style:{width:268}},
+ h(P.KanbanCard,{title:'Fix flaky checkout e2e test',labels:['bug','ci'],ticket:'#1436',updated:'12m',active:true,agent:{name:'Tester',color:'#eab308'}}),
+ h(P.KanbanCard,{title:'Upgrade to React 19.3',labels:['chore'],ticket:'#1419',updated:'2d',ready:true}))
+  );
+</script>
+</body>
+</html>

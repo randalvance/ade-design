@@ -1,0 +1,15 @@
+<!-- @dsCard group="Forms" height=96 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Switch — preview</title>
+</head>
+<body>
+<div id="root" class="pp-stage"></div>
+<script>
+  var P = window.Primepaw, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pp-stack'}, h('label',{className:'pp-label'}, h(P.Switch,{defaultChecked:true,'aria-label':'Factory on'}), 'Factory running'), h('label',{className:'pp-label'}, h(P.Switch,{'aria-label':'Server'}), 'Docs search'), h('label',{className:'pp-label'}, h(P.Switch,{size:'sm',defaultChecked:true}), 'Small'))
+  );
+</script>
+</body>
+</html>

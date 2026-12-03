@@ -1,0 +1,15 @@
+<!-- @dsCard group="Chat" height=210 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>CodeBlock — preview</title>
+</head>
+<body>
+<div id="root" class="pp-stage pp-stage--col"></div>
+<script>
+  var P = window.Primepaw, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{style:{width:'100%',maxWidth:640}}, h(P.CodeBlock,{language:'ts',showLineNumbers:true,code:"// wait for suggestions, not a fixed timeout\nawait page.fill('#address', '1 Infinite Loop')\nconst list = page.getByRole('listbox')\nawait expect(list).toBeVisible({ timeout: 5000 })"}))
+  );
+</script>
+</body>
+</html>

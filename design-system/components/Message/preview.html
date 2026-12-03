@@ -1,0 +1,18 @@
+<!-- @dsCard group="Chat" height=220 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Message — preview</title>
+</head>
+<body>
+<div id="root" class="pp-stage pp-stage--col"></div>
+<script>
+  var P = window.Primepaw, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pp-stack',style:{gap:24,maxWidth:640,width:'100%'}},
+ h(P.Message,{from:'user'},h('p',null,'Fix the flaky checkout e2e test')),
+ h(P.Message,{from:'assistant',author:h(React.Fragment,null,h(P.AgentAvatar,{name:'Triage',color:'#a855f7',size:'sm'}),'Triage'),actions:[{icon:'copy',label:'Copy'},{icon:'refresh-ccw',label:'Retry'},{icon:'thumbs-up',label:'Good'},{icon:'thumbs-down',label:'Bad'}]},
+  h('p',null,'This is in Storefront Web. The last 20 CI runs show checkout.spec.ts failing 6 times, always on the address autocomplete step. Routing to Tester to reproduce it with a fixed seed.')))
+  );
+</script>
+</body>
+</html>

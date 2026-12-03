@@ -1,0 +1,10 @@
+# Tabs
+
+Switches between views of one thing: Edit and Preview for a skill, or Tools, Environment and mcp.json for a server.
+
+- `default`: a 32px `muted` track with a 3px inset. The active trigger gets the field fill, an `input` border and `shadow-sm` (`background` in Light Modern).
+- `line`: no track. The active trigger gets a 2px `foreground` underline 5px below.
+- Triggers are 14px medium. Inactive triggers are `muted-foreground` (60% `foreground` in Light Modern).
+- Keep it to two to four short, title-case nouns.
+
+Hand-written from `src/components/ui/tabs.tsx`.

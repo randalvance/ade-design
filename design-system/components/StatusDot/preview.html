@@ -1,0 +1,15 @@
+<!-- @dsCard group="Display" height=96 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>StatusDot — preview</title>
+</head>
+<body>
+<div id="root" class="pp-stage"></div>
+<script>
+  var P = window.Primepaw, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pp-stack'}, h('div',{className:'pp-row'}, ['running','needs-input','done','error','idle'].map(function(s){return h('span',{key:s,className:'pp-row',style:{gap:6,marginRight:12}}, h(P.StatusDot,{status:s}), h('span',{className:'pp-caption'},s))})), h('div',{className:'pp-row'}, ['connected','disconnected','error'].map(function(s){return h('span',{key:s,className:'pp-row',style:{gap:6,marginRight:12}}, h(P.StatusDot,{status:s,label:s==='error'?'Error':undefined}), h('span',{className:'pp-caption'},'MCP '+s))})))
+  );
+</script>
+</body>
+</html>

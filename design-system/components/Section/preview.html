@@ -1,0 +1,15 @@
+<!-- @dsCard group="Display" height=200 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Section — preview</title>
+</head>
+<body>
+<div id="root" class="pp-stage"></div>
+<script>
+  var P = window.Primepaw, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{style:{width:460}}, h(P.Section,{title:'Instructions',description:'Added to every request in this workspace.',action:h(P.Button,{size:'sm',variant:'ghost'},'Reset')}, h(P.Textarea,{defaultValue:'Use pnpm. Keep migrations reversible.'})))
+  );
+</script>
+</body>
+</html>

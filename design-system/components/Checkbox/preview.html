@@ -1,0 +1,15 @@
+<!-- @dsCard group="Forms" height=120 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Checkbox — preview</title>
+</head>
+<body>
+<div id="root" class="pp-stage"></div>
+<script>
+  var P = window.Primepaw, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pp-stack'}, ['GitHub','Postgres','Sentry'].map(function(n,i){return h('label',{key:n,className:'pp-label',style:{fontWeight:400}}, h(P.Checkbox,{defaultChecked:i!==1}), n)}), h('label',{className:'pp-label',style:{fontWeight:400}}, h(P.Checkbox,{disabled:true}), 'AWS (needs credentials)'))
+  );
+</script>
+</body>
+</html>

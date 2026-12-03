@@ -1,0 +1,15 @@
+<!-- @dsCard group="Display" height=64 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Spinner — preview</title>
+</head>
+<body>
+<div id="root" class="pp-stage"></div>
+<script>
+  var P = window.Primepaw, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pp-row'}, h(P.Spinner,null), h('span',{className:'pp-caption'},'Connecting to Sentry…'), h(P.Button,{disabled:true,variant:'outline'},h(P.Spinner,null),'Saving'))
+  );
+</script>
+</body>
+</html>

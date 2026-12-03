@@ -1,0 +1,15 @@
+<!-- @dsCard group="Overlays" height=250 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>DropdownMenu — preview</title>
+</head>
+<body>
+<div id="root" class="pp-stage"></div>
+<script>
+  var P = window.Primepaw, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h(P.DropdownMenu,{width:220,trigger:h(P.Button,{variant:'ghost',size:'icon-sm','aria-label':'Thread actions','aria-expanded':'true','aria-haspopup':'menu'},h(P.Icon,{name:'ellipsis'})),items:[{heading:true,label:'Thread'},{icon:'refresh-ccw',label:'Rerun',focus:true},{icon:'copy',label:'Copy link',shortcut:'⌘C'},{icon:'folder',label:'Move to workspace'},'-',{icon:'x',label:'Delete thread',destructive:true}]})
+  );
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!-- @dsCard group="Forms" height=150 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Input — preview</title>
+</head>
+<body>
+<div id="root" class="pp-stage"></div>
+<script>
+  var P = window.Primepaw, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pp-stack',style:{width:320}},
+ h(P.FieldLabel,{htmlFor:'n'},'Name'), h(P.Input,{id:'n',defaultValue:'Orders API'}),
+ h(P.Input,{placeholder:'Search threads…'}),
+ h(P.Input,{defaultValue:'npx -y @modelcontextprotocol/server-github','aria-invalid':'true'}))
+  );
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!-- @dsCard group="Chat" height=250 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>PromptInput — preview</title>
+</head>
+<body>
+<div id="root" class="pp-stage pp-stage--col"></div>
+<script>
+  var P = window.Primepaw, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pp-stack',style:{gap:16,width:'100%',maxWidth:672}}, h(P.PromptInput,null), h(P.PromptInput,{listening:true}))
+  );
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<!-- @dsCard group="Forms" height=120 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Tabs — preview</title>
+</head>
+<body>
+<div id="root" class="pp-stage"></div>
+<script>
+  var P = window.Primepaw, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pp-stack',style:{gap:16}}, h(P.Tabs,{tabs:[{value:'edit',label:'Edit'},{value:'preview',label:'Preview'}]}), h(P.Tabs,{variant:'line',tabs:[{value:'tools',label:'Tools',icon:'wrench'},{value:'env',label:'Environment'},{value:'json',label:'mcp.json',icon:'code'}]}))
+  );
+</script>
+</body>
+</html>

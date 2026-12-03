@@ -1,0 +1,15 @@
+<!-- @dsCard group="Forms" height=150 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Textarea — preview</title>
+</head>
+<body>
+<div id="root" class="pp-stage"></div>
+<script>
+  var P = window.Primepaw, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pp-stack',style:{width:420}}, h(P.FieldLabel,{htmlFor:'i'},'Instructions'), h(P.Textarea,{id:'i',defaultValue:'Use pnpm. Run the checkout e2e suite before opening a PR.\nNever touch the payments sandbox keys.'}))
+  );
+</script>
+</body>
+</html>

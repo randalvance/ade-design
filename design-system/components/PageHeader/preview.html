@@ -1,0 +1,15 @@
+<!-- @dsCard group="Navigation" height=120 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>PageHeader — preview</title>
+</head>
+<body>
+<div id="root" class=""></div>
+<script>
+  var P = window.Primepaw, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h('div',{className:'pp-stack',style:{gap:0}}, h(P.PageHeader,{breadcrumb:[{label:'Settings'},{label:'MCP servers',icon:'plug'}],count:8}, h(P.Button,{size:'sm',icon:'plus'},'Add server')), h(P.PageHeader,{title:'Flaky checkout e2e test'}))
+  );
+</script>
+</body>
+</html>

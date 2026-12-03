@@ -31,6 +31,7 @@ The container publishes its port 5173 on the host at `127.0.0.1:5180`. `node_mod
 | `src/data/mock.ts` | Seed workspaces, agents, factories, threads; skill/MCP/model catalogs; canned Triage replies |
 | `src/data/store.tsx` | In-memory store (CRUD per collection) and simulated streaming |
 | `src/themes/` | Theme tokens and registry |
+| `design-system/` | Design system derived from the prototype: `tokens.json`, brand book (`README.md`), fonts, Lucide icons, and a standalone React component bundle (`window.Primepaw`) with a preview per component. Published at [claude.ai/artifact/5H2XcnffC5FCoSaVbk7TEF](https://claude.ai/artifact/5H2XcnffC5FCoSaVbk7TEF) |
 
 ## Concepts
 

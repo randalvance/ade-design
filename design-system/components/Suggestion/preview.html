@@ -1,0 +1,15 @@
+<!-- @dsCard group="Actions" height=72 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Suggestion — preview</title>
+</head>
+<body>
+<div id="root" class="pp-stage"></div>
+<script>
+  var P = window.Primepaw, h = React.createElement;
+  ReactDOM.createRoot(document.getElementById('root')).render(
+h(P.Suggestions,null,['Fix the flaky checkout e2e test','Why is /api/orders slow since Tuesday?','Add dark mode to the settings page'].map(function(s){return h(P.Suggestion,{key:s,suggestion:s})}))
+  );
+</script>
+</body>
+</html>
