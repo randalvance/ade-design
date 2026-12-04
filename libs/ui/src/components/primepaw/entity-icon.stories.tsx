@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { useState } from "react"
+import { expect, screen } from "storybook/test"
 
 import { entityColors, iconNames, type IconName } from "@ui/lib/icons"
 import { EntityIcon, IconPicker } from "@ui/components/primepaw/entity-icon"
@@ -50,4 +51,12 @@ function PickerDemo() {
   return <IconPicker {...value} onChange={setValue} />
 }
 
-export const Picker: StoryObj<typeof IconPicker> = { render: () => <PickerDemo /> }
+export const Picker: StoryObj<typeof IconPicker> = {
+  render: () => <PickerDemo />,
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Change icon" }))
+    const rocket = await screen.findByRole("button", { name: "rocket" })
+    await userEvent.click(rocket)
+    await expect(rocket).toHaveAttribute("aria-pressed", "true")
+  },
+}

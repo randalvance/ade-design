@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { fn } from "storybook/test"
+import { expect, fn } from "storybook/test"
 
 import { Label } from "@ui/components/ui/label"
 import { Switch } from "@ui/components/ui/switch"
@@ -14,7 +14,14 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: Story = {
+  play: async ({ args, canvas, userEvent }) => {
+    const toggle = canvas.getByRole("switch", { name: "Enabled" })
+    await userEvent.click(toggle)
+    await expect(toggle).toBeChecked()
+    await expect(args.onCheckedChange).toHaveBeenCalledWith(true)
+  },
+}
 export const On: Story = { args: { defaultChecked: true } }
 export const Small: Story = { args: { size: "sm", defaultChecked: true } }
 export const Disabled: Story = { args: { disabled: true } }

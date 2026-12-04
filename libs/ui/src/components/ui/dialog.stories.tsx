@@ -1,9 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, screen, waitFor, within } from "storybook/test"
 
 import { Button } from "@ui/components/ui/button"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@ui/components/ui/dialog"
 import { Input } from "@ui/components/ui/input"
 import { Label } from "@ui/components/ui/label"
+import { knownThemeContrast } from "@ui/stories/a11y"
 
 const meta = {
   title: "Primitives/Dialog",
@@ -14,6 +16,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const ConfirmDelete: Story = {
+  parameters: knownThemeContrast,
   render: (args) => (
     <Dialog {...args}>
       <DialogTrigger asChild>
@@ -33,6 +36,15 @@ export const ConfirmDelete: Story = {
       </DialogContent>
     </Dialog>
   ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Delete agent" }))
+    // The dialog renders in a portal, outside the story's canvas.
+    const dialog = await screen.findByRole("dialog", { name: "Delete “Reviewer”?" })
+    // It fades in, so wait for the animation before checking visibility.
+    await waitFor(() => expect(dialog).toBeVisible())
+    await userEvent.click(within(dialog).getByRole("button", { name: "Cancel" }))
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull())
+  },
 }
 
 export const Form: Story = {
@@ -62,6 +74,7 @@ export const Form: Story = {
 }
 
 export const Open: Story = {
+  parameters: knownThemeContrast,
   args: { defaultOpen: true },
   render: ConfirmDelete.render,
 }

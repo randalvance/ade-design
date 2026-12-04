@@ -3,6 +3,7 @@ import { CopyIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-r
 
 import { AgentAvatar } from "@ui/components/primepaw/agent-avatar"
 import { agents } from "@ui/stories/fixtures"
+import { skipA11yRules } from "@ui/stories/a11y"
 import { Message, MessageAction, MessageActions, MessageContent, MessageResponse } from "@ui/components/ai-elements/message"
 
 const meta = {
@@ -48,6 +49,8 @@ await expect(page.frameLocator("#payment").getByText("Visa •••• 4242")).
 Routing to **Coder** in the Storefront workspace.`
 
 export const Assistant: Story = {
+  // Streamdown renders fenced code in a scrollable div without tabindex. Upstream markup.
+  parameters: skipA11yRules("scrollable-region-focusable"),
   render: (args) => (
     <Message {...args}>
       <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">

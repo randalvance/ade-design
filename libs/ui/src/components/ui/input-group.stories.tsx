@@ -31,7 +31,7 @@ export const Secret: Story = {
       <InputGroupAddon>
         <InputGroupText className="font-mono">GITHUB_TOKEN</InputGroupText>
       </InputGroupAddon>
-      <InputGroupInput type="password" defaultValue="ghp_example" className="font-mono" />
+      <InputGroupInput type="password" aria-label="GITHUB_TOKEN value" defaultValue="ghp_example" className="font-mono" />
       <InputGroupAddon align="inline-end">
         <InputGroupButton size="icon-xs" aria-label="Show value">
           <EyeIcon />

@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { CircleDashedIcon, CodeIcon, EyeIcon, FlaskConicalIcon, GitMergeIcon, ListTodoIcon } from "lucide-react"
 import { useState } from "react"
-import { fn } from "storybook/test"
+import { expect, fn, within } from "storybook/test"
 
 import { agents } from "@ui/stories/fixtures"
+import { skipA11yRules } from "@ui/stories/a11y"
 import { KanbanAddCard, KanbanCard, KanbanColumn } from "@ui/components/primepaw/kanban"
 
 const meta = {
@@ -38,7 +39,11 @@ type Story = StoryObj<typeof meta>
 export const Card: Story = {}
 export const Active: Story = { args: { active: true } }
 export const Ready: Story = { args: { ready: true, agent: agents.reviewer, title: "Add pagination to the orders endpoint", labels: ["api"], ticket: "#1436" } }
-export const Dragging: Story = { args: { dragging: true } }
+export const Dragging: Story = {
+  args: { dragging: true },
+  // The card being dragged is faded to 40% on purpose; it's transient, not content to read.
+  parameters: skipA11yRules("color-contrast"),
+}
 export const Minimal: Story = { args: { labels: [], ticket: undefined, agent: undefined, updated: undefined } }
 
 const columns = [
@@ -94,4 +99,11 @@ function BoardDemo() {
 export const Board: StoryObj<typeof KanbanColumn> = {
   parameters: { layout: "fullscreen" },
   render: () => <BoardDemo />,
+  play: async ({ canvas, userEvent }) => {
+    const todo = canvas.getByRole("region", { name: "Todo" })
+    await userEvent.click(within(todo).getByRole("button", { name: "Add card" }))
+    await userEvent.type(within(todo).getByRole("textbox", { name: "Card title" }), "Cache product images{Enter}")
+    await expect(within(todo).getByText("Cache product images")).toBeVisible()
+    await expect(within(todo).getAllByRole("listitem")).toHaveLength(3)
+  },
 }

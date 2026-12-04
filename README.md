@@ -20,7 +20,8 @@ The container publishes its port 5173 on the host at `127.0.0.1:5180`, and Story
 
 ```bash
 devcontainer exec --workspace-folder . pnpm storybook                          # libs/ui Storybook → http://localhost:6006
-devcontainer exec --workspace-folder . pnpm exec nx run-many -t build typecheck oxlint
+devcontainer exec --workspace-folder . pnpm test                                # every Storybook story as a test (Vitest + Playwright, with axe checks)
+devcontainer exec --workspace-folder . pnpm exec nx run-many -t build typecheck oxlint test
 devcontainer exec --workspace-folder . pnpm exec nx show projects
 ```
 

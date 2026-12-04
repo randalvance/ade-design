@@ -11,7 +11,8 @@
     "dev:container": "vite --host 0.0.0.0 --port 5173 --strictPort",
     "storybook": "nx run ui:storybook",
     "build:ui": "nx run ui:build",
-    "build-storybook": "nx run ui:build-storybook"
+    "build-storybook": "nx run ui:build-storybook",
+    "test": "nx run-many -t test"
   },
   "dependencies": {
     "@primepaw/ui": "workspace:*",

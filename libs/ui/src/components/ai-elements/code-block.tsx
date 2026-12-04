@@ -420,7 +420,11 @@ export const CodeBlockContent = ({
   const tokenized = asyncTokens ?? syncTokens;
 
   return (
-    <div className="relative overflow-auto">
+    // Focusable so keyboard users can scroll long lines (axe: scrollable-region-focusable).
+    <div
+      className="relative overflow-auto outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      tabIndex={0}
+    >
       <CodeBlockBody showLineNumbers={showLineNumbers} tokenized={tokenized} />
     </div>
   );
@@ -504,6 +508,7 @@ export const CodeBlockCopyButton = ({
       onClick={copyToClipboard}
       size="icon"
       variant="ghost"
+      aria-label={isCopied ? "Copied" : "Copy code"}
       {...props}
     >
       {children ?? <Icon size={14} />}

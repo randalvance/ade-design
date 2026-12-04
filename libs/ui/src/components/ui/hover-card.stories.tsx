@@ -4,6 +4,7 @@ import { AgentAvatar } from "@ui/components/primepaw/agent-avatar"
 import { agents } from "@ui/stories/fixtures"
 import { Button } from "@ui/components/ui/button"
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@ui/components/ui/hover-card"
+import { knownThemeContrast } from "@ui/stories/a11y"
 
 const meta = {
   title: "Primitives/HoverCard",
@@ -14,6 +15,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const AgentPreview: Story = {
+  parameters: knownThemeContrast,
   render: (args) => (
     <HoverCard openDelay={100} {...args}>
       <HoverCardTrigger asChild>

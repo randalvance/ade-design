@@ -29,9 +29,10 @@
     }
   },
   "include": [
-    "src",
     ".storybook",
-    "vite.config.ts"
+    "src",
+    "vite.config.ts",
+    "vitest.config.ts"
   ],
   "exclude": [
     "dist",

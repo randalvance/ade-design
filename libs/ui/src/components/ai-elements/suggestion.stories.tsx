@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { fn } from "storybook/test"
+import { expect, fn } from "storybook/test"
 
 import { Suggestion, Suggestions } from "@ui/components/ai-elements/suggestion"
 
@@ -12,7 +12,12 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: Story = {
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Review the session token refactor" }))
+    await expect(args.onClick).toHaveBeenCalledWith("Review the session token refactor")
+  },
+}
 
 export const Row: Story = {
   render: (args) => (

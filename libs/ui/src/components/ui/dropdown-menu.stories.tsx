@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { CopyIcon, EllipsisIcon, PencilIcon, Trash2Icon } from "lucide-react"
+import { expect, screen, waitFor, within } from "storybook/test"
 
 import { Button } from "@ui/components/ui/button"
 import {
@@ -58,6 +59,15 @@ export const RowActions: Story = {
       </DropdownMenuContent>
     </DropdownMenu>
   ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Thread actions" }))
+    const menu = await screen.findByRole("menu")
+    // The menu fades in, so wait for the animation before checking visibility.
+    await waitFor(() => expect(within(menu).getByRole("menuitem", { name: /Rename/ })).toBeVisible())
+    await expect(within(menu).getByRole("menuitem", { name: /Delete/ })).toBeVisible()
+    await userEvent.keyboard("{Escape}")
+    await waitFor(() => expect(screen.queryByRole("menu")).toBeNull())
+  },
 }
 
 export const CheckboxAndRadio: Story = {

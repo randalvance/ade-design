@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ArrowUpIcon, PlusIcon, Trash2Icon, UploadIcon } from "lucide-react"
-import { fn } from "storybook/test"
+import { expect, fn } from "storybook/test"
 
 import { Button } from "@ui/components/ui/button"
+import { knownThemeContrast } from "@ui/stories/a11y"
 
 const meta = {
   title: "Primitives/Button",
@@ -25,9 +26,15 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: Story = {
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Add server" }))
+    await expect(args.onClick).toHaveBeenCalledOnce()
+  },
+}
 
 export const Variants: Story = {
+  parameters: knownThemeContrast,
   render: (args) => (
     <div className="flex flex-wrap items-center gap-2">
       <Button {...args}>Create factory</Button>
@@ -68,6 +75,7 @@ export const Sizes: Story = {
 }
 
 export const WithIcon: Story = {
+  parameters: knownThemeContrast,
   render: (args) => (
     <div className="flex flex-wrap items-center gap-2">
       <Button {...args}>
@@ -102,4 +110,9 @@ export const IconOnly: Story = {
   ),
 }
 
-export const Disabled: Story = { args: { disabled: true } }
+export const Disabled: Story = {
+  args: { disabled: true },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("button", { name: "Add server" })).toBeDisabled()
+  },
+}

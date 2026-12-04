@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect } from "storybook/test"
 
 import { StatusDot } from "@ui/components/primepaw/status-dot"
 
@@ -22,7 +23,12 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+export const Default: Story = {
+  play: async ({ canvas }) => {
+    // Without a visible label the dot is an image named by its status.
+    await expect(canvas.getByRole("img", { name: "Running" })).toHaveAttribute("data-status", "running")
+  },
+}
 
 export const Thread: Story = {
   render: () => (

@@ -39,6 +39,18 @@
         "command": "tsc -p tsconfig.json"
       }
     },
+    "test": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "default",
+        "^default"
+      ],
+      "options": {
+        "cwd": "libs/ui",
+        "command": "vitest run"
+      }
+    },
     "storybook": {
       "executor": "nx:run-commands",
       "continuous": true,

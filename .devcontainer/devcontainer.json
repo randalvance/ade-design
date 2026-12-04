@@ -29,7 +29,7 @@
     "npm_config_store_dir": "${containerWorkspaceFolder}/node_modules/.pnpm-store"
   },
 
-  "postCreateCommand": "sudo chown -R node:node node_modules libs/ui/node_modules && sudo corepack enable pnpm && CI=true pnpm install --frozen-lockfile",
+  "postCreateCommand": "sudo chown -R node:node node_modules libs/ui/node_modules && sudo corepack enable pnpm && CI=true pnpm install --frozen-lockfile && pnpm --filter @primepaw/ui exec playwright install --with-deps chromium",
 
   "customizations": {
     "vscode": {

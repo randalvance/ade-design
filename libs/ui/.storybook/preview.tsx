@@ -24,7 +24,8 @@ const preview: Preview = {
     layout: "centered",
     controls: { expanded: true, matchers: { color: /(background|color)$/i } },
     backgrounds: { disable: true },
-    a11y: { test: "todo" },
+    // Accessibility violations fail the story's test. Opt a story out with { test: "todo" } and a reason.
+    a11y: { test: "error" },
     options: {
       storySort: { order: ["Foundations", "Primitives", "AI Elements", "Primepaw", "Patterns"] },
     },

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { EyeIcon, PencilIcon } from "lucide-react"
+import { expect } from "storybook/test"
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ui/components/ui/tabs"
 
@@ -30,6 +31,12 @@ export const Default: Story = {
       </TabsContent>
     </Tabs>
   ),
+  play: async ({ canvas, userEvent }) => {
+    await expect(canvas.getByText("Edit the SKILL.md instructions.")).toBeVisible()
+    await userEvent.click(canvas.getByRole("tab", { name: "Preview" }))
+    await expect(canvas.getByRole("tab", { name: "Preview" })).toHaveAttribute("aria-selected", "true")
+    await expect(canvas.getByText("Rendered markdown preview.")).toBeVisible()
+  },
 }
 
 export const Line: Story = {
@@ -41,6 +48,11 @@ export const Line: Story = {
         <TabsTrigger value="mcp">MCP servers</TabsTrigger>
         <TabsTrigger value="memory">Memory</TabsTrigger>
       </TabsList>
+      {["general", "skills", "mcp", "memory"].map((v) => (
+        <TabsContent key={v} value={v} className="pt-2 text-sm text-muted-foreground">
+          {v === "general" ? "Name, icon and instructions." : `The ${v} settings.`}
+        </TabsContent>
+      ))}
     </Tabs>
   ),
 }

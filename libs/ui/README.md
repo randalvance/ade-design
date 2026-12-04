@@ -24,9 +24,42 @@ devcontainer exec --workspace-folder . pnpm storybook          # nx run ui:story
 devcontainer exec --workspace-folder . pnpm build-storybook    # static build → libs/ui/storybook-static
 devcontainer exec --workspace-folder . pnpm build:ui           # library → libs/ui/dist
 devcontainer exec --workspace-folder . pnpm exec nx run ui:typecheck
+devcontainer exec --workspace-folder . pnpm exec nx run ui:test       # every story as a test (or: pnpm test)
 ```
 
 `build` writes `dist/index.js` (ESM, all dependencies external), `dist/styles.css` (precompiled, with the fonts inlined) and type declarations in `dist/types`. Outputs stay inside `libs/ui`, because the app builds into the root `dist/` and empties it first.
+
+## Tests
+
+Every story is a test. `nx run ui:test` runs `vitest run` with Storybook's Vitest addon in headless Chromium (Playwright). Each story must:
+
+1. **Render** without throwing.
+2. **Pass its `play` function**, if it has one. Interactive stories have them: clicking Button, Checkbox and Switch; switching Tabs; opening and closing Dialog and DropdownMenu; submitting PromptInput; picking in IconPicker; adding a card to the Kanban board; expanding Reasoning.
+3. **Pass the axe accessibility checks.** `a11y.test` is `"error"` in `.storybook/preview.tsx`, so a violation fails the test.
+
+The checks run in the default theme (Dark Modern). In Storybook, the Testing widget in the sidebar runs the same tests, and the Accessibility panel shows violations for whichever theme you've picked.
+
+Write a `play` function for anything a person interacts with. Use `screen` from `storybook/test` for content rendered in a portal (dialogs, menus, popovers), and `waitFor` before `toBeVisible` on anything that animates in.
+
+When an axe rule fails, fix the component or the story. Switch off a rule only when the markup isn't ours, and only for that story, with the reason next to it:
+
+```ts
+import { skipA11yRules } from "@ui/stories/a11y"
+
+export const Palette: Story = {
+  // cmdk puts group wrappers and separators inside its role="listbox". Upstream markup.
+  parameters: skipA11yRules("aria-required-children"),
+}
+```
+
+Current exemptions:
+
+| Rule | Stories | Why |
+| --- | --- | --- |
+| `color-contrast` (`knownThemeContrast`) | Button Variants and WithIcon, Badge Variants, Dialog ConfirmDelete and Open, HoverCard AgentPreview, Tool Error | Theme colors: `destructive` text on its tint (3.5–4.4:1) and `primary` as link text (3.6:1) miss AA in Dark Modern. Remove when the tokens change. |
+| `color-contrast` | Kanban Dragging | The dragged card is faded to 40% on purpose. |
+| `aria-required-children` | Command Palette | cmdk's listbox markup. |
+| `scrollable-region-focusable` | Message Assistant | Streamdown's code block has no `tabindex`. |
 
 ## Adding shadcn components
 

@@ -59,7 +59,7 @@ export function IconPicker({ icon, color, onChange, size = "lg" }: IconPickerPro
           <EntityIcon icon={icon} color={color} size={size} />
         </Button>
       </PopoverTrigger>
-      <PopoverContent align="start" className="w-72 space-y-3">
+      <PopoverContent align="start" className="w-72 space-y-3" aria-label="Choose an icon and color">
         <div className="grid grid-cols-8 gap-1">
           {iconNames.map((name) => {
             const Glyph = icons[name]

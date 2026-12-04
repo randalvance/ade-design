@@ -19,7 +19,7 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {
   render: (args) => (
     <Section {...args} className="w-[32rem]">
-      <Textarea defaultValue="Use pnpm. Run tests in the dev container. Never force-push main." />
+      <Textarea aria-label="Instructions" defaultValue="Use pnpm. Run tests in the dev container. Never force-push main." />
     </Section>
   ),
 }

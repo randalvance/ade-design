@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { MicIcon, PaperclipIcon } from "lucide-react"
-import { fn } from "storybook/test"
+import { expect, fn } from "storybook/test"
 
 import {
   PromptInput,
@@ -73,7 +73,14 @@ function Composer({ status = "ready", listening = false, ...args }: ComposerProp
   )
 }
 
-export const TriageComposer: Story = { render: (args) => <Composer {...args} /> }
+export const TriageComposer: Story = {
+  render: (args) => <Composer {...args} />,
+  play: async ({ args, canvas, userEvent }) => {
+    const prompt = canvas.getByRole("textbox")
+    await userEvent.type(prompt, "Fix the flaky checkout e2e test{Enter}")
+    await expect(args.onSubmit).toHaveBeenCalledWith(expect.objectContaining({ text: "Fix the flaky checkout e2e test" }), expect.anything())
+  },
+}
 export const Streaming: Story = { render: (args) => <Composer {...args} status="streaming" /> }
 export const Listening: Story = { render: (args) => <Composer {...args} listening /> }
 
