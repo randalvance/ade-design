@@ -59,11 +59,15 @@ async function buildScript({ entry, fileName, name = "_lib", globals = [], css =
 }
 
 // The page inlines these scripts, so they must not contain a literal `</script`
-// or `<!--`. Both only occur inside strings or regexes, where the escapes mean
-// the same thing.
+// or `<!--`, and the artifact service refuses files containing U+FFFD (the
+// replacement character), which some dependencies use in strings. All three
+// only occur inside strings or regexes, where the escapes mean the same thing.
 function makeInlineSafe(file, header = "") {
   const full = path.join(outDir, file)
-  const code = readFileSync(full, "utf8").replaceAll("</script", "<\\/script").replaceAll("<!--", "\\x3C!--")
+  const code = readFileSync(full, "utf8")
+    .replaceAll("</script", "<\\/script")
+    .replaceAll("<!--", "\\x3C!--")
+    .replaceAll("�", "\\uFFFD")
   writeFileSync(full, header + code)
   return code.length
 }
