@@ -8,7 +8,10 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "dev:container": "vite --host 0.0.0.0 --port 5173 --strictPort"
+    "dev:container": "vite --host 0.0.0.0 --port 5173 --strictPort",
+    "storybook": "nx run ui:storybook",
+    "build:ui": "nx run ui:build",
+    "build-storybook": "nx run ui:build-storybook"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",
@@ -38,13 +41,22 @@
     "use-stick-to-bottom": "^1.1.6"
   },
   "devDependencies": {
+    "@nx/oxlint": "24.1.1",
+    "@storybook/addon-a11y": "11.0.2",
+    "@storybook/addon-docs": "11.0.2",
+    "@storybook/addon-themes": "11.0.2",
+    "@storybook/react-vite": "11.0.2",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "@typescript/native": "npm:typescript@~7.0.2",
     "@vitejs/plugin-react": "^6.1.2",
+    "nx": "24.1.1",
     "oxlint": "^1.90.0",
-    "typescript": "~7.0.2",
+    "storybook": "11.0.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vite": "^8.3.6"
   },
-  "packageManager": "pnpm@10.34.5"
+  "packageManager": "pnpm@10.34.5",
+  "nx": {}
 }

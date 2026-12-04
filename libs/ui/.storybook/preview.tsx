@@ -1,0 +1,44 @@
+import { withThemeByDataAttribute } from "@storybook/addon-themes"
+import type { Decorator, Preview } from "@storybook/react-vite"
+
+import "../src/styles.css"
+import { TooltipProvider } from "../src/components/ui/tooltip"
+import { themes } from "../src/themes/registry"
+
+/** Keep data-appearance (Tailwind's `dark:` variant) in step with the theme toolbar. */
+const withAppearance: Decorator = (Story, context) => {
+  const selected = context.globals.theme as string | undefined
+  const theme = themes.find((t) => t.label === selected || t.id === selected) ?? themes[0]
+  document.documentElement.dataset.appearance = theme.appearance
+  return <Story />
+}
+
+const withProviders: Decorator = (Story) => (
+  <TooltipProvider delayDuration={200}>
+    <Story />
+  </TooltipProvider>
+)
+
+const preview: Preview = {
+  parameters: {
+    layout: "centered",
+    controls: { expanded: true, matchers: { color: /(background|color)$/i } },
+    backgrounds: { disable: true },
+    a11y: { test: "todo" },
+    options: {
+      storySort: { order: ["Foundations", "Primitives", "AI Elements", "Primepaw", "Patterns"] },
+    },
+  },
+  decorators: [
+    withProviders,
+    withAppearance,
+    withThemeByDataAttribute({
+      themes: Object.fromEntries(themes.map((t) => [t.label, t.id])),
+      defaultTheme: "Dark Modern",
+      attributeName: "data-theme",
+    }),
+  ],
+  tags: ["autodocs"],
+}
+
+export default preview

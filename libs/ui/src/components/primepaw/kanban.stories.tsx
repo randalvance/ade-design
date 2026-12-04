@@ -1,0 +1,97 @@
+import type { Meta, StoryObj } from "@storybook/react-vite"
+import { CircleDashedIcon, CodeIcon, EyeIcon, FlaskConicalIcon, GitMergeIcon, ListTodoIcon } from "lucide-react"
+import { useState } from "react"
+import { fn } from "storybook/test"
+
+import { agents } from "../../stories/fixtures"
+import { KanbanAddCard, KanbanCard, KanbanColumn } from "./kanban"
+
+const meta = {
+  title: "Primepaw/Kanban",
+  component: KanbanCard,
+  args: {
+    title: "Fix the flaky checkout e2e test",
+    labels: ["frontend", "flaky"],
+    ticket: "PAW-84",
+    updated: "2m",
+    agent: agents.coder,
+  },
+  decorators: [
+    // Single cards render at column width; the board story is fullscreen.
+    (Story, { parameters }) =>
+      parameters.layout === "fullscreen" ? (
+        <Story />
+      ) : (
+        <div className="w-72">
+          <Story />
+        </div>
+      ),
+  ],
+  parameters: {
+    docs: { description: { component: "Factory board cards and columns: Todo → Plan → Implement → Review → Test → Merge." } },
+  },
+} satisfies Meta<typeof KanbanCard>
+
+export default meta
+type Story = StoryObj<typeof meta>
+
+export const Card: Story = {}
+export const Active: Story = { args: { active: true } }
+export const Ready: Story = { args: { ready: true, agent: agents.reviewer, title: "Add pagination to the orders endpoint", labels: ["api"], ticket: "#1436" } }
+export const Dragging: Story = { args: { dragging: true } }
+export const Minimal: Story = { args: { labels: [], ticket: undefined, agent: undefined, updated: undefined } }
+
+const columns = [
+  { title: "Todo", icon: ListTodoIcon, hint: "Pulled from the workspace's tracker" },
+  { title: "Plan", icon: CircleDashedIcon, hint: "Planner writes the implementation plan" },
+  { title: "Implement", icon: CodeIcon, hint: "Coder works in a worktree" },
+  { title: "Review", icon: EyeIcon, hint: "Reviewer checks the diff" },
+  { title: "Test", icon: FlaskConicalIcon, hint: "Tester runs and writes tests" },
+  { title: "Merge", icon: GitMergeIcon, hint: "Ready to merge" },
+]
+
+export const Column: StoryObj<typeof KanbanColumn> = {
+  render: () => (
+    <KanbanColumn {...columns[2]} footer={<KanbanAddCard onAdd={fn()} />}>
+      <KanbanCard key="a" title="Fix the flaky checkout e2e test" labels={["frontend"]} ticket="PAW-84" updated="2m" agent={agents.coder} active />
+      <KanbanCard key="b" title="Retry webhook deliveries with backoff" ticket="PAW-91" updated="1h" agent={agents.coder} />
+    </KanbanColumn>
+  ),
+}
+
+export const EmptyColumn: StoryObj<typeof KanbanColumn> = {
+  render: () => <KanbanColumn {...columns[4]} />,
+}
+
+function BoardDemo() {
+  const [todo, setTodo] = useState(["Rate-limit the public search API", "Migrate sessions to Redis"])
+  return (
+    <div className="overflow-x-auto">
+      <div className="flex min-w-max gap-3 p-3">
+        <KanbanColumn {...columns[0]} footer={<KanbanAddCard onAdd={(t) => setTodo((xs) => [...xs, t])} />}>
+          {todo.map((t, i) => (
+            <KanbanCard key={t} title={t} ticket={`PAW-${100 + i}`} updated="1d" labels={i === 0 ? ["api"] : []} />
+          ))}
+        </KanbanColumn>
+        <KanbanColumn {...columns[1]}>
+          <KanbanCard key="p" title="Split the orders service" labels={["api", "refactor"]} ticket="PAW-77" updated="5m" agent={agents.planner} active />
+        </KanbanColumn>
+        <KanbanColumn {...columns[2]}>
+          <KanbanCard key="c" title="Fix the flaky checkout e2e test" labels={["frontend", "flaky"]} ticket="PAW-84" updated="2m" agent={agents.coder} active />
+        </KanbanColumn>
+        <KanbanColumn {...columns[3]} dropTarget>
+          <KanbanCard key="r" title="Session token refactor" ticket="#1431" updated="20m" agent={agents.reviewer} />
+        </KanbanColumn>
+        <KanbanColumn {...columns[4]} />
+        <KanbanColumn {...columns[5]}>
+          <KanbanCard key="m" title="Add pagination to the orders endpoint" labels={["api"]} ticket="#1436" updated="3h" agent={agents.tester} ready />
+        </KanbanColumn>
+      </div>
+    </div>
+  )
+}
+
+export const Board: StoryObj<typeof KanbanColumn> = {
+  parameters: { layout: "fullscreen" },
+  render: () => <BoardDemo />,
+}

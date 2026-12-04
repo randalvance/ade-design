@@ -25,3 +25,11 @@ dist-ssr
 
 # pnpm store (should live in the container volume; never commit)
 .pnpm-store
+
+# Nx
+.nx/cache
+.nx/workspace-data
+.nx/migrate-runs
+
+# Storybook
+storybook-static

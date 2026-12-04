@@ -4,6 +4,7 @@ UI prototype for **Primepaw**, an Agentic Development Environment. It runs entir
 
 ## Stack
 
+- **[Nx](https://nx.dev)** monorepo: the app at the root (`ade-design`) and the component library in `libs/ui` (`ui`)
 - **Vite + React 19 + TypeScript**
 - **Tailwind CSS v4**
 - **[shadcn/ui](https://ui.shadcn.com)** (Radix base, Nova preset), with components in `src/components/ui`
@@ -16,7 +17,13 @@ devcontainer up --workspace-folder .                         # build/start; inst
 devcontainer exec --workspace-folder . pnpm dev:container    # → http://localhost:5180
 ```
 
-The container publishes its port 5173 on the host at `127.0.0.1:5180`. `node_modules` lives in a container volume, separate from the host.
+The container publishes its port 5173 on the host at `127.0.0.1:5180`, and Storybook's port 6006 at `127.0.0.1:6006`. `node_modules` lives in a container volume, separate from the host.
+
+```bash
+devcontainer exec --workspace-folder . pnpm storybook                          # libs/ui Storybook → http://localhost:6006
+devcontainer exec --workspace-folder . pnpm exec nx run-many -t build typecheck oxlint
+devcontainer exec --workspace-folder . pnpm exec nx show projects
+```
 
 ## Layout
 
@@ -31,6 +38,7 @@ The container publishes its port 5173 on the host at `127.0.0.1:5180`. `node_mod
 | `src/data/mock.ts` | Seed workspaces, agents, factories, threads; skill/MCP/model catalogs; canned Triage replies |
 | `src/data/store.tsx` | In-memory store (CRUD per collection) and simulated streaming |
 | `src/themes/` | Theme tokens and registry |
+| `libs/ui/` | `@primepaw/ui`: the component library (shadcn primitives, AI Elements, Primepaw components, themes) with a Storybook. See `libs/ui/README.md` |
 | `design-system/` | Design system derived from the prototype: `tokens.json`, brand book (`README.md`), fonts, Lucide icons, and a standalone React component bundle (`window.Primepaw`) with a preview per component. Published at [claude.ai/artifact/5H2XcnffC5FCoSaVbk7TEF](https://claude.ai/artifact/5H2XcnffC5FCoSaVbk7TEF) |
 
 ## Concepts

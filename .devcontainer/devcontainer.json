@@ -12,11 +12,13 @@
   ],
 
   // Dev server: container port 5173 is published on the host at http://localhost:5180.
-  // Bound to 127.0.0.1 only, so it isn't reachable from the network.
-  "runArgs": ["-p", "127.0.0.1:5180:5173"],
-  "forwardPorts": [5173],
+  // Storybook (libs/ui): container port 6006 is published at http://localhost:6006.
+  // Bound to 127.0.0.1 only, so they aren't reachable from the network.
+  "runArgs": ["-p", "127.0.0.1:5180:5173", "-p", "127.0.0.1:6006:6006"],
+  "forwardPorts": [5173, 6006],
   "portsAttributes": {
-    "5173": { "label": "Vite dev server", "onAutoForward": "notify" }
+    "5173": { "label": "Vite dev server", "onAutoForward": "notify" },
+    "6006": { "label": "Storybook", "onAutoForward": "notify" }
   },
 
   "containerEnv": {

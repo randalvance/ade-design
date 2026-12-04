@@ -15,6 +15,12 @@ devcontainer exec --workspace-folder . pnpm <command>
 
 # Dev server, published on the host at http://localhost:5180
 devcontainer exec --workspace-folder . pnpm dev:container
+
+# Storybook for libs/ui, published on the host at http://localhost:6006
+devcontainer exec --workspace-folder . pnpm storybook
+
+# Nx tasks (projects: ade-design at the root, ui in libs/ui)
+devcontainer exec --workspace-folder . pnpm exec nx run-many -t build typecheck oxlint
 ```
 
 Only these run on the host:
@@ -35,3 +41,5 @@ Before pushing, run `git fetch origin` and rebase onto `origin/main` if it has m
 - See `README.md` for the stack, layout and how to add a theme.
 - UI components come from shadcn (`src/components/ui`) and AI Elements (`src/components/ai-elements`). Add more with `devcontainer exec --workspace-folder . pnpm dlx shadcn@latest add <name>`. After adding, check that imports use `@/lib/utils` for `cn`.
 - All data is mock data (`src/data/`). There is no backend.
+- `libs/ui` is the component library (`@primepaw/ui`, Nx project `ui`). Give every new component a `*.stories.tsx` next to it. Inside the library, use relative imports, not `@/`. See `libs/ui/README.md`.
+- `tsc` is TypeScript 7 (`@typescript/native`). The `typescript` package is TypeScript 6 on purpose, because Storybook and Nx need its JS API. Don't collapse them into one entry.
