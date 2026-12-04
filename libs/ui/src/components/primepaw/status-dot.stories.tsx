@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { StatusDot } from "./status-dot"
+import { StatusDot } from "@ui/components/primepaw/status-dot"
 
 const statuses = ["running", "needs-input", "done", "error", "idle", "connected", "disconnected"] as const
 

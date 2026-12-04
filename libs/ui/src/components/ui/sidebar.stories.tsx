@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { BotIcon, FactoryIcon, PlusIcon, SearchIcon, SettingsIcon } from "lucide-react"
 
-import { AppMark } from "../primepaw/app-mark"
-import { EntityIcon } from "../primepaw/entity-icon"
-import { PageHeader, PageTitle } from "../primepaw/page-header"
-import { StatusDot } from "../primepaw/status-dot"
-import { threads, workspaces } from "../../stories/fixtures"
-import { Kbd } from "./kbd"
+import { AppMark } from "@ui/components/primepaw/app-mark"
+import { EntityIcon } from "@ui/components/primepaw/entity-icon"
+import { PageHeader, PageTitle } from "@ui/components/primepaw/page-header"
+import { StatusDot } from "@ui/components/primepaw/status-dot"
+import { threads, workspaces } from "@ui/stories/fixtures"
+import { Kbd } from "@ui/components/ui/kbd"
 import {
   Sidebar,
   SidebarContent,
@@ -22,7 +22,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
-} from "./sidebar"
+} from "@ui/components/ui/sidebar"
 
 const meta = {
   title: "Primitives/Sidebar",

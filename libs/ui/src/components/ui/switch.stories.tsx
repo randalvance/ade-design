@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { fn } from "storybook/test"
 
-import { Label } from "./label"
-import { Switch } from "./switch"
+import { Label } from "@ui/components/ui/label"
+import { Switch } from "@ui/components/ui/switch"
 
 const meta = {
   title: "Primitives/Switch",

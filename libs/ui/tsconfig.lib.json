@@ -4,9 +4,14 @@
     "noEmit": false,
     "declaration": true,
     "emitDeclarationOnly": true,
-    "outDir": "../../dist/libs/ui/types",
+    "outDir": "dist/types",
     "rootDir": "src"
   },
-  "include": ["src"],
-  "exclude": ["src/**/*.stories.tsx", "src/stories/**"]
+  "include": [
+    "src"
+  ],
+  "exclude": [
+    "src/**/*.stories.tsx",
+    "src/stories/**"
+  ]
 }

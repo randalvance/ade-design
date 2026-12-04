@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { AgentAvatar } from "../primepaw/agent-avatar"
-import { agents } from "../../stories/fixtures"
-import { Button } from "./button"
-import { HoverCard, HoverCardContent, HoverCardTrigger } from "./hover-card"
+import { AgentAvatar } from "@ui/components/primepaw/agent-avatar"
+import { agents } from "@ui/stories/fixtures"
+import { Button } from "@ui/components/ui/button"
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@ui/components/ui/hover-card"
 
 const meta = {
   title: "Primitives/HoverCard",

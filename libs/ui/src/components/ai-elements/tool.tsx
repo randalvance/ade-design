@@ -1,12 +1,12 @@
 "use client";
 
-import { Badge } from "../ui/badge";
+import { Badge } from "@ui/components/ui/badge";
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "../ui/collapsible";
-import { cn } from "../../lib/utils";
+} from "@ui/components/ui/collapsible";
+import { cn } from "@ui/lib/utils";
 import type { DynamicToolUIPart, ToolUIPart } from "ai";
 import {
   CheckCircleIcon,
@@ -19,7 +19,7 @@ import {
 import type { ComponentProps, ReactNode } from "react";
 import { isValidElement } from "react";
 
-import { CodeBlock } from "./code-block";
+import { CodeBlock } from "@ui/components/ai-elements/code-block";
 
 export type ToolProps = ComponentProps<typeof Collapsible>;
 

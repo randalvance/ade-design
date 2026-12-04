@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { entityColors } from "../../lib/icons"
-import { agents } from "../../stories/fixtures"
-import { AgentAvatar } from "./agent-avatar"
+import { entityColors } from "@ui/lib/icons"
+import { agents } from "@ui/stories/fixtures"
+import { AgentAvatar } from "@ui/components/primepaw/agent-avatar"
 
 const meta = {
   title: "Primepaw/AgentAvatar",

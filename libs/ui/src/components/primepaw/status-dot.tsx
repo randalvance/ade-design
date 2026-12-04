@@ -1,5 +1,5 @@
-import { cn } from "../../lib/utils"
-import type { McpStatus, ThreadStatus } from "./types"
+import { cn } from "@ui/lib/utils"
+import type { McpStatus, ThreadStatus } from "@ui/components/primepaw/types"
 
 const config: Record<ThreadStatus | McpStatus, { label: string; className: string }> = {
   running: { label: "Running", className: "bg-info animate-pulse" },

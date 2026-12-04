@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { PlusIcon } from "lucide-react"
 
-import { Button } from "../ui/button"
-import { SidebarProvider } from "../ui/sidebar"
-import { EntityIcon } from "./entity-icon"
-import { PageHeader, PageTitle } from "./page-header"
+import { Button } from "@ui/components/ui/button"
+import { SidebarProvider } from "@ui/components/ui/sidebar"
+import { EntityIcon } from "@ui/components/primepaw/entity-icon"
+import { PageHeader, PageTitle } from "@ui/components/primepaw/page-header"
 
 const meta = {
   title: "Primepaw/PageHeader",

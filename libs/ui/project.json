@@ -16,14 +16,15 @@
         "^production"
       ],
       "outputs": [
-        "{workspaceRoot}/dist/libs/ui"
+        "{projectRoot}/dist"
       ],
       "options": {
         "cwd": "libs/ui",
         "parallel": false,
         "commands": [
           "vite build",
-          "tsc -p tsconfig.lib.json"
+          "tsc -p tsconfig.lib.json",
+          "node scripts/rewrite-dts-aliases.mjs dist/types"
         ]
       }
     },
@@ -53,11 +54,11 @@
         "default"
       ],
       "outputs": [
-        "{workspaceRoot}/dist/storybook/ui"
+        "{projectRoot}/storybook-static"
       ],
       "options": {
         "cwd": "libs/ui",
-        "command": "storybook build --output-dir ../../dist/storybook/ui"
+        "command": "storybook build --output-dir storybook-static"
       }
     }
   }

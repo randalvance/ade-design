@@ -1,10 +1,16 @@
 {
   "compilerOptions": {
     "target": "es2023",
-    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2023",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "module": "esnext",
     "moduleResolution": "bundler",
-    "types": ["vite/client"],
+    "types": [
+      "vite/client"
+    ],
     "jsx": "react-jsx",
     "skipLibCheck": true,
     "allowArbitraryExtensions": true,
@@ -15,7 +21,21 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
-    "noFallthroughCasesInSwitch": true
+    "noFallthroughCasesInSwitch": true,
+    "paths": {
+      "@ui/*": [
+        "./src/*"
+      ]
+    }
   },
-  "include": ["src", ".storybook", "vite.config.ts"]
+  "include": [
+    "src",
+    ".storybook",
+    "vite.config.ts"
+  ],
+  "exclude": [
+    "dist",
+    "storybook-static",
+    "node_modules"
+  ]
 }

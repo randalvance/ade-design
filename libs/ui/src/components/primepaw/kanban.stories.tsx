@@ -3,8 +3,8 @@ import { CircleDashedIcon, CodeIcon, EyeIcon, FlaskConicalIcon, GitMergeIcon, Li
 import { useState } from "react"
 import { fn } from "storybook/test"
 
-import { agents } from "../../stories/fixtures"
-import { KanbanAddCard, KanbanCard, KanbanColumn } from "./kanban"
+import { agents } from "@ui/stories/fixtures"
+import { KanbanAddCard, KanbanCard, KanbanColumn } from "@ui/components/primepaw/kanban"
 
 const meta = {
   title: "Primepaw/Kanban",

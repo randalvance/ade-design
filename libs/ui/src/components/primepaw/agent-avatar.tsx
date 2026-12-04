@@ -1,4 +1,4 @@
-import { cn } from "../../lib/utils"
+import { cn } from "@ui/lib/utils"
 
 const sizes = { sm: "size-5 text-[9px]", md: "size-7 text-[11px]", lg: "size-16 text-xl" }
 

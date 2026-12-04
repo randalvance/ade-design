@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { PlusIcon } from "lucide-react"
 
-import { Button } from "../ui/button"
-import { Input } from "../ui/input"
-import { Textarea } from "../ui/textarea"
-import { FieldLabel, Section } from "./section"
+import { Button } from "@ui/components/ui/button"
+import { Input } from "@ui/components/ui/input"
+import { Textarea } from "@ui/components/ui/textarea"
+import { FieldLabel, Section } from "@ui/components/primepaw/section"
 
 const meta = {
   title: "Primepaw/Section",

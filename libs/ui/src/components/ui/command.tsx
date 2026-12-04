@@ -1,6 +1,6 @@
 import * as React from "react"
 import { Command as CommandPrimitive } from "cmdk"
-import { cn } from "../../lib/utils"
+import { cn } from "@ui/lib/utils"
 
 import {
   Dialog,
@@ -8,11 +8,11 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "./dialog"
+} from "@ui/components/ui/dialog"
 import {
   InputGroup,
   InputGroupAddon,
-} from "./input-group"
+} from "@ui/components/ui/input-group"
 import { SearchIcon, CheckIcon } from "lucide-react"
 
 function Command({

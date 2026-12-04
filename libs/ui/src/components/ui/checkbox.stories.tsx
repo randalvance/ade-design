@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { fn } from "storybook/test"
 
-import { Checkbox } from "./checkbox"
-import { Label } from "./label"
+import { Checkbox } from "@ui/components/ui/checkbox"
+import { Label } from "@ui/components/ui/label"
 
 const meta = {
   title: "Primitives/Checkbox",

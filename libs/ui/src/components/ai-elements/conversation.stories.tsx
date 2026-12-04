@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { MessageSquareIcon } from "lucide-react"
 
-import { AgentAvatar } from "../primepaw/agent-avatar"
-import { agents } from "../../stories/fixtures"
-import { Conversation, ConversationContent, ConversationEmptyState, ConversationScrollButton } from "./conversation"
-import { Message, MessageContent, MessageResponse } from "./message"
-import { Reasoning, ReasoningContent, ReasoningTrigger } from "./reasoning"
-import { Tool, ToolContent, ToolHeader, ToolInput, ToolOutput } from "./tool"
+import { AgentAvatar } from "@ui/components/primepaw/agent-avatar"
+import { agents } from "@ui/stories/fixtures"
+import { Conversation, ConversationContent, ConversationEmptyState, ConversationScrollButton } from "@ui/components/ai-elements/conversation"
+import { Message, MessageContent, MessageResponse } from "@ui/components/ai-elements/message"
+import { Reasoning, ReasoningContent, ReasoningTrigger } from "@ui/components/ai-elements/reasoning"
+import { Tool, ToolContent, ToolHeader, ToolInput, ToolOutput } from "@ui/components/ai-elements/tool"
 
 const meta = {
   title: "AI Elements/Conversation",

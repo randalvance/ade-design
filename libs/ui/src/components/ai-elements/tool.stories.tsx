@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { Tool, ToolContent, ToolHeader, ToolInput, ToolOutput } from "./tool"
+import { Tool, ToolContent, ToolHeader, ToolInput, ToolOutput } from "@ui/components/ai-elements/tool"
 
 const states = ["input-streaming", "input-available", "approval-requested", "output-available", "output-error", "output-denied"] as const
 

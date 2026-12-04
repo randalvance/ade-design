@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ArrowUpIcon, PlusIcon, Trash2Icon, UploadIcon } from "lucide-react"
 import { fn } from "storybook/test"
 
-import { Button } from "./button"
+import { Button } from "@ui/components/ui/button"
 
 const meta = {
   title: "Primitives/Button",

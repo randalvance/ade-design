@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ChevronRightIcon } from "lucide-react"
 
-import { Button } from "./button"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./collapsible"
+import { Button } from "@ui/components/ui/button"
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@ui/components/ui/collapsible"
 
 const meta = {
   title: "Primitives/Collapsible",

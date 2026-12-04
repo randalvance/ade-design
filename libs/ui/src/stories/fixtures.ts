@@ -1,4 +1,4 @@
-import { entityColors } from "../lib/icons"
+import { entityColors } from "@ui/lib/icons"
 
 /** Mock data shared by stories. Mirrors the prototype's seed data. */
 export const agents = {

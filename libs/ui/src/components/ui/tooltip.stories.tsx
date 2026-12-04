@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { PanelLeftIcon } from "lucide-react"
 
-import { Button } from "./button"
-import { Kbd } from "./kbd"
-import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip"
+import { Button } from "@ui/components/ui/button"
+import { Kbd } from "@ui/components/ui/kbd"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@ui/components/ui/tooltip"
 
 const meta = {
   title: "Primitives/Tooltip",

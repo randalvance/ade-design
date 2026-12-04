@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { Reasoning, ReasoningContent, ReasoningTrigger } from "./reasoning"
+import { Reasoning, ReasoningContent, ReasoningTrigger } from "@ui/components/ai-elements/reasoning"
 
 const thoughts =
   "The request mentions a flaky checkout test on CI. Storefront owns checkout, so that is the workspace. I'll check recent CI runs for `checkout.spec.ts` before routing to Coder."

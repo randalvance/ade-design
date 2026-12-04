@@ -1,15 +1,15 @@
 "use client";
 
-import { Button } from "../ui/button";
+import { Button } from "@ui/components/ui/button";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "../ui/select";
-import { cn } from "../../lib/utils";
-import { syntaxTheme } from "../../lib/syntax-theme";
+} from "@ui/components/ui/select";
+import { cn } from "@ui/lib/utils";
+import { syntaxTheme } from "@ui/lib/syntax-theme";
 import { CheckIcon, CopyIcon } from "lucide-react";
 import type { ComponentProps, CSSProperties, HTMLAttributes } from "react";
 import {

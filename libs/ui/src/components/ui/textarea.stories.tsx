@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { Textarea } from "./textarea"
+import { Textarea } from "@ui/components/ui/textarea"
 
 const meta = {
   title: "Primitives/Textarea",

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { Shimmer } from "./shimmer"
+import { Shimmer } from "@ui/components/ai-elements/shimmer"
 
 const meta = {
   title: "AI Elements/Shimmer",

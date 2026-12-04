@@ -8,7 +8,9 @@
 
   "mounts": [
     // Linux node_modules live in a volume so they never mix with a host (macOS) install.
-    "source=ade-design-node_modules-${devcontainerId},target=${localWorkspaceFolder}/node_modules,type=volume"
+    "source=ade-design-node_modules-${devcontainerId},target=${localWorkspaceFolder}/node_modules,type=volume",
+    // Workspace packages get their own node_modules (pnpm symlinks); keep those in volumes too.
+    "source=ade-design-ui-node_modules-${devcontainerId},target=${localWorkspaceFolder}/libs/ui/node_modules,type=volume"
   ],
 
   // Dev server: container port 5173 is published on the host at http://localhost:5180.
@@ -27,7 +29,7 @@
     "npm_config_store_dir": "${containerWorkspaceFolder}/node_modules/.pnpm-store"
   },
 
-  "postCreateCommand": "sudo chown -R node:node node_modules && sudo corepack enable pnpm && CI=true pnpm install --frozen-lockfile",
+  "postCreateCommand": "sudo chown -R node:node node_modules libs/ui/node_modules && sudo corepack enable pnpm && CI=true pnpm install --frozen-lockfile",
 
   "customizations": {
     "vscode": {

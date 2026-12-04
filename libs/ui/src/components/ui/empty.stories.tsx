@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { FactoryIcon, PlusIcon } from "lucide-react"
 
-import { Button } from "./button"
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "./empty"
+import { Button } from "@ui/components/ui/button"
+import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@ui/components/ui/empty"
 
 const meta = {
   title: "Primitives/Empty",

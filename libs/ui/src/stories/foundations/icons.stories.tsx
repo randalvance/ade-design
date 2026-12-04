@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { Icon } from "../../components/primepaw/icon"
-import { iconNames } from "../../lib/icons"
+import { Icon } from "@ui/components/primepaw/icon"
+import { iconNames } from "@ui/lib/icons"
 
 function IconSet() {
   return (

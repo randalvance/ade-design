@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { ScrollArea, ScrollBar } from "./scroll-area"
+import { ScrollArea, ScrollBar } from "@ui/components/ui/scroll-area"
 
 const meta = {
   title: "Primitives/ScrollArea",

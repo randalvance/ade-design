@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { EllipsisIcon } from "lucide-react"
 
-import { Button } from "./button"
-import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./card"
+import { Button } from "@ui/components/ui/button"
+import { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@ui/components/ui/card"
 
 const meta = {
   title: "Primitives/Card",

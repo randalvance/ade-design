@@ -1,9 +1,9 @@
 import { CheckIcon } from "lucide-react"
 
-import { accentColors, iconNames, icons, type IconName } from "../../lib/icons"
-import { cn } from "../../lib/utils"
-import { Button } from "../ui/button"
-import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover"
+import { accentColors, iconNames, icons, type IconName } from "@ui/lib/icons"
+import { cn } from "@ui/lib/utils"
+import { Button } from "@ui/components/ui/button"
+import { Popover, PopoverContent, PopoverTrigger } from "@ui/components/ui/popover"
 
 const sizes = {
   sm: "size-5 rounded [&_svg]:size-3",

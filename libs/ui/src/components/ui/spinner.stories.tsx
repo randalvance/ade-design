@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { Button } from "./button"
-import { Spinner } from "./spinner"
+import { Button } from "@ui/components/ui/button"
+import { Spinner } from "@ui/components/ui/spinner"
 
 const meta = {
   title: "Primitives/Spinner",

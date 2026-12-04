@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { CopyIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react"
 
-import { AgentAvatar } from "../primepaw/agent-avatar"
-import { agents } from "../../stories/fixtures"
-import { Message, MessageAction, MessageActions, MessageContent, MessageResponse } from "./message"
+import { AgentAvatar } from "@ui/components/primepaw/agent-avatar"
+import { agents } from "@ui/stories/fixtures"
+import { Message, MessageAction, MessageActions, MessageContent, MessageResponse } from "@ui/components/ai-elements/message"
 
 const meta = {
   title: "AI Elements/Message",

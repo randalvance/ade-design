@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { CopyIcon, EllipsisIcon, PencilIcon, Trash2Icon } from "lucide-react"
 
-import { Button } from "./button"
+import { Button } from "@ui/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -17,7 +17,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "./dropdown-menu"
+} from "@ui/components/ui/dropdown-menu"
 
 const meta = {
   title: "Primitives/DropdownMenu",

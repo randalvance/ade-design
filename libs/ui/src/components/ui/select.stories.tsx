@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { EntityIcon } from "../primepaw/entity-icon"
-import { workspaces } from "../../stories/fixtures"
-import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from "./select"
+import { EntityIcon } from "@ui/components/primepaw/entity-icon"
+import { workspaces } from "@ui/stories/fixtures"
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from "@ui/components/ui/select"
 
 const meta = {
   title: "Primitives/Select",

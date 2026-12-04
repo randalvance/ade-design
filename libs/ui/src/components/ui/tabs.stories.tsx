@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { EyeIcon, PencilIcon } from "lucide-react"
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@ui/components/ui/tabs"
 
 const meta = {
   title: "Primitives/Tabs",

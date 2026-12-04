@@ -1,7 +1,7 @@
 import type { LucideProps } from "lucide-react"
 
-import { icons, type IconName } from "../../lib/icons"
-import { cn } from "../../lib/utils"
+import { icons, type IconName } from "@ui/lib/icons"
+import { cn } from "@ui/lib/utils"
 
 export interface IconProps extends Omit<LucideProps, "ref"> {
   /** A key from the curated set (`iconNames`). Unknown names fall back to `folder`. */

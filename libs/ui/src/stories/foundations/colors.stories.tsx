@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { entityColors } from "../../lib/icons"
+import { entityColors } from "@ui/lib/icons"
 
 const groups: { title: string; note: string; tokens: string[] }[] = [
   {

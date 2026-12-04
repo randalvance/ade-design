@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { sampleCode } from "../../stories/fixtures"
-import { CodeBlock, CodeBlockActions, CodeBlockCopyButton, CodeBlockFilename, CodeBlockHeader, CodeBlockTitle } from "./code-block"
+import { sampleCode } from "@ui/stories/fixtures"
+import { CodeBlock, CodeBlockActions, CodeBlockCopyButton, CodeBlockFilename, CodeBlockHeader, CodeBlockTitle } from "@ui/components/ai-elements/code-block"
 
 const meta = {
   title: "AI Elements/CodeBlock",

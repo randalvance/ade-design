@@ -1,12 +1,12 @@
 import { CheckCircle2Icon, PlusIcon, type LucideIcon } from "lucide-react"
 import * as React from "react"
 
-import { cn } from "../../lib/utils"
-import { Badge } from "../ui/badge"
-import { Button } from "../ui/button"
-import { Input } from "../ui/input"
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip"
-import { AgentAvatar } from "./agent-avatar"
+import { cn } from "@ui/lib/utils"
+import { Badge } from "@ui/components/ui/badge"
+import { Button } from "@ui/components/ui/button"
+import { Input } from "@ui/components/ui/input"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@ui/components/ui/tooltip"
+import { AgentAvatar } from "@ui/components/primepaw/agent-avatar"
 
 export interface KanbanCardProps extends Omit<React.ComponentProps<"article">, "title"> {
   title: React.ReactNode

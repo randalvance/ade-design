@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
-import { Button } from "./button"
-import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "./button-group"
+import { Button } from "@ui/components/ui/button"
+import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "@ui/components/ui/button-group"
 
 const meta = {
   title: "Primitives/ButtonGroup",

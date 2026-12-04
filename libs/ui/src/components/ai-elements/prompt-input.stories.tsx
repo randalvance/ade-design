@@ -15,7 +15,7 @@ import {
   PromptInputSubmit,
   PromptInputTextarea,
   PromptInputTools,
-} from "./prompt-input"
+} from "@ui/components/ai-elements/prompt-input"
 
 const meta = {
   title: "AI Elements/PromptInput",

@@ -1,20 +1,20 @@
 "use client";
 
-import { Button } from "../ui/button";
+import { Button } from "@ui/components/ui/button";
 import {
   ButtonGroup,
   ButtonGroupText,
-} from "../ui/button-group";
+} from "@ui/components/ui/button-group";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "../ui/tooltip";
-import { cn } from "../../lib/utils";
+} from "@ui/components/ui/tooltip";
+import { cn } from "@ui/lib/utils";
 import { cjk } from "@streamdown/cjk";
 import { createCodePlugin } from "@streamdown/code";
-import { syntaxThemes } from "../../lib/syntax-theme";
+import { syntaxThemes } from "@ui/lib/syntax-theme";
 import { math } from "@streamdown/math";
 import { mermaid } from "@streamdown/mermaid";
 import type { UIMessage } from "ai";

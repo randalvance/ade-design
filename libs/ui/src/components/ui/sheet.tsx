@@ -1,8 +1,8 @@
 import * as React from "react"
-import { cn } from "../../lib/utils"
+import { cn } from "@ui/lib/utils"
 import { Dialog as SheetPrimitive } from "radix-ui"
 
-import { Button } from "./button"
+import { Button } from "@ui/components/ui/button"
 import { XIcon } from "lucide-react"
 
 function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { fn } from "storybook/test"
 
-import { Suggestion, Suggestions } from "./suggestion"
+import { Suggestion, Suggestions } from "@ui/components/ai-elements/suggestion"
 
 const meta = {
   title: "AI Elements/Suggestion",

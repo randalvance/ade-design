@@ -1,8 +1,8 @@
 import type * as React from "react"
 
-import { cn } from "../../lib/utils"
-import { Separator } from "../ui/separator"
-import { SidebarTrigger } from "../ui/sidebar"
+import { cn } from "@ui/lib/utils"
+import { Separator } from "@ui/components/ui/separator"
+import { SidebarTrigger } from "@ui/components/ui/sidebar"
 
 export interface PageHeaderProps {
   children?: React.ReactNode

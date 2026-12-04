@@ -5,11 +5,11 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "../ui/collapsible";
-import { cn } from "../../lib/utils";
+} from "@ui/components/ui/collapsible";
+import { cn } from "@ui/lib/utils";
 import { cjk } from "@streamdown/cjk";
 import { createCodePlugin } from "@streamdown/code";
-import { syntaxThemes } from "../../lib/syntax-theme";
+import { syntaxThemes } from "@ui/lib/syntax-theme";
 import { math } from "@streamdown/math";
 import { mermaid } from "@streamdown/mermaid";
 import { BrainIcon, ChevronDownIcon } from "lucide-react";
@@ -26,7 +26,7 @@ import {
 } from "react";
 import { Streamdown } from "streamdown";
 
-import { Shimmer } from "./shimmer";
+import { Shimmer } from "@ui/components/ai-elements/shimmer";
 
 interface ReasoningContextValue {
   isStreaming: boolean;

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { iconNames } from "../../lib/icons"
-import { Icon } from "./icon"
+import { iconNames } from "@ui/lib/icons"
+import { Icon } from "@ui/components/primepaw/icon"
 
 const meta = {
   title: "Primepaw/Icon",

@@ -21,13 +21,15 @@ Use the **theme** menu in the toolbar to switch between Dark Modern (default), L
 
 ```tsx
 // In your CSS entry (replaces your own `@import "tailwindcss"`):
-@import "../../libs/ui/src/styles.css";
+@import "@primepaw/ui/styles.css";
 
 // In code:
 import { Button, ThemeProvider, StatusDot } from "@primepaw/ui"
 ```
 
-Without Tailwind, import the precompiled `dist/libs/ui/styles.css` instead.
+Without Tailwind, import the precompiled `libs/ui/dist/styles.css` instead.
+
+New shadcn components go in with the CLI: `pnpm exec shadcn add <name> --cwd libs/ui` (inside the dev container).
 
 ## Content rules
 

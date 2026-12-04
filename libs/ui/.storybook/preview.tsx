@@ -1,9 +1,9 @@
 import { withThemeByDataAttribute } from "@storybook/addon-themes"
 import type { Decorator, Preview } from "@storybook/react-vite"
 
-import "../src/styles.css"
-import { TooltipProvider } from "../src/components/ui/tooltip"
-import { themes } from "../src/themes/registry"
+import "@ui/styles.css"
+import { TooltipProvider } from "@ui/components/ui/tooltip"
+import { themes } from "@ui/themes/registry"
 
 /** Keep data-appearance (Tailwind's `dark:` variant) in step with the theme toolbar. */
 const withAppearance: Decorator = (Story, context) => {

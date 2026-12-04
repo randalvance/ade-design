@@ -1,11 +1,11 @@
 "use client";
 
-import { Button } from "../ui/button";
+import { Button } from "@ui/components/ui/button";
 import {
   ScrollArea,
   ScrollBar,
-} from "../ui/scroll-area";
-import { cn } from "../../lib/utils";
+} from "@ui/components/ui/scroll-area";
+import { cn } from "@ui/lib/utils";
 import type { ComponentProps } from "react";
 import { useCallback } from "react";
 

@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react"
 
-import { DEFAULT_THEME, THEME_STORAGE_KEY, getTheme, type ThemeDefinition, type ThemeId } from "../../themes/registry"
+import { DEFAULT_THEME, THEME_STORAGE_KEY, getTheme, type ThemeDefinition, type ThemeId } from "@ui/themes/registry"
 
 interface ThemeContextValue {
   theme: ThemeDefinition

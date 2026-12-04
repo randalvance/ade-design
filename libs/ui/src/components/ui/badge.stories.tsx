@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { CheckIcon } from "lucide-react"
 
-import { Badge } from "./badge"
+import { Badge } from "@ui/components/ui/badge"
 
 const meta = {
   title: "Primitives/Badge",

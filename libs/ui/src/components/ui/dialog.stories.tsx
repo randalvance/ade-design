@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { Button } from "./button"
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "./dialog"
-import { Input } from "./input"
-import { Label } from "./label"
+import { Button } from "@ui/components/ui/button"
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@ui/components/ui/dialog"
+import { Input } from "@ui/components/ui/input"
+import { Label } from "@ui/components/ui/label"
 
 const meta = {
   title: "Primitives/Dialog",

@@ -10,10 +10,10 @@ import {
   PromptInputSubmit,
   PromptInputTextarea,
   PromptInputTools,
-} from "../../components/ai-elements/prompt-input"
-import { Suggestion, Suggestions } from "../../components/ai-elements/suggestion"
-import { StatusDot } from "../../components/primepaw/status-dot"
-import { threads } from "../fixtures"
+} from "@ui/components/ai-elements/prompt-input"
+import { Suggestion, Suggestions } from "@ui/components/ai-elements/suggestion"
+import { StatusDot } from "@ui/components/primepaw/status-dot"
+import { threads } from "@ui/stories/fixtures"
 
 function Home() {
   return (
