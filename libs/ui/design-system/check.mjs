@@ -1,5 +1,5 @@
 // Renders every design-system/components/<Name>/preview.html in headless
-// Chromium the way the Design System page does (tokens.css, bundle.css, the
+// Chromium the way the Design System page does (tokens.css as published, bundle.css, the
 // libraries, bundle.js, then the preview) and fails on a script error, a
 // React error or an empty preview.
 //
@@ -9,6 +9,7 @@ import os from "node:os"
 import path from "node:path"
 import { parseArgs } from "node:util"
 import { chromium } from "playwright"
+import { tokensCss } from "./tokens-css.mjs"
 
 const { values: args } = parseArgs({ options: { theme: { type: "string" }, screenshots: { type: "string" } } })
 const here = import.meta.dirname
@@ -16,35 +17,9 @@ const dsRoot = path.resolve(here, "../../../design-system")
 const components = path.join(dsRoot, "components")
 const read = (file) => readFileSync(path.join(dsRoot, file), "utf8")
 
-// A stand-in for the tokens.css the page generates from tokens.json: colors
-// per theme, then the other families and the fonts.
-function tokensCss(tokens) {
-  const [first, ...rest] = tokens.color.themes.map((t) => t.id)
-  const value = (v) => (typeof v === "string" ? v.replace(/^\{(.+)\}$/, "var(--$1)") : v)
-  const colors = (theme) =>
-    tokens.color.tokens
-      .map((t) => [t.name, typeof t.value === "string" ? t.value : (t.value[theme] ?? (theme === first ? null : undefined))])
-      .filter(([, v]) => v != null)
-      .map(([n, v]) => `--${n}: ${value(v)};`)
-      .join(" ")
-  const other = ["spacing", "radius", "shadow", "size"]
-    .flatMap((family) => tokens[family]?.tokens ?? [])
-    .map((t) => `--${t.name.replace(".", "\\.")}: ${typeof t.value === "string" ? t.value : t.value[first]};`)
-  const families = Object.entries(tokens.type.families).map(([k, v]) => `--font-${k}: ${v};`)
-  const fonts = tokens.type.fonts.map(
-    (f) => `@font-face { font-family: "${f.family}"; src: url("${path.join(dsRoot, f.file)}"); font-weight: ${f.weight}; font-style: ${f.style}; }`,
-  )
-  return [
-    `:root, [data-theme="${first}"] { ${colors(first)} }`,
-    ...rest.map((id) => `[data-theme="${id}"] { ${colors(id)} }`),
-    `:root { ${[...other, ...families].join(" ")} }`,
-    ...fonts,
-  ].join("\n")
-}
-
 const tokens = JSON.parse(read("tokens.json"))
 const theme = args.theme ?? tokens.color.themes[0].id
-const head = `<style>${tokensCss(tokens)}</style>
+const head = `<style>${tokensCss(tokens, { title: tokens.name, fontUrl: (file) => path.join(dsRoot, file) })}</style>
 <style>${read("components/bundle.css")}</style>
 <script>${read("components/lib/react.js")}</script>
 <script>${read("components/lib/react-dom.js")}</script>

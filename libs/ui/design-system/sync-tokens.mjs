@@ -4,6 +4,7 @@
 // - the radius scale, from each theme's --radius and the multipliers in src/base.css
 // - the font files, from @fontsource-variable
 // - meta (where the values came from, and when)
+// - design-system/tokens.css, compiled from tokens.json (see tokens-css.mjs)
 //
 // Usage notes, the type scale, spacing, shadows and sizes are written by hand
 // in tokens.json and kept as they are. A token the CSS adds is appended with
@@ -11,6 +12,7 @@
 import { copyFileSync, readFileSync, writeFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import path from "node:path"
+import { tokensCss } from "./tokens-css.mjs"
 
 const here = import.meta.dirname
 const libRoot = path.resolve(here, "..")
@@ -136,6 +138,7 @@ tokens.meta = {
 }
 
 writeFileSync(tokensPath, `${JSON.stringify(tokens, null, 2)}\n`)
+writeFileSync(path.join(dsRoot, "tokens.css"), tokensCss(tokens, { title: tokens.name }))
 
 console.log(`tokens.json: ${tokens.color.tokens.length} colors × ${themes.length} themes, ${tokens.radius.tokens.length} radii`)
 if (changes.changed.length) console.log(`  changed: ${changes.changed.join(", ")}`)

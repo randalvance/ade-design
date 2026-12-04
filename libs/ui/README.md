@@ -122,12 +122,13 @@ The Design System artifact (`design-system/` at the repo root, published at [cla
 | `components/lib/react.js`, `react-dom.js` | React 19 as `window.React` and `window.ReactDOM` (React 19 ships no UMD build) |
 | `components/index.d.ts` | `design-system/write-types.mjs`: each component's own props, read with the TypeScript 6 API |
 | `tokens.json` (colors, radii, `meta`), `fonts/` | `design-system/sync-tokens.mjs`: the theme CSS and `@fontsource-variable` |
+| `tokens.css` | `design-system/tokens-css.mjs`: `tokens.json` compiled the way the page would. The artifact is read-only (`"editing": "code"`), so the page never writes it |
 
 It then renders every `components/<Name>/preview.html` in headless Chromium (`design-system/check.mjs`) and fails on a script error or an empty preview. Pass `--theme <id>` or `--screenshots <dir>` to `node design-system/check.mjs` to check another theme or look at the output.
 
 - The page caps `bundle.js` at 6 MB. Two stand-ins in `design-system/shims` keep it at about 3 MB: Shiki with nine languages on its JavaScript regex engine, and a Mermaid that shows a diagram's source. The app and `dist/` use the real packages.
 - Previews, component guidelines (`components/<Name>/README.md`), the brand book and token usage notes are written by hand. `design-system/components.json` lists the components that get a card, in page order, with their source files.
-- After a run, publish the changed files to the artifact.
+- After a run, commit and publish with the `design-sync` skill (`.claude/skills/design-sync/SKILL.md`, or `/design-sync` in Claude Code). The canvas is read-only: change the design system here, never on the page.
 
 ## Notes
 
