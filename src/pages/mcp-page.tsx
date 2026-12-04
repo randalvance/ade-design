@@ -12,26 +12,31 @@ import {
   XIcon,
 } from "lucide-react"
 import { useEffect, useState } from "react"
+import {
+  Badge,
+  Button,
+  cn,
+  CodeBlock,
+  FieldLabel,
+  Input,
+  Section,
+  Spinner,
+  StatusDot,
+  statusLabel,
+  Switch,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  Textarea,
+} from "@primepaw/ui"
 
-import { CodeBlock } from "@/components/ai-elements/code-block"
 import { ConfirmDelete } from "@/components/manage/confirm-delete"
 import { EditorColumn, ManagerLayout } from "@/components/manage/manager-layout"
-import { McpStatusDot } from "@/components/manage/mcp-status"
-import { FieldLabel, Section } from "@/components/manage/section"
 import { UsedBy } from "@/components/manage/used-by"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Spinner } from "@/components/ui/spinner"
-import { Switch } from "@/components/ui/switch"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Textarea } from "@/components/ui/textarea"
 import { useStore } from "@/data/store"
 import type { KeyValue, McpServer, McpTransport } from "@/data/types"
 import { uid } from "@/lib/id"
-import { mcpStatusLabel } from "@/lib/mcp"
 import { navigate } from "@/lib/router"
-import { cn } from "@/lib/utils"
 
 export function McpPage({ id }: { id?: string }) {
   const { mcpServers } = useStore()
@@ -70,7 +75,7 @@ export function McpPage({ id }: { id?: string }) {
       createLabel="Add server"
       renderItem={(m) => (
         <>
-          <McpStatusDot status={m.enabled ? m.status : "disconnected"} />
+          <StatusDot status={m.enabled ? m.status : "disconnected"} />
           <span className={cn("min-w-0 flex-1 truncate", !m.enabled && "text-muted-foreground")}>{m.name}</span>
           {m.enabled ? (
             <span className="font-mono text-[10px] text-muted-foreground">{m.transport}</span>
@@ -271,10 +276,10 @@ function StatusBanner({ server: m, connecting, onConnect }: { server: McpServer;
       ) : m.status === "error" ? (
         <AlertTriangleIcon className="size-4 text-destructive" />
       ) : (
-        <McpStatusDot status="disconnected" />
+        <StatusDot status="disconnected" />
       )}
       <div className="min-w-0 flex-1">
-        <span className="font-medium">{connecting ? "Connecting…" : mcpStatusLabel(m.status)}</span>
+        <span className="font-medium">{connecting ? "Connecting…" : statusLabel(m.status)}</span>
         {!connecting && m.status === "connected" && (
           <span className="text-muted-foreground">
             {" "}

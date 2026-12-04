@@ -1,7 +1,7 @@
 import { MicIcon, SquareIcon } from "lucide-react"
 import { useEffect, useState } from "react"
-
 import {
+  cn,
   PromptInput,
   PromptInputBody,
   PromptInputButton,
@@ -11,9 +11,9 @@ import {
   PromptInputTextarea,
   PromptInputTools,
   usePromptInputController,
-} from "@/components/ai-elements/prompt-input"
+} from "@primepaw/ui"
+
 import { useStore } from "@/data/store"
-import { cn } from "@/lib/utils"
 
 /** Canned dictation results for the mock mic. */
 const dictations = [

@@ -39,7 +39,8 @@ Before pushing, run `git fetch origin` and rebase onto `origin/main` if it has m
 ## Project notes
 
 - See `README.md` for the stack, layout and how to add a theme.
-- The app's UI components come from shadcn (`src/components/ui`) and AI Elements (`src/components/ai-elements`). Add more with `devcontainer exec --workspace-folder . pnpm exec shadcn add <name>`. The registry now imports `cn` from the `cn` package. Change it to `@/lib/utils` (or `@ui/lib/utils` in the library) to keep one helper.
+- The app gets every UI component (shadcn, AI Elements, Primepaw components), the themes and the stylesheet from `@primepaw/ui` (`libs/ui`). Import them as `import { Button } from "@primepaw/ui"`. Don't add UI components under the app's `src/`; put reusable ones in the library. The app has no `components.json`.
+- The shadcn registry now imports `cn` from the `cn` package. Change it to `@ui/lib/utils` to keep one helper.
 - All data is mock data (`src/data/`). There is no backend.
-- `libs/ui` is the component library (`@primepaw/ui`, a pnpm workspace package and the Nx project `ui`). Add shadcn components to it with `devcontainer exec --workspace-folder . pnpm exec shadcn add <name> --cwd libs/ui`. Without `--cwd libs/ui` they go into the app. Inside the library, import with the `@ui/*` alias, not `@/` and not relative paths. Export new components from `libs/ui/src/index.ts` and give each one a `*.stories.tsx` next to it. See `libs/ui/README.md`.
+- `libs/ui` is the component library (`@primepaw/ui`, a pnpm workspace package and the Nx project `ui`). Add shadcn components to it with `devcontainer exec --workspace-folder . pnpm exec shadcn add <name> --cwd libs/ui` (always pass `--cwd libs/ui`). Inside the library, import with the `@ui/*` alias, not `@/` and not relative paths. Export new components from `libs/ui/src/index.ts` and give each one a `*.stories.tsx` next to it. See `libs/ui/README.md`.
 - `tsc` is TypeScript 7 (`@typescript/native`). The `typescript` package is TypeScript 6 on purpose, because Storybook and Nx need its JS API. Don't collapse them into one entry.

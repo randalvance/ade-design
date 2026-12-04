@@ -1,11 +1,25 @@
 import { CopyIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react"
+import {
+  AgentAvatar,
+  Conversation,
+  ConversationContent,
+  ConversationScrollButton,
+  Message,
+  MessageAction,
+  MessageActions,
+  MessageContent,
+  MessageResponse,
+  Reasoning,
+  ReasoningContent,
+  ReasoningTrigger,
+  Shimmer,
+  Tool,
+  ToolContent,
+  ToolHeader,
+  ToolInput,
+  ToolOutput,
+} from "@primepaw/ui"
 
-import { Conversation, ConversationContent, ConversationScrollButton } from "@/components/ai-elements/conversation"
-import { Message, MessageAction, MessageActions, MessageContent, MessageResponse } from "@/components/ai-elements/message"
-import { Reasoning, ReasoningContent, ReasoningTrigger } from "@/components/ai-elements/reasoning"
-import { Shimmer } from "@/components/ai-elements/shimmer"
-import { Tool, ToolContent, ToolHeader, ToolInput, ToolOutput } from "@/components/ai-elements/tool"
-import { AgentAvatar } from "@/components/manage/agent-avatar"
 import { useStore } from "@/data/store"
 import type { ChatMessage, MessagePart, ToolPart } from "@/data/types"
 
@@ -56,7 +70,7 @@ function AssistantMessage({ message, streaming }: { message: ChatMessage; stream
   return (
     <Message from="assistant">
       <div className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-        {triage && <AgentAvatar agent={triage} size="sm" />}
+        {triage && <AgentAvatar name={triage.name} color={triage.color} photo={triage.photo} size="sm" />}
         {triage?.name ?? "Triage"}
       </div>
       <MessageContent className="w-full">

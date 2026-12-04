@@ -1,4 +1,4 @@
-import { Suggestion, Suggestions } from "@/components/ai-elements/suggestion"
+import { Suggestion, Suggestions } from "@primepaw/ui"
 import { Composer } from "@/components/chat/composer"
 import { suggestions } from "@/data/mock"
 import { useStore } from "@/data/store"

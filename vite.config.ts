@@ -7,6 +7,10 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
-    alias: { '@': path.resolve(import.meta.dirname, './src') },
+    alias: [
+      { find: /^@\//, replacement: `${path.resolve(import.meta.dirname, './src')}/` },
+      // @primepaw/ui's own imports (libs/ui/components.json).
+      { find: /^@ui\//, replacement: `${path.resolve(import.meta.dirname, './libs/ui/src')}/` },
+    ],
   },
 })

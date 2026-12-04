@@ -1,9 +1,6 @@
-import { AgentAvatar } from "@/components/manage/agent-avatar"
-import { EntityIcon } from "@/components/manage/entity-icon"
+import { AgentAvatar, EntityIcon, Section } from "@primepaw/ui"
 import { useStore } from "@/data/store"
 import { href } from "@/lib/router"
-
-import { Section } from "./section"
 
 /** Lists the workspaces and agents that enable a skill or MCP server. */
 export function UsedBy({ kind, id }: { kind: "skill" | "mcp"; id: string }) {
@@ -43,7 +40,7 @@ export function UsedBy({ kind, id }: { kind: "skill" | "mcp"; id: string }) {
               href={href({ name: "agents", id: a.id })}
               className="flex items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-sm hover:bg-accent"
             >
-              <AgentAvatar agent={a} size="sm" />
+              <AgentAvatar name={a.name} color={a.color} photo={a.photo} size="sm" />
               {a.name}
             </a>
           ))}

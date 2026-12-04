@@ -17,19 +17,15 @@ import {
   type LucideIcon,
 } from "lucide-react"
 import { useMemo, useState } from "react"
-
-import { EntityIcon } from "@/components/manage/entity-icon"
-import { ThreadStatusDot } from "@/components/thread-status"
-import { ThemeSwitcher } from "@/components/theme-switcher"
 import {
+  cn,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Kbd } from "@/components/ui/kbd"
-import {
+  EntityIcon,
+  Kbd,
   Sidebar,
   SidebarContent,
   SidebarFooter,
@@ -45,13 +41,15 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
-} from "@/components/ui/sidebar"
+  StatusDot,
+} from "@primepaw/ui"
+
+import { ThemeSwitcher } from "@/components/theme-switcher"
 import { useStore } from "@/data/store"
 import { useCreateFactory } from "@/data/use-create-factory"
 import type { Thread } from "@/data/types"
 import { getLastAppHash, href, isSettingsRoute, navigate, type Route, useRoute } from "@/lib/router"
 import { bucketOrder, dateBucket, relativeTime } from "@/lib/time"
-import { cn } from "@/lib/utils"
 
 export function AppSidebar() {
   const route = useRoute()
@@ -275,7 +273,7 @@ function ThreadItem({ thread, active }: { thread: Thread; active: boolean }) {
         className="h-auto py-1.5"
         tooltip={thread.title}
       >
-        <ThreadStatusDot status={thread.status} className="mt-0.5 self-start" />
+        <StatusDot status={thread.status} className="mt-0.5 self-start" />
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="truncate">{thread.title}</span>
           <span className="truncate text-xs text-muted-foreground">

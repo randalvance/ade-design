@@ -1,12 +1,8 @@
 import { CheckIcon, SlidersHorizontalIcon } from "lucide-react"
+import { cn, Kbd, KbdGroup, Section, type ThemeDefinition, type ThemeId, themes, useTheme } from "@primepaw/ui"
 
 import { EditorColumn } from "@/components/manage/manager-layout"
-import { Section } from "@/components/manage/section"
 import { SettingsHeader } from "@/components/settings-header"
-import { useTheme } from "@/components/theme-provider"
-import { Kbd, KbdGroup } from "@/components/ui/kbd"
-import { themes, type ThemeDefinition, type ThemeId } from "@/themes/registry"
-import { cn } from "@/lib/utils"
 
 const shortcuts: { keys: string[]; label: string }[] = [
   { keys: ["⌘", "N"], label: "New thread" },

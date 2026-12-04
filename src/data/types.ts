@@ -1,6 +1,5 @@
 import type { ToolUIPart } from "ai"
-
-import type { IconName } from "@/lib/icons"
+import type { IconName } from "@primepaw/ui"
 
 /* ── Shared building blocks (used by both workspaces and agents) ───────── */
 

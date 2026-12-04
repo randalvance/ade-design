@@ -1,13 +1,11 @@
 import { BotIcon, BrainIcon, PlusIcon, UserIcon, XIcon } from "lucide-react"
 import { useState } from "react"
+import { Button, Section, Textarea } from "@primepaw/ui"
 
-import { Button } from "@/components/ui/button"
-import { Textarea } from "@/components/ui/textarea"
 import { uid } from "@/lib/id"
 import type { MemoryItem } from "@/data/types"
 import { relativeTime } from "@/lib/time"
 
-import { Section } from "./section"
 
 export function MemorySection({
   memory,

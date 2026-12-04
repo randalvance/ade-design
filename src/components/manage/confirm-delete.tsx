@@ -1,8 +1,7 @@
 import { Trash2Icon } from "lucide-react"
 import { useState } from "react"
-
-import { Button } from "@/components/ui/button"
 import {
+  Button,
   Dialog,
   DialogClose,
   DialogContent,
@@ -11,7 +10,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
+} from "@primepaw/ui"
+
 
 export function ConfirmDelete({ noun, name, onConfirm }: { noun: string; name: string; onConfirm: () => void }) {
   const [open, setOpen] = useState(false)

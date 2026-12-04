@@ -1,5 +1,4 @@
 import {
-  CheckCircle2Icon,
   CircleDashedIcon,
   CodeIcon,
   EyeIcon,
@@ -12,32 +11,37 @@ import {
   type LucideIcon,
 } from "lucide-react"
 import { useEffect, useState } from "react"
-
-import { AgentAvatar } from "@/components/manage/agent-avatar"
-import { ConfirmDelete } from "@/components/manage/confirm-delete"
-import { EntityIcon, IconPicker } from "@/components/manage/entity-icon"
-import { PageHeader } from "@/components/page-header"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import {
+  Button,
+  cn,
   Empty,
   EmptyContent,
   EmptyDescription,
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@/components/ui/empty"
-import { Input } from "@/components/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Switch } from "@/components/ui/switch"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+  EntityIcon,
+  IconPicker,
+  Input,
+  KanbanAddCard,
+  KanbanCard,
+  KanbanColumn,
+  PageHeader,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Switch,
+} from "@primepaw/ui"
+
+import { ConfirmDelete } from "@/components/manage/confirm-delete"
 import { useStore } from "@/data/store"
 import { useCreateFactory } from "@/data/use-create-factory"
 import { uid } from "@/lib/id"
 import { factoryColumns, type Factory, type FactoryCard, type FactoryColumn } from "@/data/types"
 import { navigate } from "@/lib/router"
 import { relativeTime } from "@/lib/time"
-import { cn } from "@/lib/utils"
 
 const columnMeta: Record<FactoryColumn, { label: string; icon: LucideIcon; hint: string }> = {
   todo: { label: "Todo", icon: ListTodoIcon, hint: "Pulled from the workspace's tracker" },
@@ -173,13 +177,14 @@ function Board({ factory }: { factory: Factory }) {
           const cards = factory.cards.filter((c) => c.column === col)
           const isTarget = target?.column === col
           return (
-            <section
+            <KanbanColumn
               key={col}
-              aria-label={meta.label}
-              className={cn(
-                "flex w-72 shrink-0 flex-col rounded-xl border bg-muted/40 transition-colors",
-                isTarget && dragId && "border-primary/60 bg-primary/5",
-              )}
+              title={meta.label}
+              icon={meta.icon}
+              hint={meta.hint}
+              count={cards.length}
+              dropTarget={isTarget && !!dragId}
+              footer={col === "todo" && <KanbanAddCard onAdd={addCard} />}
               onDragOver={(e) => {
                 // Cards stop propagation, so this only fires over empty column space → drop at the end.
                 e.preventDefault()
@@ -190,53 +195,34 @@ function Board({ factory }: { factory: Factory }) {
                 drop()
               }}
             >
-              <header className="flex items-center gap-2 px-3 pt-3 pb-2">
-                <meta.icon className="size-4 text-muted-foreground" />
-                <h3 className="text-sm font-semibold">{meta.label}</h3>
-                <Badge variant="secondary" className="h-5 px-1.5 font-normal tabular-nums">
-                  {cards.length}
-                </Badge>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <span className="ml-auto cursor-help text-xs text-muted-foreground">?</span>
-                  </TooltipTrigger>
-                  <TooltipContent>{meta.hint}</TooltipContent>
-                </Tooltip>
-              </header>
-              <ol className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-2 pb-2">
-                {cards.map((c) => (
-                  <li
-                    key={c.id}
-                    onDragOver={(e) => {
-                      e.preventDefault()
-                      e.stopPropagation()
-                      if (c.id !== dragId) setTarget({ column: col, beforeId: c.id })
+              {cards.map((c) => (
+                <div
+                  key={c.id}
+                  onDragOver={(e) => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    if (c.id !== dragId) setTarget({ column: col, beforeId: c.id })
+                  }}
+                  onDrop={(e) => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    drop()
+                  }}
+                >
+                  {target?.beforeId === c.id && dragId && <div className="mb-2 h-0.5 rounded-full bg-primary" />}
+                  <BoardCard
+                    card={c}
+                    dragging={dragId === c.id}
+                    onDragStart={() => setDragId(c.id)}
+                    onDragEnd={() => {
+                      setDragId(null)
+                      setTarget(null)
                     }}
-                    onDrop={(e) => {
-                      e.preventDefault()
-                      e.stopPropagation()
-                      drop()
-                    }}
-                  >
-                    {target?.beforeId === c.id && dragId && <div className="mb-2 h-0.5 rounded-full bg-primary" />}
-                    <KanbanCard
-                      card={c}
-                      dragging={dragId === c.id}
-                      onDragStart={() => setDragId(c.id)}
-                      onDragEnd={() => {
-                        setDragId(null)
-                        setTarget(null)
-                      }}
-                    />
-                  </li>
-                ))}
-                {isTarget && !target?.beforeId && dragId && <li className="h-0.5 rounded-full bg-primary" />}
-                {cards.length === 0 && !isTarget && (
-                  <li className="rounded-lg border border-dashed p-4 text-center text-xs text-muted-foreground">No cards</li>
-                )}
-              </ol>
-              {col === "todo" && <AddCard onAdd={addCard} />}
-            </section>
+                  />
+                </div>
+              ))}
+              {isTarget && !target?.beforeId && dragId && <div key="drop-indicator" className="h-0.5 rounded-full bg-primary" />}
+            </KanbanColumn>
           )
         })}
       </div>
@@ -244,7 +230,7 @@ function Board({ factory }: { factory: Factory }) {
   )
 }
 
-function KanbanCard({
+function BoardCard({
   card,
   dragging,
   onDragStart,
@@ -258,92 +244,21 @@ function KanbanCard({
   const { agents } = useStore()
   const agent = agents.items.find((a) => a.id === card.agentId)
   return (
-    <article
-      draggable
+    <KanbanCard
+      title={card.title}
+      labels={card.labels}
+      ticket={card.ticket}
+      updated={relativeTime(card.updatedAt)}
+      agent={agent}
+      active={card.active}
+      ready={card.column === "merge"}
+      dragging={dragging}
       onDragStart={(e) => {
         e.dataTransfer.effectAllowed = "move"
         e.dataTransfer.setData("text/plain", card.id)
         onDragStart()
       }}
       onDragEnd={onDragEnd}
-      className={cn(
-        "group cursor-grab space-y-2 rounded-lg border bg-card p-3 shadow-xs transition hover:border-ring/50 active:cursor-grabbing",
-        dragging && "opacity-40",
-        card.active && "border-l-2 border-l-info",
-      )}
-    >
-      <div className="flex items-start gap-2">
-        <p className="min-w-0 flex-1 text-sm leading-snug">{card.title}</p>
-        {card.column === "merge" && <CheckCircle2Icon className="size-4 shrink-0 text-success" aria-label="Ready" />}
-      </div>
-      {card.labels.length > 0 && (
-        <div className="flex flex-wrap gap-1">
-          {card.labels.map((l) => (
-            <Badge key={l} variant="outline" className="h-5 px-1.5 text-[11px] font-normal">
-              {l}
-            </Badge>
-          ))}
-        </div>
-      )}
-      <footer className="flex items-center gap-2 text-xs text-muted-foreground">
-        {card.ticket && <code className="text-[11px]">{card.ticket}</code>}
-        <span className="ml-auto tabular-nums">{relativeTime(card.updatedAt)}</span>
-        {agent && (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <span className="relative">
-                <AgentAvatar agent={agent} size="sm" />
-                {card.active && (
-                  <span className="absolute -right-0.5 -bottom-0.5 size-2 animate-pulse rounded-full bg-info ring-2 ring-card" />
-                )}
-              </span>
-            </TooltipTrigger>
-            <TooltipContent>
-              {agent.name}
-              {card.active ? " is working on this" : ""}
-            </TooltipContent>
-          </Tooltip>
-        )}
-      </footer>
-    </article>
-  )
-}
-
-function AddCard({ onAdd }: { onAdd: (title: string) => void }) {
-  const [open, setOpen] = useState(false)
-  const [title, setTitle] = useState("")
-  if (!open)
-    return (
-      <Button variant="ghost" size="sm" className="m-2 mt-0 justify-start text-muted-foreground" onClick={() => setOpen(true)}>
-        <PlusIcon /> Add card
-      </Button>
-    )
-  return (
-    <form
-      className="m-2 mt-0 space-y-2"
-      onSubmit={(e) => {
-        e.preventDefault()
-        if (title.trim()) onAdd(title.trim())
-        setTitle("")
-        setOpen(false)
-      }}
-    >
-      <Input
-        autoFocus
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-        onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
-        placeholder="What should the factory build?"
-        aria-label="Card title"
-      />
-      <div className="flex gap-2">
-        <Button type="submit" size="sm" disabled={!title.trim()}>
-          Add
-        </Button>
-        <Button type="button" size="sm" variant="ghost" onClick={() => setOpen(false)}>
-          Cancel
-        </Button>
-      </div>
-    </form>
+    />
   )
 }

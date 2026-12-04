@@ -1,6 +1,6 @@
 import { ChevronRightIcon } from "lucide-react"
+import { PageHeader } from "@primepaw/ui"
 
-import { PageHeader } from "@/components/page-header"
 import { href } from "@/lib/router"
 
 /** Page header for settings pages: "Settings › Title", plus optional actions on the right. */

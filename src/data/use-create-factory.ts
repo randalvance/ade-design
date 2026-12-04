@@ -1,4 +1,4 @@
-import { accentColors } from "@/lib/icons"
+import { accentColors } from "@primepaw/ui"
 import { uid } from "@/lib/id"
 import { navigate } from "@/lib/router"
 

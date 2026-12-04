@@ -1,18 +1,12 @@
 import { BlocksIcon, PlugIcon, SearchIcon } from "lucide-react"
 import { useMemo, useState } from "react"
+import { Badge, Checkbox, cn, Input, Section, StatusDot } from "@primepaw/ui"
 
-import { Badge } from "@/components/ui/badge"
-import { Checkbox } from "@/components/ui/checkbox"
-import { Input } from "@/components/ui/input"
 import { useStore } from "@/data/store"
 import type { Capabilities, McpStatus } from "@/data/types"
 import { href } from "@/lib/router"
-import { cn } from "@/lib/utils"
-
-import { McpStatusDot } from "./mcp-status"
 
 import { MemorySection } from "./memory"
-import { Section } from "./section"
 
 interface Option {
   id: string
@@ -76,7 +70,7 @@ function OptionChecklist({
                 <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-2 text-sm font-medium">
-                    {o.status && <McpStatusDot status={o.status} />}
+                    {o.status && <StatusDot status={o.status} />}
                     {o.name}
                     {o.meta && (
                       <Badge variant="outline" className="h-4 px-1 font-mono text-[10px] font-normal">

@@ -1,20 +1,28 @@
 import { BotIcon, LockIcon } from "lucide-react"
 import { useEffect } from "react"
+import {
+  accentColors,
+  AgentAvatar,
+  Badge,
+  FieldLabel,
+  Input,
+  Section,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Textarea,
+} from "@primepaw/ui"
 
-import { AgentAvatar, AgentPhotoEditor } from "@/components/manage/agent-avatar"
+import { AgentPhotoEditor } from "@/components/manage/agent-photo-editor"
 import { CapabilitySections } from "@/components/manage/capabilities"
 import { ConfirmDelete } from "@/components/manage/confirm-delete"
 import { EditorColumn, ManagerLayout } from "@/components/manage/manager-layout"
-import { FieldLabel, Section } from "@/components/manage/section"
-import { Badge } from "@/components/ui/badge"
-import { Input } from "@/components/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
 import { models } from "@/data/mock"
 import { useStore } from "@/data/store"
 import { uid } from "@/lib/id"
 import type { Agent } from "@/data/types"
-import { accentColors } from "@/lib/icons"
 import { navigate } from "@/lib/router"
 
 export function AgentsPage({ id }: { id?: string }) {
@@ -52,7 +60,7 @@ export function AgentsPage({ id }: { id?: string }) {
       createLabel="New agent"
       renderItem={(a) => (
         <>
-          <AgentAvatar agent={a} size="sm" />
+          <AgentAvatar name={a.name} color={a.color} photo={a.photo} size="sm" />
           <span className="min-w-0 flex-1 truncate">{a.name}</span>
           {a.builtIn && <LockIcon className="size-3 text-muted-foreground" aria-label="Built-in" />}
         </>

@@ -17,7 +17,7 @@
 /* Scan the library's own sources for class names. */
 @source "./";
 /* Streamdown (used by AI Elements) ships Tailwind classes in its dist. */
-@source "../../../node_modules/streamdown/dist/*.js";
+@source "../node_modules/streamdown/dist/*.js";
 
 @custom-variant dark (&:where([data-appearance="dark"], [data-appearance="dark"] *));
 

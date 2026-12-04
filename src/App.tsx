@@ -1,17 +1,23 @@
 import { useEffect } from "react"
+import {
+  AgentAvatar,
+  EntityIcon,
+  PageHeader,
+  SidebarInset,
+  SidebarProvider,
+  StatusDot,
+  statusLabel,
+  ThemeProvider,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@primepaw/ui"
 
 import { AppSidebar } from "@/components/app-sidebar"
 import { Composer } from "@/components/chat/composer"
 import { Home } from "@/components/chat/home"
 import { MessageList } from "@/components/chat/message-list"
-import { AgentAvatar } from "@/components/manage/agent-avatar"
-import { EntityIcon } from "@/components/manage/entity-icon"
-import { PageHeader } from "@/components/page-header"
-import { ThemeProvider } from "@/components/theme-provider"
-import { ThreadStatusDot, threadStatusLabel } from "@/components/thread-status"
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import { TooltipProvider } from "@/components/ui/tooltip"
 import { StoreProvider, useStore } from "@/data/store"
 import { getLastAppHash, href, isSettingsRoute, navigate, useRoute } from "@/lib/router"
 import { AgentsPage } from "@/pages/agents-page"
@@ -42,9 +48,9 @@ function ThreadView() {
     <div className="flex h-svh flex-col overflow-hidden">
       <PageHeader>
         <div className="flex min-w-0 flex-1 items-center gap-2">
-          <ThreadStatusDot status={activeThread.status} />
+          <StatusDot status={activeThread.status} />
           <h2 className="truncate text-sm font-medium">{activeThread.title}</h2>
-          <span className="hidden text-xs text-muted-foreground sm:inline">{threadStatusLabel(activeThread.status)}</span>
+          <span className="hidden text-xs text-muted-foreground sm:inline">{statusLabel(activeThread.status)}</span>
           <div className="ml-auto hidden items-center gap-3 md:flex">
             {routed.length > 0 && (
               <div className="flex -space-x-1.5">
@@ -52,7 +58,7 @@ function ThreadView() {
                   <Tooltip key={a.id}>
                     <TooltipTrigger asChild>
                       <a href={href({ name: "agents", id: a.id })} className="rounded-full ring-2 ring-background">
-                        <AgentAvatar agent={a} size="sm" />
+                        <AgentAvatar name={a.name} color={a.color} photo={a.photo} size="sm" />
                       </a>
                     </TooltipTrigger>
                     <TooltipContent>Routed to {a.name}</TooltipContent>

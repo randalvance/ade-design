@@ -1,16 +1,21 @@
 import { BlocksIcon, CopyIcon, LockIcon } from "lucide-react"
 import { useEffect, useState } from "react"
+import {
+  Badge,
+  Button,
+  FieldLabel,
+  Input,
+  MessageResponse,
+  Section,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  Textarea,
+} from "@primepaw/ui"
 
-import { MessageResponse } from "@/components/ai-elements/message"
 import { ConfirmDelete } from "@/components/manage/confirm-delete"
 import { EditorColumn, ManagerLayout } from "@/components/manage/manager-layout"
-import { FieldLabel, Section } from "@/components/manage/section"
 import { UsedBy } from "@/components/manage/used-by"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Textarea } from "@/components/ui/textarea"
 import { useStore } from "@/data/store"
 import type { Skill } from "@/data/types"
 import { uid } from "@/lib/id"

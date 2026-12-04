@@ -38,7 +38,7 @@ devcontainer exec --workspace-folder . pnpm exec shadcn add @ai-elements/sources
 devcontainer exec --workspace-folder . pnpm exec shadcn add button --cwd libs/ui --diff src/components/ui/button.tsx   # compare with upstream
 ```
 
-Without `--cwd libs/ui`, the CLI uses the root `components.json` and installs into the app's `src/components`.
+Always pass `--cwd libs/ui`. The app has no `components.json` of its own: it imports everything from `@primepaw/ui`.
 
 - Files land in `src/components/ui` (or `src/components/ai-elements`). New npm dependencies are added to `libs/ui/package.json`.
 - Then export the component from `src/index.ts` and write a `*.stories.tsx` next to it.
@@ -53,7 +53,7 @@ The app's alias is `@/` (→ the root `src/`). The two don't overlap.
 
 ## Using it
 
-The package exports its source (`"."` → `src/index.ts`, `"./styles.css"`). With Tailwind v4, import the stylesheet once, in place of your own `@import "tailwindcss"`. It scans the library's sources for class names:
+The app at the repo root depends on it (`"@primepaw/ui": "workspace:*"`) and imports everything from `@primepaw/ui`. The package exports its source (`"."` → `src/index.ts`, `"./styles.css"`). With Tailwind v4, import the stylesheet once, in place of your own `@import "tailwindcss"`. It scans the library's sources for class names:
 
 ```css
 @import "@primepaw/ui/styles.css";

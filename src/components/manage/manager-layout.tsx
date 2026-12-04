@@ -1,10 +1,8 @@
 import { PlusIcon, SearchIcon } from "lucide-react"
 import { useMemo, useState } from "react"
+import { Button, cn, Input } from "@primepaw/ui"
 
 import { SettingsHeader } from "@/components/settings-header"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { cn } from "@/lib/utils"
 
 /**
  * List + editor layout for managing a collection (workspaces, agents).

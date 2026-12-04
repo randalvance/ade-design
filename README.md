@@ -7,8 +7,7 @@ UI prototype for **Primepaw**, an Agentic Development Environment. It runs entir
 - **[Nx](https://nx.dev)** monorepo: the app at the root (`ade-design`) and the component library in `libs/ui` (`ui`)
 - **Vite + React 19 + TypeScript**
 - **Tailwind CSS v4**
-- **[shadcn/ui](https://ui.shadcn.com)** (Radix base, Nova preset), with components in `src/components/ui`
-- **[AI Elements](https://ai-sdk.dev/elements)**: shadcn-registry chat components (conversation, message, prompt input, reasoning, tool calls, code blocks) in `src/components/ai-elements`. Like other shadcn components, they're copied into the repo, so you own and can edit them.
+- **[shadcn/ui](https://ui.shadcn.com)** (Radix base, Nova preset) and **[AI Elements](https://ai-sdk.dev/elements)** (shadcn-registry chat components), both in the `@primepaw/ui` library (`libs/ui`). The app imports every UI component, the themes and the stylesheet from `@primepaw/ui`. Like other shadcn components, they're copied into the repo, so you own and can edit them.
 
 Development runs in a dev container (see `AGENTS.md`). You need Docker (or OrbStack) and the [Dev Containers CLI](https://github.com/devcontainers/cli) on the host.
 
@@ -33,11 +32,10 @@ devcontainer exec --workspace-folder . pnpm exec nx show projects
 | `src/lib/router.ts` | Hash router: `#/`, `#/t/:id`, `#/factories/:id`, and settings at `#/settings[/workspaces|agents|skills|mcp/:id]` |
 | `src/components/app-sidebar.tsx` | Main mode: new thread, factories, threads. Settings mode: General, Workspaces, Agents, Skills, MCP servers |
 | `src/components/chat/` | Triage home, composer (prompt + mic + send only), message list |
-| `src/components/manage/` | Shared editors: icon picker, agent avatar, skills/MCP checklists, memory, list+editor layout |
+| `src/components/manage/` | App editors: agent photo editor, skills/MCP checklists, memory, list+editor layout, used-by, confirm delete |
 | `src/pages/` | Factories (Kanban) and the settings pages: General (appearance, shortcuts), Workspaces, Agents, Skills, MCP servers |
 | `src/data/mock.ts` | Seed workspaces, agents, factories, threads; skill/MCP/model catalogs; canned Triage replies |
 | `src/data/store.tsx` | In-memory store (CRUD per collection) and simulated streaming |
-| `src/themes/` | Theme tokens and registry |
 | `libs/ui/` | `@primepaw/ui`: the component library (shadcn primitives, AI Elements, Primepaw components, themes) with a Storybook. A pnpm workspace package with its own `components.json`: `pnpm exec shadcn add <name> --cwd libs/ui`. See `libs/ui/README.md` |
 | `design-system/` | Design system derived from the prototype: `tokens.json`, brand book (`README.md`), fonts, Lucide icons, and a standalone React component bundle (`window.Primepaw`) with a preview per component. Published at [claude.ai/artifact/5H2XcnffC5FCoSaVbk7TEF](https://claude.ai/artifact/5H2XcnffC5FCoSaVbk7TEF) |
 
@@ -56,16 +54,18 @@ devcontainer exec --workspace-folder . pnpm exec nx show projects
 Themes are plain CSS files that set shadcn's tokens, plus a few extras:
 
 - `--success`, `--warning`, `--info` for status colors (`bg-success`, `text-warning`, …)
-- `--syntax-*` for code highlighting. Shiki uses a CSS-variables theme (`src/lib/syntax-theme.ts`), so code blocks re-color with the app theme.
+- `--syntax-*` for code highlighting. Shiki uses a CSS-variables theme (`libs/ui/src/lib/syntax-theme.ts`), so code blocks re-color with the app theme.
 - `--radius`, so each theme can set its own corner shape
 
 Included themes: VS Code Dark Modern, VS Code Light Modern, Darcula, One Dark Pro, Nord.
 
 ### Adding a theme
 
-1. Copy `src/themes/nord.css` to `src/themes/<id>.css` and change the selector to `[data-theme="<id>"]` and the values.
-2. Import it in `src/themes/index.css`.
-3. Add an entry to `src/themes/registry.ts` (label, family, `appearance`, swatch).
+Themes live in the library (`libs/ui/src/themes`), so the app and Storybook share them.
+
+1. Copy `libs/ui/src/themes/nord.css` to `libs/ui/src/themes/<id>.css` and change the selector to `[data-theme="<id>"]` and the values.
+2. Import it in `libs/ui/src/themes/index.css`.
+3. Add an entry to `libs/ui/src/themes/registry.ts` (label, family, `appearance`, swatch).
 4. If it's a **light** theme, add its id to the `light` list in the pre-paint script in `index.html`.
 
 The active theme is stored in `localStorage` (`primepaw.theme`) and applied as `data-theme` / `data-appearance` on `<html>`. Tailwind's `dark:` variant follows `data-appearance`.

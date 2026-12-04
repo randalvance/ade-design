@@ -1,16 +1,24 @@
 import { ExternalLinkIcon, FolderIcon, FolderPlusIcon, LayersIcon, XIcon } from "lucide-react"
 import { useEffect, useState } from "react"
+import {
+  Badge,
+  Button,
+  EntityIcon,
+  FieldLabel,
+  IconPicker,
+  Input,
+  Section,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Textarea,
+} from "@primepaw/ui"
 
 import { CapabilitySections } from "@/components/manage/capabilities"
 import { ConfirmDelete } from "@/components/manage/confirm-delete"
-import { EntityIcon, IconPicker } from "@/components/manage/entity-icon"
 import { EditorColumn, ManagerLayout } from "@/components/manage/manager-layout"
-import { FieldLabel, Section } from "@/components/manage/section"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Textarea } from "@/components/ui/textarea"
 import { useStore } from "@/data/store"
 import { uid } from "@/lib/id"
 import type { TrackerKind, Workspace } from "@/data/types"

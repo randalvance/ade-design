@@ -1,9 +1,7 @@
 import { PaletteIcon } from "lucide-react"
 import { Fragment } from "react"
-
-import { useTheme } from "@/components/theme-provider"
-import { Button } from "@/components/ui/button"
 import {
+  Button,
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuLabel,
@@ -11,9 +9,15 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import { themes, type ThemeDefinition, type ThemeId } from "@/themes/registry"
+  type ThemeDefinition,
+  type ThemeId,
+  themes,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+  useTheme,
+} from "@primepaw/ui"
+
 
 export function ThemeSwatch({ theme }: { theme: ThemeDefinition }) {
   const [bg, side, primary, accent] = theme.swatch
