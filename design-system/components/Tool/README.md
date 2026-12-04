@@ -5,6 +5,6 @@ A collapsible record of one tool call: a wrench, the tool name, a status badge a
 - Bordered with `radius-md`; the header has 12px padding. The status badge is `secondary` and pill-shaped: Pending, Running (the clock pulses), Awaiting Approval (`warning`), Completed (`success`), Error (`destructive`), Denied (`warning`).
 - Open, it shows "PARAMETERS" and "RESULT" overlines over 12px mono payloads on 50% `muted`. Errors use 10% `destructive` with `destructive` text.
 - It is collapsed by default. Open it by default when the call failed, as the message list does.
-- The consumer provides `name`, `state`, `input`, and `output` or `errorText`.
+- Compose `ToolHeader` (`type`, `toolName`, `title`, `state`) and a `ToolContent` with `ToolInput` (`input`) and `ToolOutput` (`output`, `errorText`).
 
-Hand-written from `src/components/ai-elements/tool.tsx`.
+From `libs/ui/src/components/ai-elements/tool.tsx` in `@primepaw/ui`: `Tool`, `ToolHeader`, `ToolContent`, `ToolInput`, `ToolOutput`.

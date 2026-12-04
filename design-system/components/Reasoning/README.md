@@ -6,4 +6,4 @@ A collapsible "Thought for N seconds" line above an assistant reply, holding the
 - While streaming, the label is a Shimmer reading "Thinking...". After that it reads "Thought for N seconds".
 - Keep it collapsed by default. The reasoning supports the answer and never replaces it.
 
-Hand-written from `src/components/ai-elements/reasoning.tsx`.
+From `libs/ui/src/components/ai-elements/reasoning.tsx` in `@primepaw/ui`: `Reasoning`, `ReasoningTrigger`, `ReasoningContent`.

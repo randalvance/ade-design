@@ -1,18 +1,22 @@
 <!-- @dsCard group="Chat" height=470 -->
 <!doctype html>
 <html>
-<head><meta charset="utf-8"><title>Tool — preview</title>
-</head>
+<head><meta charset="utf-8"><title>Tool — preview</title></head>
 <body>
-<div id="root" class="pp-stage pp-stage--col"></div>
+<div id="root" class="p-4"></div>
 <script>
-  var P = window.Primepaw, h = React.createElement;
-  ReactDOM.createRoot(document.getElementById('root')).render(
-h('div',{className:'pp-stack',style:{width:'100%',maxWidth:640}},
- h(P.Tool,{name:'search_ci_runs',state:'output-available',defaultOpen:true,input:{workflow:'e2e',spec:'checkout.spec.ts',last:20},output:'6 failures / 20 runs · all at step \"address autocomplete\"'}),
- h(P.Tool,{name:'route_to_agent',state:'input-available'}),
- h(P.Tool,{name:'query_traces',state:'output-error',errorText:'Sentry: 401 Unauthorized'}))
-  );
+  var P = window.Primepaw, L = P.Lucide, h = React.createElement;
+  function mount(el) {
+    ReactDOM.createRoot(document.getElementById('root')).render(h(P.TooltipProvider, { delayDuration: 0 }, el));
+  }
+mount(h('div', { className: 'grid w-[40rem] gap-2' },
+    h(P.Tool, { defaultOpen: true },
+      h(P.ToolHeader, { type: 'dynamic-tool', toolName: 'search_ci_runs', title: 'Search CI runs', state: 'output-available' }),
+      h(P.ToolContent, null,
+        h(P.ToolInput, { input: { workflow: 'e2e', spec: 'checkout.spec.ts', last: 20 } }),
+        h(P.ToolOutput, { output: { failures: 6, runs: 20, step: 'address autocomplete' } }))),
+    h(P.Tool, null, h(P.ToolHeader, { type: 'dynamic-tool', toolName: 'route_to_agent', title: 'Route to agent', state: 'input-available' })),
+    h(P.Tool, null, h(P.ToolHeader, { type: 'dynamic-tool', toolName: 'query_traces', title: 'Query traces', state: 'output-error' }))));
 </script>
 </body>
 </html>

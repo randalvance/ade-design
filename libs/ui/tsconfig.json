@@ -30,6 +30,7 @@
   },
   "include": [
     ".storybook",
+    "design-system",
     "src",
     "vite.config.ts",
     "vitest.config.ts"

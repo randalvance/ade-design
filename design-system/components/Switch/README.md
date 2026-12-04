@@ -7,4 +7,4 @@ An on/off toggle that takes effect immediately: turning a factory or MCP server 
 - The thumb is `primary-foreground` when on and `foreground` when off (dark themes); it is `background` in Light Modern.
 - Always give it a visible label or `aria-label`. Use a Checkbox in forms that are saved later.
 
-Hand-written from `src/components/ui/switch.tsx`.
+From `libs/ui/src/components/ui/switch.tsx` in `@primepaw/ui`: `Switch`.

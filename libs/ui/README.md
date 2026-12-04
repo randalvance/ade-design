@@ -1,6 +1,6 @@
 # @primepaw/ui
 
-Primepaw's component library, built from the design system in `design-system/` and the prototype's components. It holds the real source, not the hand-written recreations in `design-system/components/bundle.js`.
+Primepaw's component library, built from the design system in `design-system/` and the prototype's components. The design system's component bundle is generated from it (see [Design System bundle](#design-system-bundle)).
 
 It's a pnpm workspace package (`@primepaw/ui`) and an Nx project (`ui`).
 
@@ -11,7 +11,9 @@ It's a pnpm workspace package (`@primepaw/ui`) and an Nx project (`ui`).
 | `src/components/primepaw` | Product components: `Icon`, `EntityIcon`/`IconPicker`, `AgentAvatar`, `StatusDot`, `Section`, `PageHeader`, `AppMark`, `KanbanCard`/`KanbanColumn`/`KanbanAddCard`, `ThemeProvider` |
 | `src/themes` | The five themes (CSS) and the theme registry |
 | `src/styles.css` | Tailwind v4 + tokens + themes + fonts. The one stylesheet to import |
+| `src/base.css` | `styles.css` without the font files, for hosts that declare the fonts themselves |
 | `src/stories` | Foundations (colors, type, shape, icons), patterns and story fixtures |
+| `design-system/` | Builds the Design System artifact's files in the repo's `design-system/` from this library |
 
 Every component has a `*.stories.tsx` next to it.
 
@@ -25,6 +27,7 @@ devcontainer exec --workspace-folder . pnpm build-storybook    # static build �
 devcontainer exec --workspace-folder . pnpm build:ui           # library → libs/ui/dist
 devcontainer exec --workspace-folder . pnpm exec nx run ui:typecheck
 devcontainer exec --workspace-folder . pnpm exec nx run ui:test       # every story as a test (or: pnpm test)
+devcontainer exec --workspace-folder . pnpm design-system      # nx run ui:design-system → ../../design-system
 ```
 
 `build` writes `dist/index.js` (ESM, all dependencies external), `dist/styles.css` (precompiled, with the fonts inlined) and type declarations in `dist/types`. Outputs stay inside `libs/ui`, because the app builds into the root `dist/` and empties it first.
@@ -107,6 +110,24 @@ import { Button, ThemeProvider, TooltipProvider } from "@primepaw/ui"
   </TooltipProvider>
 </ThemeProvider>
 ```
+
+## Design System bundle
+
+The Design System artifact (`design-system/` at the repo root, published at [claude.ai/artifact/5H2XcnffC5FCoSaVbk7TEF](https://claude.ai/artifact/5H2XcnffC5FCoSaVbk7TEF)) runs this library, not a copy of it. `pnpm design-system` (`nx run ui:design-system`) writes:
+
+| File | From |
+| --- | --- |
+| `components/bundle.js` | `design-system/entry.ts`: every export of `src/index.ts`, plus lucide-react as `Lucide`, as one classic script assigning `window.Primepaw` |
+| `components/bundle.css` | `design-system/bundle.css`: `src/base.css` compiled by Tailwind, scanning `src` and the previews |
+| `components/lib/react.js`, `react-dom.js` | React 19 as `window.React` and `window.ReactDOM` (React 19 ships no UMD build) |
+| `components/index.d.ts` | `design-system/write-types.mjs`: each component's own props, read with the TypeScript 6 API |
+| `tokens.json` (colors, radii, `meta`), `fonts/` | `design-system/sync-tokens.mjs`: the theme CSS and `@fontsource-variable` |
+
+It then renders every `components/<Name>/preview.html` in headless Chromium (`design-system/check.mjs`) and fails on a script error or an empty preview. Pass `--theme <id>` or `--screenshots <dir>` to `node design-system/check.mjs` to check another theme or look at the output.
+
+- The page caps `bundle.js` at 6 MB. Two stand-ins in `design-system/shims` keep it at about 3 MB: Shiki with nine languages on its JavaScript regex engine, and a Mermaid that shows a diagram's source. The app and `dist/` use the real packages.
+- Previews, component guidelines (`components/<Name>/README.md`), the brand book and token usage notes are written by hand. `design-system/components.json` lists the components that get a card, in page order, with their source files.
+- After a run, publish the changed files to the artifact.
 
 ## Notes
 

@@ -53,6 +53,14 @@ Status always carries a word or icon as well as its color. Every icon-only butto
 
 ## Using the components
 
-`components/bundle.js` defines `window.Primepaw` (React 18): Button, Input, Select, Tabs, Badge, StatusDot, EntityIcon, AgentAvatar, Card, Section, Empty, DropdownMenu, Dialog, Sidebar, PageHeader, Message, Tool, Reasoning, CodeBlock, PromptInput, KanbanCard, KanbanColumn and more. Load tokens.css, then `components/bundle.css`. The components are hand-written recreations of the shadcn (radix-nova) and AI Elements components in the prototype. They match its sizes and tokens, but are not its source. Overlays (menus, tooltip, dialog) render in place for documentation.
+`components/bundle.js` is the real component library, `@primepaw/ui` (`libs/ui` in the primepaw-design repository), built as one script that defines `window.Primepaw`. It runs on React 19, which `components/lib/react.js` and `components/lib/react-dom.js` load first as `window.React` and `window.ReactDOM`. Load tokens.css, then `components/bundle.css` (the library's Tailwind build, themes included), then the scripts.
 
-Not synced: Tailwind's `calc()` radius scale is resolved to fixed px per theme. The `color-mix()` hovers and tints live in `bundle.css`, not in tokens. The prototype's Radix behaviour (portals, keyboard navigation in menus), Shiki highlighting, Streamdown markdown, the sheet, popover, hover card, command palette, scroll area and button group are not reproduced.
+Everything the library exports is on `window.Primepaw`: the shadcn (radix-nova) primitives, the AI Elements and the Primepaw components, plus `cn`, `themes`, `entityColors` and `iconNames`. Lucide icons are on `Primepaw.Lucide` (`Primepaw.Lucide.PlusIcon`). Components compose the way they do in the app, for example `Select` with `SelectTrigger`, `SelectValue`, `SelectContent` and `SelectItem`; each component's preview shows the parts it needs. Wrap anything with tooltips in `TooltipProvider`, and a sidebar or page header in `SidebarProvider`. Menus, selects, tooltips and dialogs are Radix and render in portals, with keyboard support.
+
+The bundle mirrors the `data-theme` on `<html>` into `data-appearance`, which the library's `dark:` styles use. In an app, use the library's `ThemeProvider` instead.
+
+Don't edit these files here: `pnpm design-system` in the repository rebuilds `components/bundle.js`, `bundle.css`, `index.d.ts` and `lib/`, and refreshes the theme colors, radii and fonts in `tokens.json` from the library's CSS. Usage notes, the type scale, spacing, shadows and sizes in `tokens.json`, this README and the component guidelines are written by hand.
+
+Not synced:
+- Tailwind's `calc()` radius scale is resolved to fixed px per theme in `tokens.json`; `bundle.css` carries the real per-theme `--radius`, and it also carries each theme's colors, so a color changed only on this page is overridden by `bundle.css`. Change colors in `libs/ui/src/themes`.
+- To stay under the page's 6 MB limit, the bundle's Shiki carries only TypeScript, TSX, JavaScript, JSX, JSON, shell, CSS, YAML and diff (other languages show as plain text), and Mermaid diagrams in messages show their source. The app has both in full.

@@ -7,4 +7,4 @@ A work item on a factory board: title, labels, ticket, last update and the agent
 - Labels are outline Badges at 11px. The ticket (#1436, PAW-84) is 11px mono. The time is relative and tabular (12m, 2d).
 - Cards in Merge show a `success` check labelled "Ready".
 
-Hand-written from `src/pages/factories-page.tsx`.
+From `libs/ui/src/components/primepaw/kanban.tsx` in `@primepaw/ui`: `KanbanCard`.

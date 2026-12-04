@@ -72,6 +72,17 @@
         "cwd": "libs/ui",
         "command": "storybook build --output-dir storybook-static"
       }
+    },
+    "design-system": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/ui",
+        "parallel": false,
+        "commands": [
+          "node design-system/build.mjs",
+          "node design-system/check.mjs"
+        ]
+      }
     }
   }
 }

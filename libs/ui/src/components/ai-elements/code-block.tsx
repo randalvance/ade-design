@@ -406,11 +406,17 @@ export const CodeBlockContent = ({
   useEffect(() => {
     let cancelled = false;
 
-    highlightCode(code, language, (result) => {
+    const update = (result: TokenizedCode) => {
       if (!cancelled) {
         setAsyncTokens(result);
       }
-    });
+    };
+    // Highlighting can finish between render and this effect (the render's
+    // lookup started it). Then the result is cached and no callback comes.
+    const cached = highlightCode(code, language, update);
+    if (cached) {
+      update(cached);
+    }
 
     return () => {
       cancelled = true;

@@ -12,7 +12,8 @@
     "storybook": "nx run ui:storybook",
     "build:ui": "nx run ui:build",
     "build-storybook": "nx run ui:build-storybook",
-    "test": "nx run-many -t test"
+    "test": "nx run-many -t test",
+    "design-system": "nx run ui:design-system"
   },
   "dependencies": {
     "@primepaw/ui": "workspace:*",

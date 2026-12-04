@@ -7,4 +7,4 @@ A 20px tag for counts, labels and status, with corners at `radius-4xl` so it rea
 - Icons are 12px. In the Tool header the status icon stays 16px and gets its own tone: success, warning or destructive.
 - Use lowercase for labels a person typed and title case for system states (Completed, Running).
 
-Hand-written from `src/components/ui/badge.tsx`.
+From `libs/ui/src/components/ui/badge.tsx` in `@primepaw/ui`: `Badge`.

@@ -7,4 +7,4 @@ Switches between views of one thing: Edit and Preview for a skill, or Tools, Env
 - Triggers are 14px medium. Inactive triggers are `muted-foreground` (60% `foreground` in Light Modern).
 - Keep it to two to four short, title-case nouns.
 
-Hand-written from `src/components/ui/tabs.tsx`.
+From `libs/ui/src/components/ui/tabs.tsx` in `@primepaw/ui`: `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`.

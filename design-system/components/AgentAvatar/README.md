@@ -6,4 +6,4 @@ An agent's face: its photo, or up to two white initials on a 135° gradient from
 - The consumer provides `name`, `color` (an `entity-*` token) and an optional `photo` URL.
 - Initials are semibold and white. Every `entity-*` color is dark enough at the gradient's dark end for them to read.
 
-Hand-written from `src/components/manage/agent-avatar.tsx`.
+From `libs/ui/src/components/primepaw/agent-avatar.tsx` in `@primepaw/ui`: `AgentAvatar`.

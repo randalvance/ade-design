@@ -6,4 +6,4 @@ A short label for an icon-only control, shown on hover or focus with no delay.
 - One to three words ("Dictate", "New thread"), plus an optional Kbd with the shortcut.
 - Never put essential information or interactive content in it.
 
-Hand-written from `src/components/ui/tooltip.tsx`.
+From `libs/ui/src/components/ui/tooltip.tsx` in `@primepaw/ui`: `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent`.

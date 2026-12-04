@@ -6,4 +6,4 @@ Animated `muted-foreground` text with a moving `background` highlight, for statu
 - It runs for 2s per sweep. The highlight spread scales with text length (2px per character).
 - It stops under prefers-reduced-motion.
 
-Hand-written from `src/components/ai-elements/shimmer.tsx`.
+From `libs/ui/src/components/ai-elements/shimmer.tsx` in `@primepaw/ui`: `Shimmer`.

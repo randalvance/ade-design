@@ -6,4 +6,4 @@ A titled settings block used by the Workspace and Agent editors: Instructions, S
 - The body has 16px padding.
 - Descriptions are one sentence saying what the setting does: "Added to every request in this workspace."
 
-Hand-written from `src/components/manage/section.tsx`.
+From `libs/ui/src/components/primepaw/section.tsx` in `@primepaw/ui`: `Section`, `FieldLabel`.

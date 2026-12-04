@@ -7,4 +7,4 @@ A pill-shaped prompt starter under the home composer; clicking it sends the text
 - Write each one the way a person would type it: "Fix the flaky checkout e2e test". No trailing period, and keep it under about 45 characters.
 - Show three or four at a time, only on the empty home screen.
 
-Hand-written from `src/components/ai-elements/suggestion.tsx`.
+From `libs/ui/src/components/ai-elements/suggestion.tsx` in `@primepaw/ui`: `Suggestions`, `Suggestion`.

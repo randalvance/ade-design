@@ -6,4 +6,4 @@ The tinted square that identifies a workspace or factory: a Lucide glyph in an a
 - The consumer provides `icon` (a key from the curated set: paw, app, globe, server, database, cloud, code, terminal, palette, layers, blocks, box, smartphone, cart, dashboard, shield, bug, flask, rocket, zap, sparkles, brain, bot, cpu, cog, wrench, hammer, factory, workflow, folder) and `color`, one of the ten `entity-*` tokens.
 - A factory that is turned off uses `muted` (50% opacity, grayscale) and puts its name in `muted-foreground`.
 
-Hand-written from `src/components/manage/entity-icon.tsx`.
+From `libs/ui/src/components/primepaw/entity-icon.tsx` in `@primepaw/ui`: `EntityIcon`, `IconPicker`.

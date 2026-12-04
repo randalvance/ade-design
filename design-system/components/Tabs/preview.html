@@ -1,15 +1,27 @@
-<!-- @dsCard group="Forms" height=120 -->
+<!-- @dsCard group="Forms" height=150 -->
 <!doctype html>
 <html>
-<head><meta charset="utf-8"><title>Tabs — preview</title>
-</head>
+<head><meta charset="utf-8"><title>Tabs — preview</title></head>
 <body>
-<div id="root" class="pp-stage"></div>
+<div id="root" class="p-4"></div>
 <script>
-  var P = window.Primepaw, h = React.createElement;
-  ReactDOM.createRoot(document.getElementById('root')).render(
-h('div',{className:'pp-stack',style:{gap:16}}, h(P.Tabs,{tabs:[{value:'edit',label:'Edit'},{value:'preview',label:'Preview'}]}), h(P.Tabs,{variant:'line',tabs:[{value:'tools',label:'Tools',icon:'wrench'},{value:'env',label:'Environment'},{value:'json',label:'mcp.json',icon:'code'}]}))
-  );
+  var P = window.Primepaw, L = P.Lucide, h = React.createElement;
+  function mount(el) {
+    ReactDOM.createRoot(document.getElementById('root')).render(h(P.TooltipProvider, { delayDuration: 0 }, el));
+  }
+mount(h('div', { className: 'flex flex-col gap-6' },
+    h(P.Tabs, { defaultValue: 'edit' },
+      h(P.TabsList, null, h(P.TabsTrigger, { value: 'edit' }, 'Edit'), h(P.TabsTrigger, { value: 'preview' }, 'Preview')),
+      h(P.TabsContent, { value: 'edit', className: 'text-sm text-muted-foreground' }, 'Write the agent’s instructions.'),
+      h(P.TabsContent, { value: 'preview', className: 'text-sm text-muted-foreground' }, 'How the instructions render.')),
+    h(P.Tabs, { defaultValue: 'tools' },
+      h(P.TabsList, { variant: 'line' },
+        h(P.TabsTrigger, { value: 'tools' }, h(L.WrenchIcon), 'Tools'),
+        h(P.TabsTrigger, { value: 'env' }, 'Environment'),
+        h(P.TabsTrigger, { value: 'json' }, h(L.CodeIcon), 'mcp.json')),
+      h(P.TabsContent, { value: 'tools', className: 'text-sm text-muted-foreground' }, '12 tools'),
+      h(P.TabsContent, { value: 'env', className: 'text-sm text-muted-foreground' }, '2 variables'),
+      h(P.TabsContent, { value: 'json', className: 'text-sm text-muted-foreground' }, 'Raw config'))));
 </script>
 </body>
 </html>

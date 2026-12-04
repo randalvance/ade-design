@@ -7,4 +7,4 @@ An 8px status dot for threads and MCP servers. It always carries a label in `ari
 - `sm` (6px) is for sidebar badges, such as the dot beside a running factory's count.
 - Color alone never carries the meaning. Keep the label, and show the word wherever there is room.
 
-Hand-written from `src/components/thread-status.tsx, src/components/manage/mcp-status.tsx`.
+From `libs/ui/src/components/primepaw/status-dot.tsx` in `@primepaw/ui`: `StatusDot`, `statusLabel`.
