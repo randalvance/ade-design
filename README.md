@@ -40,6 +40,13 @@ devcontainer exec --workspace-folder . pnpm exec nx show projects
 | `libs/ui/` | `@primepaw/ui`: the component library (shadcn primitives, AI Elements, Primepaw components, themes) with a Storybook. A pnpm workspace package with its own `components.json`: `pnpm exec shadcn add <name> --cwd libs/ui`. See `libs/ui/README.md` |
 | `design-system/` | The design system: brand book (`README.md`), `tokens.json`, fonts, Lucide icons, and `@primepaw/ui` built as one script (`window.Primepaw`) with a preview per component. The bundle, types and theme tokens are generated with `pnpm design-system`. Published at [claude.ai/artifact/5H2XcnffC5FCoSaVbk7TEF](https://claude.ai/artifact/5H2XcnffC5FCoSaVbk7TEF) |
 
+## CI
+
+`.github/workflows/ci.yml` runs on every push to `main` (and on pull requests), inside the dev container:
+
+1. `nx affected -t build typecheck oxlint test`, against the last commit with a green run.
+2. `pnpm design-system`, then fails if that leaves any change: the committed `design-system/` files must match what `libs/ui` builds. If it fails, run `devcontainer exec --workspace-folder . pnpm design-system`, commit the output and republish the artifact.
+
 ## Concepts
 
 - **Triage**: the home composer is just a prompt. Triage picks the workspace, agent and model.

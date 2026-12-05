@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  # nx-set-shas reads past workflow runs to find the last green commit.
+  actions: read
+
+jobs:
+  check:
+    name: Build, lint, test and design-system drift
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Nx compares against the last green commit, so it needs history.
+          fetch-depth: 0
+
+      # Sets NX_BASE (last commit on main with a green run) and NX_HEAD.
+      - uses: nrwl/nx-set-shas@v4
+
+      # Everything runs in the project's dev container (.devcontainer), as
+      # AGENTS.md requires: same Node, pnpm, native binaries and Chromium.
+      # Its postCreateCommand installs dependencies and Chromium.
+      - name: Run checks in the dev container
+        uses: devcontainers/ci@v0.3
+        with:
+          push: never
+          env: |
+            CI=true
+            NX_BASE=${{ env.NX_BASE }}
+            NX_HEAD=${{ env.NX_HEAD }}
+          runCmd: |
+            set -euo pipefail
+            git config --global --add safe.directory "$PWD"
+
+            echo "::group::nx affected (base $NX_BASE)"
+            pnpm exec nx affected -t build typecheck oxlint test --base="$NX_BASE" --head="$NX_HEAD" --output-style=static
+            echo "::endgroup::"
+
+            # Rebuilds the design system's generated files from libs/ui and
+            # renders every preview. The committed files must match.
+            echo "::group::pnpm design-system"
+            pnpm design-system --output-style=static
+            echo "::endgroup::"
+            if [ -n "$(git status --porcelain)" ]; then
+              echo "::error::design-system/ is out of date with libs/ui. Run 'devcontainer exec --workspace-folder . pnpm design-system', commit the output, and republish the artifact."
+              git status --short
+              git --no-pager diff --stat
+              exit 1
+            fi

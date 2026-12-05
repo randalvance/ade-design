@@ -64,7 +64,8 @@ for (const [name, value] of declarations(themeBlock[1])) {
   multipliers.set(name, m ? Number(m[1]) : value === "var(--radius)" ? 1 : null)
 }
 
-const tokens = JSON.parse(readFileSync(tokensPath, "utf8"))
+const before = readFileSync(tokensPath, "utf8")
+const tokens = JSON.parse(before)
 const changes = { changed: [], added: [], dropped: [] }
 
 // Colors: update in place, keeping usage notes and order.
@@ -134,10 +135,15 @@ tokens.meta = {
       `libs/ui/${file}`,
     ]),
   ),
-  synced: new Date().toISOString().slice(0, 10),
+  // Kept from the last sync; set to today below only if the tokens changed.
+  synced: tokens.meta?.synced,
 }
+// The date moves only when something else does, so a run that changes
+// nothing leaves tokens.json as it was (CI fails if a run leaves a diff).
+const serialize = () => `${JSON.stringify(tokens, null, 2)}\n`
+if (serialize() !== before) tokens.meta.synced = new Date().toISOString().slice(0, 10)
 
-writeFileSync(tokensPath, `${JSON.stringify(tokens, null, 2)}\n`)
+writeFileSync(tokensPath, serialize())
 writeFileSync(path.join(dsRoot, "tokens.css"), tokensCss(tokens, { title: tokens.name }))
 
 console.log(`tokens.json: ${tokens.color.tokens.length} colors × ${themes.length} themes, ${tokens.radius.tokens.length} radii`)
