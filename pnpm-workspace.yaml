@@ -1,2 +1,14 @@
 packages:
   - libs/*
+
+# Security fixes for transitive dependencies (Dependabot alerts). Remove an
+# entry once the packages that pull it in depend on the patched version.
+overrides:
+  # eslint (via @nx/oxlint) and execa (via shadcn)
+  cross-spawn@7: ^7.1.1
+  # mermaid (via @streamdown/mermaid)
+  dompurify@3: ^3.5.0
+  # @streamdown/math, rehype-katex and mermaid all ask for ^0.16
+  katex: ^0.18.2
+  # ts-morph (via shadcn) asks for ^10, nx for ^11
+  minimatch@>=7 <11.0.10: ^11.0.10
