@@ -33,7 +33,7 @@ function ThreadView() {
     return (
       <div className="flex h-svh flex-col">
         <PageHeader>
-          <h2 className="text-sm font-medium">Thread not found</h2>
+          <h1 className="text-sm font-medium">Thread not found</h1>
         </PageHeader>
         <p className="p-6 text-sm text-muted-foreground">
           This thread doesn't exist anymore. <a className="underline" href={href({ name: "home" })}>Start a new one</a>.
@@ -49,7 +49,7 @@ function ThreadView() {
       <PageHeader>
         <div className="flex min-w-0 flex-1 items-center gap-2">
           <StatusDot status={activeThread.status} />
-          <h2 className="truncate text-sm font-medium">{activeThread.title}</h2>
+          <h1 className="truncate text-sm font-medium">{activeThread.title}</h1>
           <span className="hidden text-xs text-muted-foreground sm:inline">{statusLabel(activeThread.status)}</span>
           <div className="ml-auto hidden items-center gap-3 md:flex">
             {routed.length > 0 && (
@@ -57,7 +57,7 @@ function ThreadView() {
                 {routed.map((a) => (
                   <Tooltip key={a.id}>
                     <TooltipTrigger asChild>
-                      <a href={href({ name: "agents", id: a.id })} className="rounded-full ring-2 ring-background">
+                      <a href={href({ name: "agents", id: a.id })} className="rounded-full ring-2 ring-background" aria-label={a.name}>
                         <AgentAvatar name={a.name} color={a.color} photo={a.photo} size="sm" />
                       </a>
                     </TooltipTrigger>

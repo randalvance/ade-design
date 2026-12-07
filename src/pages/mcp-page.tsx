@@ -25,6 +25,7 @@ import {
   statusLabel,
   Switch,
   Tabs,
+  TabsContent,
   TabsList,
   TabsTrigger,
   Textarea,
@@ -154,12 +155,14 @@ function McpEditor({ server: m }: { server: McpServer }) {
 
       <StatusBanner server={m} connecting={connecting} onConnect={connect} />
 
-      <Section
-        title="Connection"
-        description="How Primepaw starts or reaches this server."
-        action={
-          <Tabs value={m.transport} onValueChange={(v) => patch({ transport: v as McpTransport, status: "disconnected" })}>
-            <TabsList className="h-8">
+      {/* The transport tabs sit in the section header; Tabs wraps the whole
+          section so each tab controls its panel below. */}
+      <Tabs value={m.transport} onValueChange={(v) => patch({ transport: v as McpTransport, status: "disconnected" })}>
+        <Section
+          title="Connection"
+          description="How Primepaw starts or reaches this server."
+          action={
+            <TabsList className="h-8" aria-label="Transport">
               <TabsTrigger value="stdio" className="font-mono text-xs">
                 stdio
               </TabsTrigger>
@@ -167,11 +170,9 @@ function McpEditor({ server: m }: { server: McpServer }) {
                 http
               </TabsTrigger>
             </TabsList>
-          </Tabs>
-        }
-      >
-        {m.transport === "stdio" ? (
-          <div className="grid gap-4">
+          }
+        >
+          <TabsContent value="stdio" className="grid gap-4">
             <div className="space-y-1.5">
               <FieldLabel htmlFor="mcp-command">Command</FieldLabel>
               <Input
@@ -192,9 +193,8 @@ function McpEditor({ server: m }: { server: McpServer }) {
                 className="min-h-20 font-mono text-[13px]"
               />
             </div>
-          </div>
-        ) : (
-          <div className="space-y-1.5">
+          </TabsContent>
+          <TabsContent value="http" className="space-y-1.5">
             <FieldLabel htmlFor="mcp-url">Server URL</FieldLabel>
             <Input
               id="mcp-url"
@@ -203,9 +203,9 @@ function McpEditor({ server: m }: { server: McpServer }) {
               placeholder="https://example.com/mcp"
               className="font-mono text-[13px]"
             />
-          </div>
-        )}
-      </Section>
+          </TabsContent>
+        </Section>
+      </Tabs>
 
       <KeyValueSection
         title={m.transport === "stdio" ? "Environment variables" : "Headers"}

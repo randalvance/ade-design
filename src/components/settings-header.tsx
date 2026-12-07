@@ -23,7 +23,7 @@ export function SettingsHeader({
         </a>
         <ChevronRightIcon className="size-3.5 text-muted-foreground" />
         <Icon className="size-4 text-muted-foreground" />
-        <h2 className="truncate font-medium">{title}</h2>
+        <h1 className="truncate font-medium">{title}</h1>
         {count !== undefined && <span className="text-xs text-muted-foreground tabular-nums">{count}</span>}
       </nav>
       {children && <div className="ml-auto flex items-center gap-2">{children}</div>}

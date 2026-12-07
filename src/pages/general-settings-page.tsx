@@ -18,7 +18,7 @@ export function GeneralSettingsPage() {
   return (
     <div className="flex h-svh flex-col overflow-hidden">
       <SettingsHeader title="General" icon={SlidersHorizontalIcon} />
-      <main className="min-h-0 flex-1 overflow-y-auto">
+      <div className="min-h-0 flex-1 overflow-y-auto">
         <EditorColumn>
           <Section title="Appearance" description="Color theme for the whole app, including code blocks.">
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3" role="radiogroup" aria-label="Color theme">
@@ -43,7 +43,7 @@ export function GeneralSettingsPage() {
             </ul>
           </Section>
         </EditorColumn>
-      </main>
+      </div>
     </div>
   )
 }

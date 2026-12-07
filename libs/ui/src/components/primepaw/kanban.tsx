@@ -127,7 +127,7 @@ export function KanbanColumn({
     >
       <header className="flex items-center gap-2 px-3 pt-3 pb-2">
         {ColumnIcon && <ColumnIcon className="size-4 text-muted-foreground" />}
-        <h3 className="text-sm font-semibold">{title}</h3>
+        <h2 className="text-sm font-semibold">{title}</h2>
         <Badge variant="secondary" className="h-5 px-1.5 font-normal tabular-nums">
           {count ?? items.length}
         </Badge>

@@ -65,7 +65,7 @@ export function FactoriesPage({ id }: { id?: string }) {
     return (
       <div className="flex h-svh flex-col">
         <PageHeader>
-          <h2 className="text-sm font-medium">Factories</h2>
+          <h1 className="text-sm font-medium">Factories</h1>
         </PageHeader>
         <Empty className="flex-1">
           <EmptyHeader>
@@ -97,6 +97,8 @@ function FactoryView({ factory }: { factory: Factory }) {
   return (
     <div className="flex h-svh flex-col overflow-hidden">
       <PageHeader className="h-auto min-h-12 flex-wrap gap-y-2 py-2">
+        {/* The visible title is the editable name below. */}
+        <h1 className="sr-only">{factory.name || "Untitled factory"}</h1>
         <div className="flex min-w-0 items-center gap-2">
           <IconPicker icon={factory.icon} color={factory.color} onChange={patch} size="md" />
           <Input

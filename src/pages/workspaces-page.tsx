@@ -1,4 +1,4 @@
-import { ExternalLinkIcon, FolderIcon, FolderPlusIcon, LayersIcon, XIcon } from "lucide-react"
+import { CheckIcon, ExternalLinkIcon, FolderIcon, FolderPlusIcon, LayersIcon, XIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import {
   Badge,
@@ -201,7 +201,7 @@ function TrackerSection({ workspace, onChange }: { workspace: Workspace; onChang
     <Section
       title="Ticket tracker"
       description="Where this workspace's issues live. Factories pull work from here."
-      action={t ? <Badge className="bg-success/15 text-success">Linked</Badge> : <Badge variant="outline">Not linked</Badge>}
+      action={t ? <Badge variant="outline"><CheckIcon className="text-success" />Linked</Badge> : <Badge variant="outline">Not linked</Badge>}
     >
       <div className="grid gap-3 sm:grid-cols-[180px_1fr]">
         <div className="space-y-1.5">

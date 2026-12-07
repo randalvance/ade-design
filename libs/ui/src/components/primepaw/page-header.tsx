@@ -35,9 +35,9 @@ export interface PageTitleProps {
 
 export function PageTitle({ children, count, className }: PageTitleProps) {
   return (
-    <h2 className={cn("flex items-center gap-2 text-sm font-medium", className)}>
+    <h1 className={cn("flex items-center gap-2 text-sm font-medium", className)}>
       {children}
       {count !== undefined && <span className="text-xs font-normal text-muted-foreground tabular-nums">{count}</span>}
-    </h2>
+    </h1>
   )
 }

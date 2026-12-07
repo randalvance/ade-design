@@ -699,6 +699,8 @@ export interface MessageContentProps {
 export declare function MessageContent(props: MessageContentProps): React.ReactElement;
 
 export interface MessageResponseProps {
+  /** Shift the Markdown's heading levels for assistive technology, for a document shown inside a page: with 2, `#` is announced as a level-3 heading. The headings look the same. */
+  headingOffset?: number;
   // Also takes the props of: Options.
 }
 export declare function MessageResponse(props: MessageResponseProps): React.ReactElement;

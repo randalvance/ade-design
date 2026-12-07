@@ -8,6 +8,7 @@ import {
   MessageResponse,
   Section,
   Tabs,
+  TabsContent,
   TabsList,
   TabsTrigger,
   Textarea,
@@ -127,12 +128,13 @@ function SkillEditor({ skill, onDuplicate }: { skill: Skill; onDuplicate: () => 
         </div>
       </Section>
 
-      <Section
-        title="Instructions"
-        description="The body of SKILL.md, in Markdown. Loaded into the agent's context when the skill is used."
-        action={
-          <Tabs value={view} onValueChange={(v) => setView(v as typeof view)}>
-            <TabsList className="h-8">
+      {/* Tabs wraps the whole section so each tab controls its panel below. */}
+      <Tabs value={readOnly ? "preview" : view} onValueChange={(v) => setView(v as typeof view)}>
+        <Section
+          title="Instructions"
+          description="The body of SKILL.md, in Markdown. Loaded into the agent's context when the skill is used."
+          action={
+            <TabsList className="h-8" aria-label="Instructions view">
               <TabsTrigger value="edit" disabled={readOnly} className="text-xs">
                 Edit
               </TabsTrigger>
@@ -140,11 +142,9 @@ function SkillEditor({ skill, onDuplicate }: { skill: Skill; onDuplicate: () => 
                 Preview
               </TabsTrigger>
             </TabsList>
-          </Tabs>
-        }
-      >
-        {view === "edit" && !readOnly ? (
-          <>
+          }
+        >
+          <TabsContent value="edit">
             <Textarea
               value={skill.instructions}
               onChange={(e) => patch({ instructions: e.target.value })}
@@ -154,13 +154,12 @@ function SkillEditor({ skill, onDuplicate }: { skill: Skill; onDuplicate: () => 
             <p className="mt-1.5 text-right text-xs text-muted-foreground tabular-nums">
               {skill.instructions.split(/\s+/).filter(Boolean).length} words
             </p>
-          </>
-        ) : (
-          <div className="min-h-32 rounded-lg border bg-background/50 p-4 text-sm">
-            <MessageResponse>{skill.instructions}</MessageResponse>
-          </div>
-        )}
-      </Section>
+          </TabsContent>
+          <TabsContent value="preview" className="min-h-32 rounded-lg border bg-background/50 p-4 text-sm">
+            <MessageResponse headingOffset={2}>{skill.instructions}</MessageResponse>
+          </TabsContent>
+        </Section>
+      </Tabs>
 
       <UsedBy kind="skill" id={skill.id} />
     </EditorColumn>

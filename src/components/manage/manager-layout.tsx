@@ -69,7 +69,7 @@ export function ManagerLayout<T extends { id: string; name: string }>({
                     aria-current={item.id === selectedId ? "page" : undefined}
                     className={cn(
                       "flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left text-sm hover:bg-accent/60",
-                      item.id === selectedId && "bg-accent text-accent-foreground",
+                      item.id === selectedId && "bg-accent text-accent-foreground [--muted-foreground:var(--accent-foreground)]",
                     )}
                   >
                     {renderItem(item)}
@@ -79,7 +79,7 @@ export function ManagerLayout<T extends { id: string; name: string }>({
             </ul>
           </nav>
         </aside>
-        <main className="min-w-0 flex-1 overflow-y-auto">{children}</main>
+        <div className="min-w-0 flex-1 overflow-y-auto">{children}</div>
       </div>
     </div>
   )

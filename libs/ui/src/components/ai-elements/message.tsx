@@ -19,7 +19,7 @@ import { math } from "@streamdown/math";
 import { mermaid } from "@streamdown/mermaid";
 import type { UIMessage } from "ai";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import type { ComponentProps, HTMLAttributes, ReactElement } from "react";
+import type { ComponentProps, ComponentType, HTMLAttributes, ReactElement } from "react";
 import {
   createContext,
   memo,
@@ -29,7 +29,7 @@ import {
   useMemo,
   useState,
 } from "react";
-import { Streamdown } from "streamdown";
+import { defaultComponents, Streamdown, type Components } from "streamdown";
 
 export type MessageProps = HTMLAttributes<HTMLDivElement> & {
   from: UIMessage["role"];
@@ -320,13 +320,30 @@ export const MessageBranchPage = ({
   );
 };
 
-export type MessageResponseProps = ComponentProps<typeof Streamdown>;
+export type MessageResponseProps = ComponentProps<typeof Streamdown> & {
+  /**
+   * Shift the Markdown's heading levels for assistive technology, for a
+   * document shown inside a page: with 2, `#` is announced as a level-3
+   * heading. The headings look the same.
+   */
+  headingOffset?: number;
+};
 
 const code = createCodePlugin({ themes: syntaxThemes });
 const streamdownPlugins = { cjk, code, math, mermaid };
 
+const headingTags = ["h1", "h2", "h3", "h4", "h5", "h6"] as const;
+const offsetHeadings = (offset: number): Components =>
+  Object.fromEntries(
+    headingTags.map((tag, i) => {
+      const Heading = defaultComponents[tag] as ComponentType<ComponentProps<"h1">>;
+      const level = Math.min(6, i + 1 + offset);
+      return [tag, (props: ComponentProps<"h1">) => <Heading {...props} aria-level={level} />];
+    }),
+  );
+
 export const MessageResponse = memo(
-  ({ className, ...props }: MessageResponseProps) => (
+  ({ className, headingOffset, components, ...props }: MessageResponseProps) => (
     <Streamdown
       className={cn(
         "size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
@@ -334,12 +351,14 @@ export const MessageResponse = memo(
       )}
       plugins={streamdownPlugins}
       shikiTheme={syntaxThemes}
+      components={headingOffset ? { ...offsetHeadings(headingOffset), ...components } : components}
       {...props}
     />
   ),
   (prevProps, nextProps) =>
     prevProps.children === nextProps.children &&
-    nextProps.isAnimating === prevProps.isAnimating
+    nextProps.isAnimating === prevProps.isAnimating &&
+    nextProps.headingOffset === prevProps.headingOffset
 );
 
 MessageResponse.displayName = "MessageResponse";

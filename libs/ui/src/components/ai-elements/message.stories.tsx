@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect, within } from "storybook/test"
 import { CopyIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react"
 
 import { AgentAvatar } from "@ui/components/primepaw/agent-avatar"
@@ -76,4 +77,23 @@ export const Assistant: Story = {
       </MessageActions>
     </Message>
   ),
+}
+
+/** A Markdown document shown inside a page section: `headingOffset` moves its headings below the page's own. */
+export const EmbeddedDocument: Story = {
+  render: () => (
+    <section className="w-[32rem]">
+      <h2 className="mb-2 text-sm font-semibold">Instructions</h2>
+      <div className="rounded-lg border p-4 text-sm">
+        <MessageResponse headingOffset={2}>
+          {"# PR writer\n\nTitle: imperative, under 60 characters.\n\n## Body\n\nWhat changed, why, how it was tested."}
+        </MessageResponse>
+      </div>
+    </section>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    await expect(await canvas.findByRole("heading", { level: 3, name: "PR writer" })).toBeVisible()
+    await expect(canvas.getByRole("heading", { level: 4, name: "Body" })).toBeVisible()
+  },
 }

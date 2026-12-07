@@ -17,7 +17,7 @@ export function Section({ title, description, action, children, className }: Sec
     <section data-slot="section" className={cn("rounded-xl border bg-card", className)}>
       <header className="flex items-start justify-between gap-4 border-b px-4 py-3">
         <div className="min-w-0 space-y-0.5">
-          <h3 className="text-sm font-semibold">{title}</h3>
+          <h2 className="text-sm font-semibold">{title}</h2>
           {description && <p className="text-xs text-muted-foreground">{description}</p>}
         </div>
         {action}

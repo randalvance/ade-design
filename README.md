@@ -20,7 +20,7 @@ The container publishes its port 5173 on the host at `127.0.0.1:5180`, and Story
 
 ```bash
 devcontainer exec --workspace-folder . pnpm storybook                          # libs/ui Storybook → http://localhost:6006
-devcontainer exec --workspace-folder . pnpm test                                # every Storybook story as a test in all five themes (Vitest + Playwright, with axe checks)
+devcontainer exec --workspace-folder . pnpm test                                # every Storybook story, and every app page (e2e/), in all five themes with axe checks
 devcontainer exec --workspace-folder . pnpm exec nx run-many -t build typecheck oxlint test
 devcontainer exec --workspace-folder . pnpm exec nx show projects
 ```
@@ -46,6 +46,15 @@ devcontainer exec --workspace-folder . pnpm exec nx show projects
 
 1. `nx affected -t build typecheck oxlint test`, against the last commit with a green run.
 2. `pnpm design-system`, then fails if that leaves any change: the committed `design-system/` files must match what `libs/ui` builds. If it fails, run `devcontainer exec --workspace-folder . pnpm design-system`, commit the output and republish the artifact.
+
+## Accessibility tests
+
+Both run in all five themes, as one project per theme, because contrast depends on the theme's colors:
+
+- **Components**: every Storybook story in `libs/ui` (Vitest). See `libs/ui/README.md`.
+- **Pages**: `e2e/pages.a11y.spec.ts` (Playwright) opens each page of the app's production build and runs axe on it, which adds the page-level rules (one `h1`, landmarks, heading order, unique ids). Add a page to its list when you add a route. `nx run ade-design:test` builds first; run one theme with `pnpm exec playwright test --project nord`. A failing test attaches the full axe results.
+
+Fix what fails rather than switching rules off.
 
 ## Concepts
 

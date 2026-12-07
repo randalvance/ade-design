@@ -56,7 +56,7 @@ export function AppSidebar() {
   const inSettings = isSettingsRoute(route)
 
   return (
-    <Sidebar collapsible="offcanvas">
+    <Sidebar collapsible="offcanvas" role="navigation" aria-label="Primepaw">
       <SidebarHeader className="gap-3">
         <div className="flex items-center gap-2 px-1 pt-1">
           <div className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
@@ -158,7 +158,7 @@ function SettingsNav() {
                   </a>
                 </SidebarMenuButton>
                 <SidebarMenuBadge className="gap-1.5">
-                  {item.alert && <span className="size-1.5 rounded-full bg-destructive" aria-label="Has errors" />}
+                  {item.alert && <span className="size-1.5 rounded-full bg-destructive" role="img" aria-label="Has errors" />}
                   <span className="tabular-nums">{item.count}</span>
                 </SidebarMenuBadge>
               </SidebarMenuItem>
@@ -220,7 +220,7 @@ function MainNav() {
                       {f.enabled ? (
                         <>
                           {active > 0 && <span className="tabular-nums">{active}</span>}
-                          <span className="size-1.5 rounded-full bg-success" aria-label="Running" />
+                          <span className="size-1.5 rounded-full bg-success" role="img" aria-label="Running" />
                         </>
                       ) : (
                         <span className="text-[10px] uppercase tracking-wide">Off</span>
