@@ -57,6 +57,8 @@
   --entity-pink: #ec4899;
   --entity-purple: #a855f7;
   --entity-slate: #64748b;
+  --destructive-foreground: #fa8983;
+  --link: #4daafc;
   --shadow-xs: 0 1px 2px 0 rgba(0,0,0,0.05);
   --shadow-sm: 0 1px 3px 0 rgba(0,0,0,0.1), 0 1px 2px -1px rgba(0,0,0,0.1);
   --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
@@ -73,7 +75,7 @@
   --secondary: #e5e5e5;
   --secondary-foreground: #3b3b3b;
   --muted: #f2f2f2;
-  --muted-foreground: #6e6e6e;
+  --muted-foreground: #676767;
   --accent: #e8e8e8;
   --accent-foreground: #1f1f1f;
   --destructive: #c72e0f;
@@ -105,6 +107,8 @@
   --syntax-token-string-expression: #a31515;
   --syntax-token-punctuation: #3b3b3b;
   --syntax-token-link: #005fb8;
+  --destructive-foreground: #b72a0e;
+  --link: #005fb8;
 }
 
 [data-theme="darcula"] {
@@ -114,41 +118,43 @@
   --card-foreground: #bbbbbb;
   --popover: #3c3f41;
   --popover-foreground: #bbbbbb;
-  --primary: #4a88c7;
-  --secondary: #45494a;
+  --primary: #4279b1;
+  --secondary: #414445;
   --secondary-foreground: #bbbbbb;
   --muted: #323232;
-  --muted-foreground: #808080;
+  --muted-foreground: #acacac;
   --accent: #4b6eaf;
   --destructive: #c75450;
   --border: #323232;
   --input: #5e6060;
   --ring: #3d6185;
-  --success: #6a8759;
+  --success: #809972;
   --warning: #bbb529;
   --info: #6897bb;
   --chart-1: #6897bb;
-  --chart-2: #6a8759;
+  --chart-2: #809972;
   --chart-3: #ffc66d;
-  --chart-4: #9876aa;
-  --chart-5: #cc7832;
+  --chart-4: #a588b5;
+  --chart-5: #cf7f3c;
   --sidebar: #3c3f41;
   --sidebar-foreground: #bbbbbb;
-  --sidebar-primary: #4a88c7;
-  --sidebar-accent: #4c5052;
+  --sidebar-primary: #4279b1;
+  --sidebar-accent: #0d293e;
   --sidebar-border: #323232;
   --sidebar-ring: #3d6185;
   --syntax-foreground: #a9b7c6;
   --syntax-background: #232525;
-  --syntax-token-constant: #9876aa;
-  --syntax-token-string: #6a8759;
-  --syntax-token-comment: #808080;
-  --syntax-token-keyword: #cc7832;
+  --syntax-token-constant: #a588b5;
+  --syntax-token-string: #809972;
+  --syntax-token-comment: #9a9a9a;
+  --syntax-token-keyword: #cf7f3c;
   --syntax-token-parameter: #a9b7c6;
   --syntax-token-function: #ffc66d;
-  --syntax-token-string-expression: #6a8759;
-  --syntax-token-punctuation: #cc7832;
+  --syntax-token-string-expression: #809972;
+  --syntax-token-punctuation: #cf7f3c;
   --syntax-token-link: #287bde;
+  --destructive-foreground: #e6b2b0;
+  --link: #71acf7;
 }
 
 [data-theme="one-dark-pro"] {
@@ -163,7 +169,7 @@
   --secondary: #3e4452;
   --secondary-foreground: #d7dae0;
   --muted: #2c313a;
-  --muted-foreground: #7f848e;
+  --muted-foreground: #a1a5ac;
   --accent: #2c313a;
   --accent-foreground: #d7dae0;
   --destructive: #e06c75;
@@ -190,13 +196,15 @@
   --syntax-background: #21252b;
   --syntax-token-constant: #d19a66;
   --syntax-token-string: #98c379;
-  --syntax-token-comment: #7f848e;
+  --syntax-token-comment: #9398a0;
   --syntax-token-keyword: #c678dd;
   --syntax-token-parameter: #e06c75;
   --syntax-token-function: #61afef;
   --syntax-token-string-expression: #98c379;
   --syntax-token-punctuation: #abb2bf;
   --syntax-token-link: #56b6c2;
+  --destructive-foreground: #edaaaf;
+  --link: #61afef;
 }
 
 [data-theme="nord"] {
@@ -211,7 +219,7 @@
   --secondary: #434c5e;
   --secondary-foreground: #eceff4;
   --muted: #3b4252;
-  --muted-foreground: #8b95a7;
+  --muted-foreground: #b6bcc7;
   --accent: #434c5e;
   --accent-foreground: #eceff4;
   --destructive: #bf616a;
@@ -224,7 +232,7 @@
   --chart-1: #88c0d0;
   --chart-2: #a3be8c;
   --chart-3: #ebcb8b;
-  --chart-4: #b48ead;
+  --chart-4: #b690af;
   --chart-5: #d08770;
   --sidebar: #2b303b;
   --sidebar-foreground: #d8dee9;
@@ -236,15 +244,17 @@
   --sidebar-ring: #88c0d0;
   --syntax-foreground: #d8dee9;
   --syntax-background: #272c36;
-  --syntax-token-constant: #b48ead;
+  --syntax-token-constant: #b690af;
   --syntax-token-string: #a3be8c;
-  --syntax-token-comment: #616e88;
+  --syntax-token-comment: #a7aebc;
   --syntax-token-keyword: #81a1c1;
   --syntax-token-parameter: #d8dee9;
   --syntax-token-function: #88c0d0;
   --syntax-token-string-expression: #a3be8c;
   --syntax-token-punctuation: #eceff4;
   --syntax-token-link: #8fbcbb;
+  --destructive-foreground: #e3bbbf;
+  --link: #88c0d0;
 }
 
 :root {

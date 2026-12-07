@@ -9,47 +9,51 @@
   --card-foreground: #bbbbbb;
   --popover: #3c3f41;
   --popover-foreground: #bbbbbb;
-  --primary: #4a88c7;
+  --primary: #4279b1; /* editor: #4a88c7; adjusted for WCAG AA */
   --primary-foreground: #ffffff;
-  --secondary: #45494a;
+  --secondary: #414445; /* editor: #45494a; adjusted for WCAG AA */
   --secondary-foreground: #bbbbbb;
   --muted: #323232;
-  --muted-foreground: #808080;
+  --muted-foreground: #acacac; /* editor: #808080; adjusted for WCAG AA */
   --accent: #4b6eaf;
   --accent-foreground: #ffffff;
   --destructive: #c75450;
+  --destructive-foreground: #e6b2b0; /* text on destructive tints, for WCAG AA */
+
   --border: #323232;
   --input: #5e6060;
   --ring: #3d6185;
 
-  --success: #6a8759;
+  --success: #809972; /* editor: #6a8759; adjusted for WCAG AA */
   --warning: #bbb529;
   --info: #6897bb;
+  --link: #71acf7; /* editor: #589df6; adjusted for WCAG AA */
+
 
   --chart-1: #6897bb;
-  --chart-2: #6a8759;
+  --chart-2: #809972; /* editor: #6a8759; adjusted for WCAG AA */
   --chart-3: #ffc66d;
-  --chart-4: #9876aa;
-  --chart-5: #cc7832;
+  --chart-4: #a588b5; /* editor: #9876aa; adjusted for WCAG AA */
+  --chart-5: #cf7f3c; /* editor: #cc7832; adjusted for WCAG AA */
 
   --sidebar: #3c3f41;
   --sidebar-foreground: #bbbbbb;
-  --sidebar-primary: #4a88c7;
+  --sidebar-primary: #4279b1; /* editor: #4a88c7; adjusted for WCAG AA */
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #4c5052;
+  --sidebar-accent: #0d293e; /* editor: #4c5052; JetBrains' inactive selection, for WCAG AA */
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #323232;
   --sidebar-ring: #3d6185;
 
   --syntax-foreground: #a9b7c6;
   --syntax-background: #232525;
-  --syntax-token-constant: #9876aa;
-  --syntax-token-string: #6a8759;
-  --syntax-token-comment: #808080;
-  --syntax-token-keyword: #cc7832;
+  --syntax-token-constant: #a588b5; /* editor: #9876aa; adjusted for WCAG AA */
+  --syntax-token-string: #809972; /* editor: #6a8759; adjusted for WCAG AA */
+  --syntax-token-comment: #9a9a9a; /* editor: #808080; adjusted for WCAG AA */
+  --syntax-token-keyword: #cf7f3c; /* editor: #cc7832; adjusted for WCAG AA */
   --syntax-token-parameter: #a9b7c6;
   --syntax-token-function: #ffc66d;
-  --syntax-token-string-expression: #6a8759;
-  --syntax-token-punctuation: #cc7832;
+  --syntax-token-string-expression: #809972; /* editor: #6a8759; adjusted for WCAG AA */
+  --syntax-token-punctuation: #cf7f3c; /* editor: #cc7832; adjusted for WCAG AA */
   --syntax-token-link: #287bde;
 }

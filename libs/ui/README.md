@@ -44,7 +44,9 @@ The checks run in the default theme (Dark Modern). In Storybook, the Testing wid
 
 Write a `play` function for anything a person interacts with. Use `screen` from `storybook/test` for content rendered in a portal (dialogs, menus, popovers), and `waitFor` before `toBeVisible` on anything that animates in.
 
-When an axe rule fails, fix the component or the story. Switch off a rule only when the markup isn't ours, and only for that story, with the reason next to it:
+Every story runs once per theme, as the Vitest projects `storybook:<theme id>`, because contrast depends on the theme's colors. Run one theme with `pnpm exec vitest run --project storybook:nord` from `libs/ui`.
+
+When an axe rule fails, fix the component, the story or the theme token. Switch off a rule only when the markup isn't ours, and only for that story, with the reason next to it:
 
 ```ts
 import { skipA11yRules } from "@ui/stories/a11y"
@@ -59,7 +61,6 @@ Current exemptions:
 
 | Rule | Stories | Why |
 | --- | --- | --- |
-| `color-contrast` (`knownThemeContrast`) | Button Variants and WithIcon, Badge Variants, Dialog ConfirmDelete and Open, HoverCard AgentPreview, Tool Error | Theme colors: `destructive` text on its tint (3.5–4.4:1) and `primary` as link text (3.6:1) miss AA in Dark Modern. Remove when the tokens change. |
 | `color-contrast` | Kanban Dragging | The dragged card is faded to 40% on purpose. |
 | `aria-required-children` | Command Palette | cmdk's listbox markup. |
 | `scrollable-region-focusable` | Message Assistant | Streamdown's code block has no `tabindex`. |

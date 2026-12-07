@@ -3,7 +3,6 @@ import { ArrowUpIcon, PlusIcon, Trash2Icon, UploadIcon } from "lucide-react"
 import { expect, fn } from "storybook/test"
 
 import { Button } from "@ui/components/ui/button"
-import { knownThemeContrast } from "@ui/stories/a11y"
 
 const meta = {
   title: "Primitives/Button",
@@ -34,7 +33,6 @@ export const Default: Story = {
 }
 
 export const Variants: Story = {
-  parameters: knownThemeContrast,
   render: (args) => (
     <div className="flex flex-wrap items-center gap-2">
       <Button {...args}>Create factory</Button>
@@ -75,7 +73,6 @@ export const Sizes: Story = {
 }
 
 export const WithIcon: Story = {
-  parameters: knownThemeContrast,
   render: (args) => (
     <div className="flex flex-wrap items-center gap-2">
       <Button {...args}>

@@ -14,10 +14,12 @@
   --secondary: #e5e5e5;
   --secondary-foreground: #3b3b3b;
   --muted: #f2f2f2;
-  --muted-foreground: #6e6e6e;
+  --muted-foreground: #676767; /* editor: #6e6e6e; adjusted for WCAG AA */
   --accent: #e8e8e8;
   --accent-foreground: #1f1f1f;
   --destructive: #c72e0f;
+  --destructive-foreground: #b72a0e; /* text on destructive tints, for WCAG AA */
+
   --border: #e5e5e5;
   --input: #cecece;
   --ring: #005fb8;
@@ -25,6 +27,8 @@
   --success: #2ea043;
   --warning: #bf8803;
   --info: #005fb8;
+  --link: #005fb8; /* textLink.foreground */
+
 
   --chart-1: #005fb8;
   --chart-2: #267f99;

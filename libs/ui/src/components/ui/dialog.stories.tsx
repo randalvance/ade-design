@@ -5,7 +5,6 @@ import { Button } from "@ui/components/ui/button"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@ui/components/ui/dialog"
 import { Input } from "@ui/components/ui/input"
 import { Label } from "@ui/components/ui/label"
-import { knownThemeContrast } from "@ui/stories/a11y"
 
 const meta = {
   title: "Primitives/Dialog",
@@ -16,7 +15,6 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const ConfirmDelete: Story = {
-  parameters: knownThemeContrast,
   render: (args) => (
     <Dialog {...args}>
       <DialogTrigger asChild>
@@ -74,7 +72,6 @@ export const Form: Story = {
 }
 
 export const Open: Story = {
-  parameters: knownThemeContrast,
   args: { defaultOpen: true },
   render: ConfirmDelete.render,
 }

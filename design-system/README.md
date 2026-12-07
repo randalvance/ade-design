@@ -44,10 +44,13 @@ There is no logo file yet. The sidebar shows the app mark as Lucide's `workflow`
 
 ## Accessibility notes
 
-The theme colors are kept exactly as the editors define them, so some pairs miss WCAG AA. Each affected token's usage note says which theme and how far:
-- `muted-foreground` is under 4.5:1 in Darcula, One Dark Pro and Nord. Use it for supporting text only.
-- Darcula's `ring` is 2.2:1 against its background.
-- `input` borders are under 3:1 in every theme.
+All text meets WCAG AA (4.5:1) in every theme, and the component library's tests check that: each story runs in all five themes with axe. To get there the themes depart from the editors in a few places, and each theme file notes the editor's original value:
+- `muted-foreground` is brighter in Darcula, One Dark Pro and Nord, and slightly darker in Light Modern.
+- Darcula's `primary` is a darker blue so white labels read, and its `sidebar-accent` is JetBrains' inactive selection.
+- Some Darcula and Nord syntax, chart and `success` colors are lifted a little.
+- Links use `link`, the editors' link color, not `primary`. Text on destructive tints uses `destructive-foreground`.
+
+Two non-text pairs still sit under 3:1 as the editors define them: Darcula's `ring` (2.2:1) and `input` borders in every theme.
 
 Status always carries a word or icon as well as its color. Every icon-only button has an `aria-label`.
 

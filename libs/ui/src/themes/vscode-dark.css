@@ -20,6 +20,8 @@
   --accent: #2a2d2e;
   --accent-foreground: #ffffff;
   --destructive: #f85149;
+  --destructive-foreground: #fa8983; /* text on destructive tints, for WCAG AA */
+
   --border: #2b2b2b;
   --input: #3c3c3c;
   --ring: #0078d4;
@@ -27,6 +29,8 @@
   --success: #2ea043;
   --warning: #cca700;
   --info: #3794ff;
+  --link: #4daafc; /* textLink.foreground */
+
 
   --chart-1: #3794ff;
   --chart-2: #4ec9b0;

@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect } from "storybook/test"
 
 import { Tool, ToolContent, ToolHeader, ToolInput, ToolOutput } from "@ui/components/ai-elements/tool"
-import { knownThemeContrast } from "@ui/stories/a11y"
 
 const states = ["input-streaming", "input-available", "approval-requested", "output-available", "output-error", "output-denied"] as const
 
@@ -44,7 +43,6 @@ export const Completed: Story = {
 }
 
 export const Error: Story = {
-  parameters: knownThemeContrast,
   args: { defaultOpen: true },
   render: (args) => (
     <Tool {...args}>

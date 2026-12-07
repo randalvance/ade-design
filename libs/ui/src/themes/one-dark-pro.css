@@ -14,10 +14,12 @@
   --secondary: #3e4452;
   --secondary-foreground: #d7dae0;
   --muted: #2c313a;
-  --muted-foreground: #7f848e;
+  --muted-foreground: #a1a5ac; /* editor: #7f848e; adjusted for WCAG AA */
   --accent: #2c313a;
   --accent-foreground: #d7dae0;
   --destructive: #e06c75;
+  --destructive-foreground: #edaaaf; /* text on destructive tints, for WCAG AA */
+
   --border: #181a1f;
   --input: #3e4452;
   --ring: #528bff;
@@ -25,6 +27,8 @@
   --success: #98c379;
   --warning: #e5c07b;
   --info: #61afef;
+  --link: #61afef;
+
 
   --chart-1: #61afef;
   --chart-2: #98c379;
@@ -45,7 +49,7 @@
   --syntax-background: #21252b;
   --syntax-token-constant: #d19a66;
   --syntax-token-string: #98c379;
-  --syntax-token-comment: #7f848e;
+  --syntax-token-comment: #9398a0; /* editor: #7f848e; adjusted for WCAG AA */
   --syntax-token-keyword: #c678dd;
   --syntax-token-parameter: #e06c75;
   --syntax-token-function: #61afef;

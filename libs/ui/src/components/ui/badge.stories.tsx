@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { CheckIcon } from "lucide-react"
 
 import { Badge } from "@ui/components/ui/badge"
-import { knownThemeContrast } from "@ui/stories/a11y"
 
 const meta = {
   title: "Primitives/Badge",
@@ -17,7 +16,6 @@ type Story = StoryObj<typeof meta>
 export const Default: Story = {}
 
 export const Variants: Story = {
-  parameters: knownThemeContrast,
   render: () => (
     <div className="flex flex-wrap items-center gap-2">
       <Badge>Default</Badge>

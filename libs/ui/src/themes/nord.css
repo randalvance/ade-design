@@ -14,10 +14,12 @@
   --secondary: #434c5e;    /* nord2 */
   --secondary-foreground: #eceff4;
   --muted: #3b4252;
-  --muted-foreground: #8b95a7;
+  --muted-foreground: #b6bcc7; /* editor: #8b95a7; adjusted for WCAG AA */
   --accent: #434c5e;
   --accent-foreground: #eceff4;
   --destructive: #bf616a;  /* nord11 */
+  --destructive-foreground: #e3bbbf; /* text on destructive tints, for WCAG AA */
+
   --border: #3b4252;
   --input: #4c566a;        /* nord3 */
   --ring: #88c0d0;
@@ -25,11 +27,13 @@
   --success: #a3be8c;      /* nord14 */
   --warning: #ebcb8b;      /* nord13 */
   --info: #81a1c1;         /* nord9 */
+  --link: #88c0d0; /* nord8 */
+
 
   --chart-1: #88c0d0;
   --chart-2: #a3be8c;
   --chart-3: #ebcb8b;
-  --chart-4: #b48ead;
+  --chart-4: #b690af; /* editor: #b48ead; adjusted for WCAG AA */
   --chart-5: #d08770;
 
   --sidebar: #2b303b;
@@ -43,9 +47,9 @@
 
   --syntax-foreground: #d8dee9;
   --syntax-background: #272c36;
-  --syntax-token-constant: #b48ead;
+  --syntax-token-constant: #b690af; /* editor: #b48ead; adjusted for WCAG AA */
   --syntax-token-string: #a3be8c;
-  --syntax-token-comment: #616e88;
+  --syntax-token-comment: #a7aebc; /* editor: #616e88; adjusted for WCAG AA */
   --syntax-token-keyword: #81a1c1;
   --syntax-token-parameter: #d8dee9;
   --syntax-token-function: #88c0d0;

@@ -19,7 +19,12 @@ const withProviders: Decorator = (Story) => (
   </TooltipProvider>
 )
 
+// Tests render in the theme their Vitest project names (see vitest.config.ts);
+// Storybook itself starts in the default theme.
+const testTheme = themes.find((t) => t.id === import.meta.env.VITE_STORYBOOK_THEME)
+
 const preview: Preview = {
+  ...(testTheme && { initialGlobals: { theme: testTheme.label } }),
   parameters: {
     layout: "centered",
     controls: { expanded: true, matchers: { color: /(background|color)$/i } },

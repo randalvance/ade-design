@@ -18,7 +18,7 @@ export function ConfirmDelete({ noun, name, onConfirm }: { noun: string; name: s
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-destructive">
+        <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-destructive-foreground">
           <Trash2Icon /> Delete
         </Button>
       </DialogTrigger>
