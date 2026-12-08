@@ -17,7 +17,7 @@
   --accent-foreground: #ffffff;
   --destructive: #f85149;
   --border: #2b2b2b;
-  --input: #3c3c3c;
+  --input: #6d6d6d;
   --ring: #0078d4;
   --success: #2ea043;
   --warning: #cca700;
@@ -59,6 +59,7 @@
   --entity-slate: #64748b;
   --destructive-foreground: #fa8983;
   --link: #4daafc;
+  --input-fill: #3c3c3c;
   --shadow-xs: 0 1px 2px 0 rgba(0,0,0,0.05);
   --shadow-sm: 0 1px 3px 0 rgba(0,0,0,0.1), 0 1px 2px -1px rgba(0,0,0,0.1);
   --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
@@ -80,7 +81,7 @@
   --accent-foreground: #1f1f1f;
   --destructive: #c72e0f;
   --border: #e5e5e5;
-  --input: #cecece;
+  --input: #8e8e8e;
   --ring: #005fb8;
   --warning: #bf8803;
   --info: #005fb8;
@@ -109,6 +110,7 @@
   --syntax-token-link: #005fb8;
   --destructive-foreground: #b72a0e;
   --link: #005fb8;
+  --input-fill: #cecece;
 }
 
 [data-theme="darcula"] {
@@ -126,8 +128,8 @@
   --accent: #4b6eaf;
   --destructive: #c75450;
   --border: #323232;
-  --input: #5e6060;
-  --ring: #3d6185;
+  --input: #888a8a;
+  --ring: #5e94d0;
   --success: #809972;
   --warning: #bbb529;
   --info: #6897bb;
@@ -141,7 +143,7 @@
   --sidebar-primary: #4279b1;
   --sidebar-accent: #0d293e;
   --sidebar-border: #323232;
-  --sidebar-ring: #3d6185;
+  --sidebar-ring: #5e94d0;
   --syntax-foreground: #a9b7c6;
   --syntax-background: #232525;
   --syntax-token-constant: #a588b5;
@@ -155,6 +157,7 @@
   --syntax-token-link: #287bde;
   --destructive-foreground: #e6b2b0;
   --link: #71acf7;
+  --input-fill: #5e6060;
 }
 
 [data-theme="one-dark-pro"] {
@@ -174,7 +177,7 @@
   --accent-foreground: #d7dae0;
   --destructive: #e06c75;
   --border: #181a1f;
-  --input: #3e4452;
+  --input: #757b89;
   --ring: #528bff;
   --success: #98c379;
   --warning: #e5c07b;
@@ -205,6 +208,7 @@
   --syntax-token-link: #56b6c2;
   --destructive-foreground: #edaaaf;
   --link: #61afef;
+  --input-fill: #3e4452;
 }
 
 [data-theme="nord"] {
@@ -224,7 +228,7 @@
   --accent-foreground: #eceff4;
   --destructive: #bf616a;
   --border: #3b4252;
-  --input: #4c566a;
+  --input: #868e9f;
   --ring: #88c0d0;
   --success: #a3be8c;
   --warning: #ebcb8b;
@@ -255,6 +259,7 @@
   --syntax-token-link: #8fbcbb;
   --destructive-foreground: #e3bbbf;
   --link: #88c0d0;
+  --input-fill: #4c566a;
 }
 
 :root {

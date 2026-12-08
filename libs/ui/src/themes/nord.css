@@ -21,7 +21,8 @@
   --destructive-foreground: #e3bbbf; /* text on destructive tints, for WCAG AA */
 
   --border: #3b4252;
-  --input: #4c566a;        /* nord3 */
+  --input: #868e9f;        /* nord3 (#4c566a) lightened for WCAG AA (3:1) */
+  --input-fill: #4c566a; /* field fills at 30–80%: the editor's input color */
   --ring: #88c0d0;
 
   --success: #a3be8c;      /* nord14 */

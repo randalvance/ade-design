@@ -48,7 +48,11 @@
       ],
       "options": {
         "cwd": "libs/ui",
-        "command": "vitest run"
+        "parallel": false,
+        "commands": [
+          "node scripts/check-contrast.mjs",
+          "vitest run"
+        ]
       }
     },
     "storybook": {

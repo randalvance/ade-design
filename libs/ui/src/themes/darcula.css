@@ -21,8 +21,9 @@
   --destructive-foreground: #e6b2b0; /* text on destructive tints, for WCAG AA */
 
   --border: #323232;
-  --input: #5e6060;
-  --ring: #3d6185;
+  --input: #888a8a; /* editor: #5e6060; adjusted for WCAG AA (3:1) */
+  --input-fill: #5e6060; /* field fills at 30–80%: the editor's input color */
+  --ring: #5e94d0; /* editor: #3d6185; adjusted for WCAG AA (3:1) */
 
   --success: #809972; /* editor: #6a8759; adjusted for WCAG AA */
   --warning: #bbb529;
@@ -43,7 +44,7 @@
   --sidebar-accent: #0d293e; /* editor: #4c5052; JetBrains' inactive selection, for WCAG AA */
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #323232;
-  --sidebar-ring: #3d6185;
+  --sidebar-ring: #5e94d0; /* editor: #3d6185; adjusted for WCAG AA (3:1) */
 
   --syntax-foreground: #a9b7c6;
   --syntax-background: #232525;

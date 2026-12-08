@@ -23,7 +23,8 @@
   --destructive-foreground: #fa8983; /* text on destructive tints, for WCAG AA */
 
   --border: #2b2b2b;
-  --input: #3c3c3c;
+  --input: #6d6d6d; /* editor: #3c3c3c; adjusted for WCAG AA (3:1) */
+  --input-fill: #3c3c3c; /* field fills at 30–80%: the editor's input color */
   --ring: #0078d4;
 
   --success: #2ea043;

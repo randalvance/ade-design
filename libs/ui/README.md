@@ -40,11 +40,13 @@ Every story is a test. `nx run ui:test` runs `vitest run` with Storybook's Vites
 2. **Pass its `play` function**, if it has one. Interactive stories have them: clicking Button, Checkbox and Switch; switching Tabs; opening and closing Dialog and DropdownMenu; submitting PromptInput; picking in IconPicker; adding a card to the Kanban board; expanding Reasoning.
 3. **Pass the axe accessibility checks.** `a11y.test` is `"error"` in `.storybook/preview.tsx`, so a violation fails the test.
 
-The checks run in the default theme (Dark Modern). In Storybook, the Testing widget in the sidebar runs the same tests, and the Accessibility panel shows violations for whichever theme you've picked.
+The checks run in all five themes (see below). In Storybook, the Testing widget in the sidebar runs the same tests, and the Accessibility panel shows violations for whichever theme you've picked.
 
 Write a `play` function for anything a person interacts with. Use `screen` from `storybook/test` for content rendered in a portal (dialogs, menus, popovers), and `waitFor` before `toBeVisible` on anything that animates in.
 
 Every story runs once per theme, as the Vitest projects `storybook:<theme id>`, because contrast depends on the theme's colors. Run one theme with `pnpm exec vitest run --project storybook:nord` from `libs/ui`.
+
+axe checks text contrast only. Before the stories, the `test` target runs `scripts/check-contrast.mjs`, which checks non-text contrast (3:1) in every theme file: the `ring` focus border and the `input` control border against each surface they sit on. If you change a theme's `ring`, `input` or a surface color, run it with `node scripts/check-contrast.mjs` from `libs/ui`.
 
 When an axe rule fails, fix the component, the story or the theme token. Switch off a rule only when the markup isn't ours, and only for that story, with the reason next to it:
 

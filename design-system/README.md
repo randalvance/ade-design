@@ -20,7 +20,7 @@ Primepaw is an agentic development environment. You write what you want done, an
 - Entity accents: the ten `entity-*` colors are the one place a person adds color. Use them for workspace and factory icons (glyph on a 20% tint of the same color) and agent avatars (a gradient to 55% black). They are fixed across themes.
 - `syntax-*` tokens color code, so code blocks follow the theme. `chart-1`…`chart-5` are for data series.
 
-**Themes.** There are five, set as `data-theme` on `<html>`: Dark Modern (`vscode-dark`, the default), Light Modern (`vscode-light`, the only light theme), Darcula, One Dark Pro and Nord. Each theme also sets its corner radius: 6px base, 4px in Darcula, 8px in Nord. Dark themes put fields on a 30% `input` fill. Light Modern uses transparent fields with `border` outlines.
+**Themes.** There are five, set as `data-theme` on `<html>`: Dark Modern (`vscode-dark`, the default), Light Modern (`vscode-light`, the only light theme), Darcula, One Dark Pro and Nord. Each theme also sets its corner radius: 6px base, 4px in Darcula, 8px in Nord. Dark themes put fields on a 30% `input-fill`, with an `input` border. Light Modern uses transparent fields with `border` outlines.
 
 **Type.** Geist Variable for everything, and JetBrains Mono Variable for code. Body UI text is `body`, 14/20. Small print is `caption`, 12/16. The single large headline is `display`, 30/36 semibold with −0.025em tracking, used once on the home screen. Most hierarchy comes from weight (400, 500, 600), not size. Use tabular numbers for counts and times.
 
@@ -49,8 +49,9 @@ All text meets WCAG AA (4.5:1) in every theme, and the component library's tests
 - Darcula's `primary` is a darker blue so white labels read, and its `sidebar-accent` is JetBrains' inactive selection.
 - Some Darcula and Nord syntax, chart and `success` colors are lifted a little.
 - Links use `link`, the editors' link color, not `primary`. Text on destructive tints uses `destructive-foreground`.
+- `input` is lighter in every dark theme and darker in Light Modern, so control borders and the unchecked switch track reach 3:1 (WCAG 1.4.11). Darcula's `ring` is a brighter blue for the same reason.
 
-Two non-text pairs still sit under 3:1 as the editors define them: Darcula's `ring` (2.2:1) and `input` borders in every theme.
+Focus borders (`ring`) and control borders (`input`) reach 3:1 on every surface they sit on. axe doesn't check non-text contrast, so `libs/ui/scripts/check-contrast.mjs` does, as part of the library's tests. The 50% focus halo is extra emphasis on top of the solid border and isn't held to 3:1.
 
 Status always carries a word or icon as well as its color. Every icon-only button has an `aria-label`.
 
