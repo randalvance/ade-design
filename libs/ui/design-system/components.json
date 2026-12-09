@@ -21,6 +21,7 @@
   "DropdownMenu": "src/components/ui/dropdown-menu.tsx",
   "Tooltip": "src/components/ui/tooltip.tsx",
   "Dialog": "src/components/ui/dialog.tsx",
+  "Toaster": "src/components/ui/sonner.tsx",
   "Sidebar": "src/components/ui/sidebar.tsx",
   "PageHeader": "src/components/primepaw/page-header.tsx",
   "Message": "src/components/ai-elements/message.tsx",
@@ -30,5 +31,9 @@
   "PromptInput": "src/components/ai-elements/prompt-input.tsx",
   "Shimmer": "src/components/ai-elements/shimmer.tsx",
   "KanbanCard": "src/components/primepaw/kanban.tsx",
-  "KanbanColumn": "src/components/primepaw/kanban.tsx"
+  "KanbanColumn": "src/components/primepaw/kanban.tsx",
+  "InboxRow": "src/components/primepaw/inbox-row.tsx",
+  "QuestionCard": "src/components/primepaw/question-card.tsx",
+  "ApprovalCard": "src/components/primepaw/approval-card.tsx",
+  "BlockerCard": "src/components/primepaw/blocker-card.tsx"
 }

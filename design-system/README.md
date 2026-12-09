@@ -7,6 +7,7 @@ Primepaw is an agentic development environment. You write what you want done, an
 - **Verbs first on buttons.** Create factory, Add card, Delete agent. Destructive confirmations name the thing in curly quotes: Delete “Reviewer”?
 - **Ellipsis (…) for things in progress or waiting**: "Listening…", "Triaging your request…", "Search threads…". Em dashes join clauses: "Ask Triage anything — it picks the workspace, agent and model".
 - **Be specific, not chirpy.** Name the file, the count and the next step: "checkout.spec.ts failing 6 times… Routing to Tester." No exclamation marks, no emoji, no "Oops".
+- **A request is titled with the ask.** A question or approval is a question you can answer: "Merge the React 19.3 upgrade?", "Who should restore the dropped index on orders?". A blocker is titled with what failed: "The Sentry MCP server is failing". The record of a decision says what you did, in the past tense: "You approved this", "You requested changes", "Retry worked on attempt 2".
 - **Code stays code.** Commands, paths, tool names and ticket ids are shown as typed, in mono: `search_ci_runs`, `#1436`, `PAW-84`.
 - **Agents have one-word role names** (Triage, Planner, Coder, Reviewer, Tester, Researcher), and each has a one-sentence description of what it does.
 
@@ -28,7 +29,7 @@ Primepaw is an agentic development environment. You write what you want done, an
 
 **Shape.** Corners derive from the theme radius: controls `radius-lg`, menu items and code `radius-md`, cards, sections, dialogs and kanban columns `radius-xl`, the composer `radius-2xl`, badges `radius-4xl`. Use `radius-full` for avatars, dots, switches, suggestion chips and the composer's round buttons.
 
-**Depth.** Separate surfaces with 1px `border` lines and 10% `foreground` rings, not shadows. Shadows are light: `shadow-xs` on kanban cards, `shadow-sm` on the composer and active tab, `shadow-md` on menus. Dialogs sit on a 10% black `overlay` with a 4px blur.
+**Depth.** Separate surfaces with 1px `border` lines and 10% `foreground` rings, not shadows. Shadows are light: `shadow-xs` on kanban cards and request cards, `shadow-sm` on the composer and active tab, `shadow-md` on menus. Dialogs sit on a 10% black `overlay` with a 4px blur.
 
 **States.** Hover darkens or tints the surface (`muted` at 50%, `accent` in menus, `sidebar-accent` in the rail). Focus sets the border to `ring` with a 3px `ring` halo at 50%. Pressed buttons move 1px down. Disabled controls are 50% opacity. Invalid fields get a `destructive` border with a 3px destructive halo.
 
@@ -53,7 +54,7 @@ All text meets WCAG AA (4.5:1) in every theme, and the component library's tests
 
 Focus borders (`ring`) and control borders (`input`) reach 3:1 on every surface they sit on. axe doesn't check non-text contrast, so `libs/ui/scripts/check-contrast.mjs` does, as part of the library's tests. The 50% focus halo is extra emphasis on top of the solid border and isn't held to 3:1.
 
-Status always carries a word or icon as well as its color. Every icon-only button has an `aria-label`.
+Status always carries a word or icon as well as its color. The same holds for the kind of an Inbox item: each is a named icon (Question, Approval, Blocker, Update), and its tint is extra. Every icon-only button has an `aria-label`.
 
 ## Using the components
 

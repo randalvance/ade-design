@@ -44,6 +44,16 @@ export const Dragging: Story = {
   // The card being dragged is faded to 40% on purpose; it's transient, not content to read.
   parameters: skipA11yRules("color-contrast"),
 }
+/** The agent is stopped on a person. The marker links to the request in Inbox. */
+export const NeedsYou: Story = {
+  args: { needsYou: { kind: "approval", href: "#" }, agent: agents.planner, title: "Gift card balance check", labels: ["feature"], ticket: "#1439", updated: "38m" },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("link", { name: "Needs you" })).toBeVisible()
+  },
+}
+/** A person stopped the task. Agents leave it alone until it is moved. */
+export const Stopped: Story = { args: { stopped: true, agent: undefined } }
+export const Highlighted: Story = { args: { highlighted: true } }
 export const Minimal: Story = { args: { labels: [], ticket: undefined, agent: undefined, updated: undefined } }
 
 const columns = [
@@ -85,7 +95,7 @@ function BoardDemo() {
           <KanbanCard key="c" title="Fix the flaky checkout e2e test" labels={["frontend", "flaky"]} ticket="PAW-84" updated="2m" agent={agents.coder} active />
         </KanbanColumn>
         <KanbanColumn {...columns[3]} dropTarget>
-          <KanbanCard key="r" title="Session token refactor" ticket="#1431" updated="20m" agent={agents.reviewer} />
+          <KanbanCard key="r" title="Session token refactor" ticket="#1431" updated="20m" agent={agents.reviewer} needsYou={{ kind: "blocker", href: "#" }} />
         </KanbanColumn>
         <KanbanColumn {...columns[4]} />
         <KanbanColumn {...columns[5]}>

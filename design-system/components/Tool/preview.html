@@ -1,4 +1,4 @@
-<!-- @dsCard group="Chat" height=470 -->
+<!-- @dsCard group="Chat" height=936 -->
 <!doctype html>
 <html>
 <head><meta charset="utf-8"><title>Tool — preview</title></head>
@@ -16,7 +16,12 @@ mount(h('div', { className: 'grid w-[40rem] gap-2' },
         h(P.ToolInput, { input: { workflow: 'e2e', spec: 'checkout.spec.ts', last: 20 } }),
         h(P.ToolOutput, { output: { failures: 6, runs: 20, step: 'address autocomplete' } }))),
     h(P.Tool, null, h(P.ToolHeader, { type: 'dynamic-tool', toolName: 'route_to_agent', title: 'Route to agent', state: 'input-available' })),
-    h(P.Tool, null, h(P.ToolHeader, { type: 'dynamic-tool', toolName: 'query_traces', title: 'Query traces', state: 'output-error' }))));
+    h(P.Tool, null, h(P.ToolHeader, { type: 'dynamic-tool', toolName: 'query_traces', title: 'Query traces', state: 'output-error' })),
+    h(P.Tool, { defaultOpen: true },
+      h(P.ToolHeader, { type: 'dynamic-tool', toolName: 'aws_delete_stacks', title: 'Delete CloudFormation stacks', state: 'approval-requested' }),
+      h(P.ToolContent, null,
+        h(P.ToolInput, { input: { region: 'us-east-1', account: 'staging', count: 12 } }),
+        h(P.ToolApproval, { onAllow: function () {}, onDeny: function () {} }, 'Coder wants to delete the 12 preview stacks whose pull requests closed more than 14 days ago.')))));
 </script>
 </body>
 </html>

@@ -1,0 +1,35 @@
+<!-- @dsCard group="Inbox" height=876 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>QuestionCard — preview</title></head>
+<body>
+<div id="root" class="p-4"></div>
+<script>
+  var P = window.Primepaw, L = P.Lucide, h = React.createElement;
+  function mount(el) {
+    ReactDOM.createRoot(document.getElementById('root')).render(h(P.TooltipProvider, { delayDuration: 0 }, el));
+  }
+var questions = [
+  { id: 'cursor', prompt: 'What should the cursor be?', type: 'single', options: [
+    { id: 'opaque', label: 'Opaque token', description: 'Base64 of (created_at, id). Clients can\'t build their own.' },
+    { id: 'id', label: 'The last order id', description: 'Readable, but ties the API to the sort order.' } ] },
+  { id: 'endpoints', prompt: 'Which endpoints move to cursors in this change?', type: 'multi', options: [
+    { id: 'orders', label: 'GET /orders', description: 'The slow one. 2.1M rows for the largest customer.' },
+    { id: 'items', label: 'GET /orders/:id/items' },
+    { id: 'refunds', label: 'GET /refunds', description: 'Shares the pagination helper.' } ] },
+  { id: 'size', prompt: 'What should the default and maximum page size be?', type: 'text' }
+];
+mount(h('div', { className: 'grid w-[38rem] gap-3' },
+    h(P.QuestionCard, {
+      title: 'Three decisions before Coder paginates /orders',
+      questions: questions,
+      defaultAnswers: { cursor: { optionIds: ['opaque'], text: '' }, endpoints: { optionIds: ['orders', 'refunds'], text: 'Leave items until the mobile app ships.' } },
+      onSubmit: function () {}, onStop: function () {} }),
+    h(P.QuestionCard, {
+      title: 'Who should restore the dropped index on orders?',
+      questions: [{ id: 'owner', prompt: 'Who should restore the index?', type: 'single', options: [{ id: 'coder', label: 'Send it to Coder now' }, { id: 'fold', label: 'Fold it into the fulfillment work' }] }],
+      answers: { owner: { optionIds: ['coder'], text: '' } },
+      state: 'answered', decidedAt: '2m ago' })));
+</script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-import { CheckCircle2Icon, PlusIcon, type LucideIcon } from "lucide-react"
+import { CheckCircle2Icon, CircleSlashIcon, PlusIcon, type LucideIcon } from "lucide-react"
 import * as React from "react"
 
 import { cn } from "@ui/lib/utils"
@@ -7,6 +7,7 @@ import { Button } from "@ui/components/ui/button"
 import { Input } from "@ui/components/ui/input"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@ui/components/ui/tooltip"
 import { AgentAvatar } from "@ui/components/primepaw/agent-avatar"
+import { InboxKindIcon, type RequestKind } from "@ui/components/primepaw/request-card"
 
 export interface KanbanCardProps extends Omit<React.ComponentProps<"article">, "title"> {
   title: React.ReactNode
@@ -22,6 +23,15 @@ export interface KanbanCardProps extends Omit<React.ComponentProps<"article">, "
   ready?: boolean
   /** Being dragged: 40% opacity. */
   dragging?: boolean
+  /**
+   * The agent is stopped on a person: `warning` left edge and a "Needs you" link
+   * to the request. Give `href` or `onClick` to open it.
+   */
+  needsYou?: { kind?: RequestKind; label?: string; href?: string; onClick?: React.MouseEventHandler<HTMLAnchorElement> }
+  /** A person stopped the task. Agents leave the card alone until it is moved. */
+  stopped?: boolean
+  /** Ringed, to point at the card after arriving from somewhere else. */
+  highlighted?: boolean
 }
 
 /** One card on a factory board. Spread drag handlers onto it; it is `draggable` by default. */
@@ -34,6 +44,9 @@ export function KanbanCard({
   active,
   ready,
   dragging,
+  needsYou,
+  stopped,
+  highlighted,
   className,
   ...props
 }: KanbanCardProps) {
@@ -41,10 +54,13 @@ export function KanbanCard({
     <article
       draggable
       data-slot="kanban-card"
+      data-highlighted={highlighted ? "" : undefined}
       className={cn(
         "group cursor-grab space-y-2 rounded-lg border bg-card p-3 shadow-xs transition hover:border-ring/50 active:cursor-grabbing",
         dragging && "opacity-40",
         active && "border-l-2 border-l-info",
+        needsYou && "border-l-2 border-l-warning",
+        highlighted && "border-ring ring-3 ring-ring/50",
         className,
       )}
       {...props}
@@ -53,6 +69,23 @@ export function KanbanCard({
         <p className="min-w-0 flex-1 text-sm leading-snug">{title}</p>
         {ready && <CheckCircle2Icon className="size-4 shrink-0 text-success" aria-label="Ready" />}
       </div>
+      {needsYou && (
+        <a
+          href={needsYou.href}
+          onClick={needsYou.onClick}
+          draggable={false}
+          className="-mx-1 flex w-fit items-center gap-1.5 rounded-md px-1 py-0.5 text-xs font-medium outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50"
+        >
+          <InboxKindIcon kind={needsYou.kind ?? "question"} className="size-3.5" />
+          {needsYou.label ?? "Needs you"}
+        </a>
+      )}
+      {stopped && (
+        <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+          <CircleSlashIcon aria-hidden className="size-3.5" />
+          Stopped
+        </p>
+      )}
       {labels.length > 0 && (
         <div className="flex flex-wrap gap-1">
           {labels.map((l) => (

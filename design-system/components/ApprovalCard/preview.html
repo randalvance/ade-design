@@ -1,0 +1,24 @@
+<!-- @dsCard group="Inbox" height=874 -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>ApprovalCard — preview</title></head>
+<body>
+<div id="root" class="p-4"></div>
+<script>
+  var P = window.Primepaw, L = P.Lucide, h = React.createElement;
+  function mount(el) {
+    ReactDOM.createRoot(document.getElementById('root')).render(h(P.TooltipProvider, { delayDuration: 0 }, el));
+  }
+var plan = "**Goal:** show a gift card's balance on the payment step before the customer applies it.\n\n1. Add `GET /api/gift-cards/:code/balance` to the storefront BFF. It caches for 30 seconds.\n2. Add a `GiftCardBalance` component under the code field.\n3. Rate-limit lookups to 5 per minute per session.";
+mount(h('div', { className: 'grid w-[38rem] gap-3' },
+    h(P.ApprovalCard, { title: 'Approve the plan for the gift card balance check?', approveLabel: 'Approve plan', onApprove: function () {}, onRequestChanges: function () {}, onStop: function () {} },
+      h(P.MessageResponse, null, plan)),
+    h(P.ApprovalCard, { title: 'Merge the React 19.3 upgrade?', approveLabel: 'Merge', onApprove: function () {}, onRequestChanges: function () {}, onStop: function () {} },
+      h(P.MergeSummary, { branch: 'chore/react-19-3', commits: 3, files: 14, additions: 212, deletions: 187,
+        checks: [ { name: 'typecheck', status: 'passed', duration: '48s' }, { name: 'unit', status: 'passed', duration: '2m 14s' }, { name: 'e2e', status: 'passed', duration: '6m 02s' } ],
+        changes: [ { path: 'src/app/checkout/payment-form.tsx', additions: 48, deletions: 61 }, { path: 'pnpm-lock.yaml', additions: 64, deletions: 58 } ] })),
+    h(P.ApprovalCard, { title: 'Approve the plan for webhook retries?', state: 'answered', outcome: 'changes-requested', changesNote: 'Cap retries at 5 and add jitter.', decidedAt: '6d ago', recapLabel: 'Show the plan' },
+      h('p', null, 'Retry failed webhooks with exponential backoff.'))));
+</script>
+</body>
+</html>

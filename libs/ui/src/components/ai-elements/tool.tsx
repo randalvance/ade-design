@@ -20,6 +20,11 @@ import type { ComponentProps, ReactNode } from "react";
 import { isValidElement } from "react";
 
 import { CodeBlock } from "@ui/components/ai-elements/code-block";
+import { Button } from "@ui/components/ui/button";
+import {
+  RequestOutcome,
+  type RequestLifecycleProps,
+} from "@ui/components/primepaw/request-card";
 
 export type ToolProps = ComponentProps<typeof Collapsible>;
 
@@ -35,6 +40,8 @@ export type ToolPart = ToolUIPart | DynamicToolUIPart;
 export type ToolHeaderProps = {
   title?: string;
   className?: string;
+  /** Replaces the state badge, for a state the tool part doesn't have (such as a withdrawn request). */
+  badge?: ReactNode;
 } & (
   | { type: ToolUIPart["type"]; state: ToolUIPart["state"]; toolName?: never }
   | {
@@ -77,6 +84,7 @@ export const ToolHeader = ({
   type,
   state,
   toolName,
+  badge,
   ...props
 }: ToolHeaderProps) => {
   const derivedName =
@@ -93,7 +101,7 @@ export const ToolHeader = ({
       <div className="flex items-center gap-2">
         <WrenchIcon className="size-4 text-muted-foreground" />
         <span className="font-medium text-sm">{title ?? derivedName}</span>
-        {getStatusBadge(state)}
+        {badge ?? getStatusBadge(state)}
       </div>
       <ChevronDownIcon className="size-4 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" />
     </CollapsibleTrigger>
@@ -171,3 +179,57 @@ export const ToolOutput = ({
     </div>
   );
 };
+
+export type ToolApprovalProps = RequestLifecycleProps & {
+  /** Who is asking and why: "Coder wants to run this against staging." */
+  children?: ReactNode;
+  onAllow?: () => void;
+  onDeny?: () => void;
+  /** What you chose, once you have. */
+  outcome?: "allowed" | "denied";
+  className?: string;
+};
+
+/**
+ * Allow or deny one tool call. It sits at the foot of a `Tool`, outside
+ * `ToolContent`, so you can answer without opening the parameters. The decision
+ * covers this call only. Once made, the row shows it and where it has got to.
+ */
+export const ToolApproval = ({
+  children = "Allow this tool call?",
+  onAllow,
+  onDeny,
+  outcome = "allowed",
+  state = "open",
+  className,
+  ...lifecycle
+}: ToolApprovalProps) => (
+  <div
+    className={cn("border-t px-3 py-2.5", className)}
+    data-slot="tool-approval"
+    data-state={state}
+  >
+    {state === "open" ? (
+      <div className="flex flex-wrap items-center gap-2">
+        <p className="min-w-0 flex-1 basis-48 text-sm text-pretty">{children}</p>
+        <Button onClick={onDeny} size="sm" type="button" variant="outline">
+          Deny
+        </Button>
+        <Button
+          data-slot="request-primary"
+          onClick={onAllow}
+          size="sm"
+          type="button"
+        >
+          Allow
+        </Button>
+      </div>
+    ) : (
+      <RequestOutcome
+        state={state}
+        summary={outcome === "denied" ? "You denied this" : "You allowed this"}
+        {...lifecycle}
+      />
+    )}
+  </div>
+);
