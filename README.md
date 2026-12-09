@@ -33,11 +33,14 @@ devcontainer exec --workspace-folder . pnpm exec nx show projects
 | `src/lib/router.ts` | Hash router: `#/`, `#/t/:id`, `#/inbox[/:tab[/:id]]`, `#/factories/:id[/:cardId]`, and settings at `#/settings[/workspaces|agents|skills|mcp/:id]` |
 | `src/components/app-sidebar.tsx` | Main mode: new thread, Inbox (with its count), factories, threads. Settings mode: General, Workspaces, Agents, Skills, MCP servers |
 | `src/components/chat/` | Triage home, composer (prompt + mic + send only), message list |
+| `src/components/thread/` | The thread screen: the tab strip (Conversation plus open files), the Files panel (tree, filter, Changed), a file tab, the four file actions and the path links in a conversation |
 | `src/components/inbox/` | `RequestView`, which renders one request as its library card and wires it to the store. Inbox and the message list both use it |
 | `src/components/manage/` | App editors: agent photo editor, skills/MCP checklists, memory, list+editor layout, used-by, confirm delete |
-| `src/pages/` | Inbox, Factories (Kanban) and the settings pages: General (appearance, shortcuts), Workspaces, Agents, Skills, MCP servers |
+| `src/pages/` | Inbox, Factories (Kanban) and the settings pages: General (appearance, default editor, shortcuts), Workspaces, Agents, Skills, MCP servers |
 | `src/data/mock.ts` | Seed workspaces, agents, factories, threads; skill/MCP/model catalogs; canned Triage replies |
 | `src/data/inbox.ts` | Seed Inbox items of every kind, the items that arrive on timers, and what agents say after you decide |
+| `src/data/files.ts`, `files-content.ts` | Mock folders on disk for each workspace and worktree, with the calls a real one would need (list a folder, read a file, search, what changed, watch), their latency and scripted failures, and an agent that keeps writing in one thread |
+| `src/data/files-store.tsx` | What each thread remembers about its tabs and tree, the Files panel's width, the default editor, and the folders and files loaded so far, refreshed as agents write |
 | `src/data/store.tsx` | In-memory store (CRUD per collection), simulated streaming, and the Inbox lifecycle: decide, undo, send, retry, withdraw |
 | `libs/ui/` | `@primepaw/ui`: the component library (shadcn primitives, AI Elements, Primepaw components, themes) with a Storybook. A pnpm workspace package with its own `components.json`: `pnpm exec shadcn add <name> --cwd libs/ui`. See `libs/ui/README.md` |
 | `design-system/` | The design system: brand book (`README.md`), `tokens.json`, fonts, Lucide icons, and `@primepaw/ui` built as one script (`window.Primepaw`) with a preview per component. The bundle, types and theme tokens are generated with `pnpm design-system`. Published at [claude.ai/artifact/5H2XcnffC5FCoSaVbk7TEF](https://claude.ai/artifact/5H2XcnffC5FCoSaVbk7TEF) |
@@ -61,8 +64,9 @@ Fix what fails rather than switching rules off.
 ## Concepts
 
 - **Triage**: the home composer is just a prompt. Triage picks the workspace, agent and model.
+- **Thread files**: a thread shows its worktree if an agent made one, and otherwise the folders of its workspace. They are read-only. **Files** in the thread header opens the tree on the right (a sheet below 1024px); it stays disabled until Triage has picked a workspace. The tab strip under the header is always there: Conversation is its first tab and can't be closed, and each file you open is another. A click in the tree previews a file in one reusable tab (italic) and a double-click keeps it. A path in a message or a tool call opens a kept tab. Changed files are marked A or M, and **Changed** narrows the tree to them, deleted ones included. The tree and an open file update as agents write. A tab shows a dot when it changed while you were elsewhere, and Conversation shows "Needs you" while a request is open. Each thread remembers its tabs, their order and its open folders until you reload. A link from Inbox always lands on Conversation.
 - **Inbox** (`⌘I`): the one place to see what agents need from you and what they finished. "Needs you" lists questions, approvals and blockers, longest wait first. "Updates" lists outcomes (finished, merged, recovered, paused), one row per source. "Done" is the record of what you decided. An Inbox item and the card in its thread are the same request: deciding in either place settles both. Every decision can be undone for five seconds before it reaches the agent. Factory cards show "Needs you" or "Stopped" and link to the item.
-- **Settings** (`⌘,`, `Esc` to leave): General (theme and shortcuts) plus Workspaces, Agents, Skills and MCP servers.
+- **Settings** (`⌘,`, `Esc` to leave): General (theme, default editor and shortcuts) plus Workspaces, Agents, Skills and MCP servers.
 - **Workspaces**: icon, folders, instructions, linked tracker (GitHub Issues, Jira, Linear), skills, MCP servers and memory.
 - **Agents**: photo, name, description, default model, system prompt, skills, MCP servers and memory. These use the same editor components as workspaces.
 - **Skills**: name, description and SKILL.md instructions (edit and preview). Built-in skills are read-only; duplicate one to customize it.
@@ -74,6 +78,7 @@ Fix what fails rather than switching rules off.
 Themes are plain CSS files that set shadcn's tokens, plus a few extras:
 
 - `--success`, `--warning`, `--info` for status colors (`bg-success`, `text-warning`, …)
+- `--success-foreground`, `--warning-foreground` for those two colors as text (`text-success-foreground`). They meet 4.5:1 on the background and the sidebar in every theme, which `--success` and `--warning` don't
 - `--syntax-*` for code highlighting. Shiki uses a CSS-variables theme (`libs/ui/src/lib/syntax-theme.ts`), so code blocks re-color with the app theme.
 - `--radius`, so each theme can set its own corner shape
 

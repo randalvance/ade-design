@@ -175,7 +175,23 @@ export interface Thread {
   pinned?: boolean
   /** A person stopped the task from a request. */
   stopped?: boolean
+  /** The worktree an agent made for this thread. The thread's Files panel shows what is in it. */
+  worktree?: ThreadWorktree
   messages: ChatMessage[]
+}
+
+export interface ThreadWorktree {
+  branch: string
+  /** The workspace folder it is a copy of. */
+  folder: string
+  /** `removed` once the branch has merged and the copy was cleaned up. */
+  state: "active" | "removed"
+}
+
+/** An editor on your machine that "Open in …" can hand a file to. */
+export interface Editor {
+  id: string
+  name: string
 }
 
 /* ── Inbox ────────────────────────────────────────────────────────────── */

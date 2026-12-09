@@ -1,8 +1,25 @@
 import { CheckIcon, SlidersHorizontalIcon } from "lucide-react"
-import { cn, Kbd, KbdGroup, Section, type ThemeDefinition, type ThemeId, themes, useTheme } from "@primepaw/ui"
+import {
+  cn,
+  FieldLabel,
+  Kbd,
+  KbdGroup,
+  Section,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  type ThemeDefinition,
+  type ThemeId,
+  themes,
+  useTheme,
+} from "@primepaw/ui"
 
 import { EditorColumn } from "@/components/manage/manager-layout"
 import { SettingsHeader } from "@/components/settings-header"
+import { useFiles } from "@/data/files-store"
+import { editors } from "@/data/mock"
 
 const shortcuts: { keys: string[]; label: string }[] = [
   { keys: ["⌘", "N"], label: "New thread" },
@@ -18,6 +35,7 @@ const shortcuts: { keys: string[]; label: string }[] = [
 
 export function GeneralSettingsPage() {
   const { theme, setTheme } = useTheme()
+  const { editor, setEditor } = useFiles()
 
   return (
     <div className="flex h-svh flex-col overflow-hidden">
@@ -29,6 +47,24 @@ export function GeneralSettingsPage() {
               {themes.map((t) => (
                 <ThemeCard key={t.id} theme={t} selected={t.id === theme.id} onSelect={() => setTheme(t.id as ThemeId)} />
               ))}
+            </div>
+          </Section>
+
+          <Section title="Editor" description="Where “Open in …” sends a file or folder from a thread's Files panel.">
+            <div className="max-w-xs space-y-1.5">
+              <FieldLabel htmlFor="default-editor">Default editor</FieldLabel>
+              <Select value={editor.id} onValueChange={setEditor}>
+                <SelectTrigger id="default-editor" className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {editors.map((e) => (
+                    <SelectItem key={e.id} value={e.id}>
+                      {e.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
           </Section>
 

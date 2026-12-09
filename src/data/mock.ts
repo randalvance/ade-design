@@ -1,6 +1,7 @@
 import type {
   Agent,
   ChatMessage,
+  Editor,
   Factory,
   FactoryCard,
   McpServer,
@@ -18,6 +19,16 @@ export const models: Model[] = [
   { id: "claude-sonnet-5-5", name: "Claude Sonnet 5.5" },
   { id: "claude-haiku-5-5", name: "Claude Haiku 5.5" },
   { id: "claude-fable-5-1", name: "Claude Fable 5.1" },
+]
+
+/** Editors "Open in …" can hand a file to. The first is the default. */
+export const editors: Editor[] = [
+  { id: "vscode", name: "VS Code" },
+  { id: "cursor", name: "Cursor" },
+  { id: "zed", name: "Zed" },
+  { id: "webstorm", name: "WebStorm" },
+  { id: "sublime", name: "Sublime Text" },
+  { id: "neovim", name: "Neovim" },
 ]
 
 const skill = (id: string, name: string, description: string, instructions: string, source: Skill["source"] = "built-in"): Skill => ({
@@ -405,6 +416,7 @@ export const initialThreads: Thread[] = [
     routedTo: ["researcher", "tester"],
     updatedAt: now - 4 * 60 * 1000,
     pinned: true,
+    worktree: { branch: "fix/flaky-checkout", folder: "~/dev/primepaw/web", state: "active" },
     messages: [
       msg("user", [text("The `checkout.spec.ts` e2e test fails about 1 in 5 runs on CI. Can you figure out why and fix it?")], 12 * 60 * 1000),
       msg(
@@ -434,8 +446,15 @@ export const initialThreads: Thread[] = [
             input: { agent: "researcher", task: "Find what changed around Nov 3 in the order-total render path" },
             output: { thread: "sub-1182", status: "completed" },
           },
+          {
+            type: "tool",
+            name: "read_file",
+            state: "output-available",
+            input: { path: "e2e/checkout.spec.ts" },
+            output: { lines: 28, finding: "Asserts on order-total 500ms after the postcode is filled, with no wait on the tax request" },
+          },
           text(
-            "Here's what I've found so far:\n\n- **4 of the last 20** CI runs failed, all on the same assertion: `order-total` never shows `$42.00` in time.\n- It started on **Nov 3**, right after `#1412` moved tax calculation into an async `useQuery`.\n\nThe test reads the total before the tax request settles. I've routed this to the **Tester** agent to reproduce it locally with network throttling and switch the assertion to wait on the `tax` request.",
+            "Here's what I've found so far:\n\n- **4 of the last 20** CI runs failed, all on the same assertion: `order-total` never shows `$42.00` in time.\n- It started on **Nov 3**, right after `#1412` moved tax calculation into an async `useQuery` in `src/checkout/useOrderTotal.ts`.\n\nThe test in `e2e/checkout.spec.ts` reads the total before the tax request settles. I've routed this to the **Tester** agent to reproduce it locally with network throttling and switch the assertion to wait on the `tax` request. Its helper is in `e2e/support/throttle.ts`.",
           ),
           {
             type: "tool",
@@ -469,7 +488,7 @@ export const initialThreads: Thread[] = [
             output: { slowestSpan: "db.query orders_with_items", p95ms: 780, before: 70 },
           },
           text(
-            "The slowdown is almost entirely in one query, `orders_with_items` (**70ms → 780ms** p95). Tuesday's migration `0087_add_fulfillment_status` dropped the composite index on `(customer_id, created_at)`.\n\n```sql\nCREATE INDEX CONCURRENTLY idx_orders_customer_created\n  ON orders (customer_id, created_at DESC);\n```\n\nRestoring it is a one-line migration. The only open question is who does it.",
+            "The slowdown is almost entirely in one query, `orders_with_items` in `internal/orders/query.go` (**70ms → 780ms** p95). Tuesday's migration, `db/migrations/0087_add_fulfillment_status.sql`, dropped the composite index on `(customer_id, created_at)`.\n\n```sql\nCREATE INDEX CONCURRENTLY idx_orders_customer_created\n  ON orders (customer_id, created_at DESC);\n```\n\nRestoring it is a one-line migration. The only open question is who does it.",
           ),
           { type: "request", itemId: "in-orders-index" },
         ],
@@ -484,6 +503,8 @@ export const initialThreads: Thread[] = [
     status: "done",
     routedTo: ["planner", "coder", "reviewer"],
     updatedAt: now - 5 * HOUR,
+    // Merged, so the worktree has been cleaned up: Files falls back to the workspace's folders.
+    worktree: { branch: "feat/settings-theme", folder: "~/dev/primepaw/web", state: "removed" },
     messages: [
       msg("user", [text("Add a dark mode toggle to the settings page.")], 7 * HOUR),
       msg(
@@ -503,7 +524,7 @@ export const initialThreads: Thread[] = [
             input: { agent: "coder", task: "Implement plan", worktree: "feat/settings-theme" },
             output: { filesChanged: 6, pr: "#1431" },
           },
-          text("Done. **PR #1431** adds an *Appearance* section to settings with System / Light / Dark, persisted per user. The Reviewer agent approved it with one nit (addressed)."),
+          text("Done. **PR #1431** adds an *Appearance* section to settings with System / Light / Dark, persisted per user. It lives in `src/app/settings/appearance.tsx`. The Reviewer agent approved it with one nit (addressed)."),
         ],
         5 * HOUR,
       ),
@@ -597,7 +618,7 @@ export const initialThreads: Thread[] = [
     updatedAt: now - 1 * DAY - 6 * HOUR,
     messages: [
       msg("user", [text("`terraform plan` on staging shows drift on the RDS instance. Who changed it?")], DAY + 7 * HOUR),
-      msg("assistant", [text("CloudTrail shows `ModifyDBInstance` by **ops-bot** on Nov 6 (storage autoscaling bumped `allocated_storage` 100 → 120 GB). Not a manual change. I'd suggest adding `ignore_changes = [allocated_storage]`.")], DAY + 6 * HOUR),
+      msg("assistant", [text("CloudTrail shows `ModifyDBInstance` by **ops-bot** on Nov 6 (storage autoscaling bumped `allocated_storage` 100 → 120 GB). Not a manual change. I'd suggest adding `ignore_changes = [allocated_storage]` to `modules/rds/main.tf`.")], DAY + 6 * HOUR),
     ],
   },
   {
@@ -609,7 +630,7 @@ export const initialThreads: Thread[] = [
     updatedAt: now - 3 * DAY,
     messages: [
       msg("user", [text("Which components still use hard-coded colors instead of tokens?")], 3 * DAY),
-      msg("assistant", [text("Found **11** hard-coded hex values across `Button`, `Badge` and `Toast`. Want me to route a cleanup to the Coder agent?")], 3 * DAY),
+      msg("assistant", [text("Found **11** hard-coded hex values across `Button`, `Badge` and `Toast`. The most are in `src/components/Button.tsx`. Want me to route a cleanup to the Coder agent?")], 3 * DAY),
     ],
   },
   {
@@ -650,7 +671,7 @@ export const initialThreads: Thread[] = [
             input: { query: "rate limit OR throttle", paths: ["internal/gateway", "internal/middleware"] },
             output: { matches: 3, note: "Only a per-IP limiter on /login. Nothing on the public API." },
           },
-          text("There's no limiter on the public API today, only a per-IP one on `/login`. I've routed this to **Planner**. Before it writes the design it needs six decisions from you, because each one changes the shape of the gateway middleware."),
+          text("There's no limiter on the public API today, only a per-IP one on `/login` (`internal/middleware/login_limiter.go`). I've routed this to **Planner**. Before it writes the design it needs six decisions from you, because each one changes the shape of the gateway middleware."),
           { type: "request", itemId: "in-rate-limit" },
         ],
         20 * MIN,

@@ -1,6 +1,7 @@
 import { CopyIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react"
 import {
   AgentAvatar,
+  FileTypeGlyph,
   Conversation,
   ConversationContent,
   ConversationScrollButton,
@@ -21,6 +22,8 @@ import {
 } from "@primepaw/ui"
 
 import { RequestView } from "@/components/inbox/request-view"
+import { FileLink } from "@/components/thread/file-link"
+import { useFileLinks, type FileLinks } from "@/components/thread/use-file-links"
 import { isRequest } from "@/data/inbox"
 import { useStore } from "@/data/store"
 import type { ChatMessage, MessagePart, ToolPart } from "@/data/types"
@@ -32,9 +35,10 @@ const toolTitles: Record<string, (p: ToolPart, agentName: (id: string) => string
   search_codebase: () => "Search codebase",
   query_traces: () => "Query traces",
   fetch_pull_request: () => "Fetch pull request",
+  read_file: () => "Read file",
 }
 
-function Part({ part, streaming }: { part: MessagePart; streaming: boolean }) {
+function Part({ part, streaming, links }: { part: MessagePart; streaming: boolean; links: FileLinks }) {
   const { agents, inbox } = useStore()
   const agentName = (id: string) => agents.items.find((a) => a.id === id)?.name ?? id
   switch (part.type) {
@@ -44,7 +48,12 @@ function Part({ part, streaming }: { part: MessagePart; streaming: boolean }) {
       return item && isRequest(item) ? <RequestView item={item} headingLevel={2} /> : null
     }
     case "text":
-      return <MessageResponse isAnimating={streaming}>{part.text}</MessageResponse>
+      // A path the agent wrote as code opens that file.
+      return (
+        <MessageResponse isAnimating={streaming} inlineCode={links.inlineCode}>
+          {part.text}
+        </MessageResponse>
+      )
     case "reasoning":
       return (
         <Reasoning duration={part.duration} isStreaming={streaming && !part.duration}>
@@ -52,25 +61,42 @@ function Part({ part, streaming }: { part: MessagePart; streaming: boolean }) {
           <ReasoningContent>{part.text}</ReasoningContent>
         </Reasoning>
       )
-    case "tool":
+    case "tool": {
+      // The files the call was about, so they can be opened without unfolding it.
+      const files = links.refsIn(part.input)
       return (
-        <Tool defaultOpen={part.state === "output-error"} className="mb-0">
-          <ToolHeader
-            type="dynamic-tool"
-            toolName={part.name}
-            title={toolTitles[part.name]?.(part, agentName) ?? part.name}
-            state={part.state}
-          />
-          <ToolContent>
-            <ToolInput input={part.input} />
-            <ToolOutput output={part.output} errorText={part.errorText} />
-          </ToolContent>
-        </Tool>
+        <div className="space-y-1.5">
+          <Tool defaultOpen={part.state === "output-error"} className="mb-0">
+            <ToolHeader
+              type="dynamic-tool"
+              toolName={part.name}
+              title={toolTitles[part.name]?.(part, agentName) ?? part.name}
+              state={part.state}
+            />
+            <ToolContent>
+              <ToolInput input={part.input} />
+              <ToolOutput output={part.output} errorText={part.errorText} />
+            </ToolContent>
+          </Tool>
+          {files.length > 0 && (
+            <ul aria-label="Files in this call" className="flex flex-wrap gap-1.5">
+              {files.map(({ text, ref }) => (
+                <li key={`${ref.rootId}:${ref.path}`}>
+                  <FileLink title={`Open ${ref.path}`} onClick={() => links.open(ref)} className="flex items-center gap-1.5 text-xs">
+                    <FileTypeGlyph name={ref.path} aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
+                    {text}
+                  </FileLink>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       )
+    }
   }
 }
 
-function AssistantMessage({ message, streaming }: { message: ChatMessage; streaming: boolean }) {
+function AssistantMessage({ message, streaming, links }: { message: ChatMessage; streaming: boolean; links: FileLinks }) {
   const { agents } = useStore()
   const triage = agents.items.find((a) => a.id === "triage")
   const text = message.parts.flatMap((p) => (p.type === "text" ? [p.text] : [])).join("\n\n")
@@ -84,7 +110,7 @@ function AssistantMessage({ message, streaming }: { message: ChatMessage; stream
         {message.parts.length === 0 ? (
           <Shimmer className="text-sm">Triaging your request…</Shimmer>
         ) : (
-          message.parts.map((p, i) => <Part key={i} part={p} streaming={streaming && i === message.parts.length - 1} />)
+          message.parts.map((p, i) => <Part key={i} part={p} streaming={streaming && i === message.parts.length - 1} links={links} />)
         )}
       </MessageContent>
       {!streaming && text && (
@@ -109,6 +135,7 @@ function AssistantMessage({ message, streaming }: { message: ChatMessage; stream
 
 export function MessageList() {
   const { activeThread, status } = useStore()
+  const links = useFileLinks(activeThread)
   if (!activeThread) return null
   const last = activeThread.messages[activeThread.messages.length - 1]
   const busy = status === "streaming" || status === "submitted"
@@ -124,7 +151,7 @@ export function MessageList() {
               </MessageContent>
             </Message>
           ) : (
-            <AssistantMessage key={m.id} message={m} streaming={busy && m.id === last?.id} />
+            <AssistantMessage key={m.id} message={m} streaming={busy && m.id === last?.id} links={links} />
           ),
         )}
         {status === "submitted" && last?.role === "user" && (
