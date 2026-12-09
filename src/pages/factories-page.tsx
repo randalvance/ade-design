@@ -10,7 +10,7 @@ import {
   PlusIcon,
   type LucideIcon,
 } from "lucide-react"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import {
   Button,
   cn,
@@ -36,6 +36,7 @@ import {
 } from "@primepaw/ui"
 
 import { ConfirmDelete } from "@/components/manage/confirm-delete"
+import { cardState, inboxHref } from "@/data/inbox"
 import { useStore } from "@/data/store"
 import { useCreateFactory } from "@/data/use-create-factory"
 import { uid } from "@/lib/id"
@@ -52,7 +53,7 @@ const columnMeta: Record<FactoryColumn, { label: string; icon: LucideIcon; hint:
   merge: { label: "Merge", icon: GitMergeIcon, hint: "Ready to merge" },
 }
 
-export function FactoriesPage({ id }: { id?: string }) {
+export function FactoriesPage({ id, cardId }: { id?: string; cardId?: string }) {
   const { factories } = useStore()
   const createFactory = useCreateFactory()
   const factory = factories.items.find((f) => f.id === id)
@@ -85,14 +86,16 @@ export function FactoriesPage({ id }: { id?: string }) {
     )
   }
 
-  return <FactoryView key={factory.id} factory={factory} />
+  return <FactoryView key={factory.id} factory={factory} cardId={cardId} />
 }
 
-function FactoryView({ factory }: { factory: Factory }) {
-  const { factories, workspaces } = useStore()
+function FactoryView({ factory, cardId }: { factory: Factory; cardId?: string }) {
+  const { factories, workspaces, inbox } = useStore()
   const patch = (p: Partial<Factory>) => factories.update(factory.id, p)
   const workspace = workspaces.items.find((w) => w.id === factory.workspaceId)
-  const active = factory.cards.filter((c) => c.active).length
+  const states = factory.cards.map((c) => cardState(inbox, factory.id, c))
+  const active = states.filter((s) => s.active).length
+  const waiting = states.filter((s) => s.request).length
 
   return (
     <div className="flex h-svh flex-col overflow-hidden">
@@ -126,6 +129,7 @@ function FactoryView({ factory }: { factory: Factory }) {
         <div className="ml-auto flex items-center gap-3">
           <span className="hidden text-xs text-muted-foreground sm:inline tabular-nums">
             {factory.cards.length} cards · {active} in progress
+            {waiting > 0 && ` · ${waiting} need you`}
           </span>
           <label className="flex items-center gap-2 rounded-full border px-2.5 py-1 text-xs font-medium">
             <span className={cn("size-1.5 rounded-full", factory.enabled ? "bg-success animate-pulse" : "bg-muted-foreground/50")} />
@@ -150,12 +154,12 @@ function FactoryView({ factory }: { factory: Factory }) {
         </div>
       )}
 
-      <Board factory={factory} />
+      <Board factory={factory} cardId={cardId} />
     </div>
   )
 }
 
-function Board({ factory }: { factory: Factory }) {
+function Board({ factory, cardId }: { factory: Factory; cardId?: string }) {
   const { moveCard, factories } = useStore()
   const [dragId, setDragId] = useState<string | null>(null)
   const [target, setTarget] = useState<{ column: FactoryColumn; beforeId?: string } | null>(null)
@@ -214,6 +218,8 @@ function Board({ factory }: { factory: Factory }) {
                   {target?.beforeId === c.id && dragId && <div className="mb-2 h-0.5 rounded-full bg-primary" />}
                   <BoardCard
                     card={c}
+                    factoryId={factory.id}
+                    highlighted={cardId === c.id}
                     dragging={dragId === c.id}
                     onDragStart={() => setDragId(c.id)}
                     onDragEnd={() => {
@@ -234,26 +240,40 @@ function Board({ factory }: { factory: Factory }) {
 
 function BoardCard({
   card,
+  factoryId,
+  highlighted,
   dragging,
   onDragStart,
   onDragEnd,
 }: {
   card: FactoryCard
+  factoryId: string
+  /** Arrived here from Inbox: ring the card and bring it into view. */
+  highlighted: boolean
   dragging: boolean
   onDragStart: () => void
   onDragEnd: () => void
 }) {
-  const { agents } = useStore()
+  const { agents, inbox } = useStore()
   const agent = agents.items.find((a) => a.id === card.agentId)
+  const { request, active } = cardState(inbox, factoryId, card)
+  const ref = useRef<HTMLElement>(null)
+  useEffect(() => {
+    if (highlighted) ref.current?.scrollIntoView({ block: "nearest", inline: "center" })
+  }, [highlighted])
   return (
     <KanbanCard
+      ref={ref}
       title={card.title}
       labels={card.labels}
       ticket={card.ticket}
       updated={relativeTime(card.updatedAt)}
       agent={agent}
-      active={card.active}
-      ready={card.column === "merge"}
+      active={active}
+      needsYou={request && { kind: request.kind, href: inboxHref(request) }}
+      stopped={card.stopped}
+      highlighted={highlighted}
+      ready={card.column === "merge" && !request && !card.stopped}
       dragging={dragging}
       onDragStart={(e) => {
         e.dataTransfer.effectAllowed = "move"

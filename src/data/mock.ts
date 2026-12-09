@@ -337,12 +337,12 @@ export const initialFactories: Factory[] = [
       card("todo", "Saved carts for signed-out users", { ticket: "#1450", labels: ["feature"] }),
       card("todo", "Lazy-load product reviews", { ticket: "#1447", labels: ["perf"] }),
       card("todo", "Empty state for wishlist", { ticket: "#1444", labels: ["ux"] }),
-      card("plan", "Gift card balance check", { ticket: "#1439", agentId: "planner", labels: ["feature"], active: true }),
-      card("implement", "Fix flaky checkout e2e test", { ticket: "#1436", agentId: "tester", labels: ["bug", "ci"], active: true }),
-      card("implement", "Address autocomplete on checkout", { ticket: "#1431", agentId: "coder", labels: ["feature"], active: true }),
+      card("plan", "Gift card balance check", { id: "card-gift-card", ticket: "#1439", agentId: "planner", labels: ["feature"], active: true }),
+      card("implement", "Fix flaky checkout e2e test", { id: "card-flaky-checkout", ticket: "#1436", agentId: "tester", labels: ["bug", "ci"], active: true }),
+      card("implement", "Address autocomplete on checkout", { id: "card-address", ticket: "#1431", agentId: "coder", labels: ["feature"], active: true }),
       card("review", "Settings page dark mode", { ticket: "#1428", agentId: "reviewer", labels: ["ux"], active: true }),
-      card("test", "Currency switcher rounding", { ticket: "#1422", agentId: "tester", labels: ["bug"] }),
-      card("merge", "Upgrade to React 19.3", { ticket: "#1419", labels: ["chore"] }),
+      card("test", "Currency switcher rounding", { id: "card-currency", ticket: "#1422", agentId: "tester", labels: ["bug"], active: true }),
+      card("merge", "Upgrade to React 19.3", { id: "card-react-19", ticket: "#1419", agentId: "reviewer", labels: ["chore"] }),
     ],
   },
   {
@@ -354,9 +354,10 @@ export const initialFactories: Factory[] = [
     workspaceId: "ws-api",
     cards: [
       card("todo", "Idempotency keys for POST /orders", { ticket: "PAW-91", labels: ["feature"] }),
-      card("plan", "Restore orders (customer_id, created_at) index", { ticket: "PAW-88", agentId: "planner", labels: ["perf"], active: true }),
-      card("implement", "Paginate /orders with cursors", { ticket: "PAW-84", agentId: "coder", labels: ["feature"], active: true }),
-      card("review", "Session token refactor", { ticket: "PAW-80", agentId: "reviewer", labels: ["security"] }),
+      card("plan", "Restore orders (customer_id, created_at) index", { id: "card-paw-88", ticket: "PAW-88", agentId: "planner", labels: ["perf"], active: true }),
+      card("implement", "Paginate /orders with cursors", { id: "card-paw-84", ticket: "PAW-84", agentId: "coder", labels: ["feature"], active: true }),
+      card("implement", "Alert on checkout 5xx spikes", { id: "card-paw-93", ticket: "PAW-93", agentId: "coder", labels: ["observability"], active: true }),
+      card("review", "Session token refactor", { id: "card-paw-80", ticket: "PAW-80", agentId: "reviewer", labels: ["security"], active: true }),
     ],
   },
   {
@@ -381,6 +382,7 @@ export const suggestions = [
   "Review my open PR for auth changes",
 ]
 
+const MIN = 60 * 1000
 const HOUR = HOUR_
 const DAY = DAY_
 const now = t0
@@ -467,10 +469,11 @@ export const initialThreads: Thread[] = [
             output: { slowestSpan: "db.query orders_with_items", p95ms: 780, before: 70 },
           },
           text(
-            "The slowdown is almost entirely in one query, `orders_with_items` (**70ms → 780ms** p95). Tuesday's migration `0087_add_fulfillment_status` dropped the composite index on `(customer_id, created_at)`.\n\n```sql\nCREATE INDEX CONCURRENTLY idx_orders_customer_created\n  ON orders (customer_id, created_at DESC);\n```\n\nWant me to send this to the **Coder** agent to add a migration restoring the index, or would you rather handle it in the ongoing fulfillment work?",
+            "The slowdown is almost entirely in one query, `orders_with_items` (**70ms → 780ms** p95). Tuesday's migration `0087_add_fulfillment_status` dropped the composite index on `(customer_id, created_at)`.\n\n```sql\nCREATE INDEX CONCURRENTLY idx_orders_customer_created\n  ON orders (customer_id, created_at DESC);\n```\n\nRestoring it is a one-line migration. The only open question is who does it.",
           ),
+          { type: "request", itemId: "in-orders-index" },
         ],
-        HOUR,
+        55 * MIN,
       ),
     ],
   },
@@ -525,9 +528,63 @@ export const initialThreads: Thread[] = [
             input: { workspaceId: "ws-api", number: 1420 },
             errorText: "GitHub API: 404 Not Found — PR may be in a fork the agent cannot access.",
           },
-          text("I couldn't open **#1420** — it looks like it lives in a fork I don't have access to. Can you push the branch to `primepaw/api` or grant the agent access to the fork?"),
+          text("I couldn't open **#1420**. It looks like it lives in a fork I don't have access to."),
+          { type: "request", itemId: "in-pr-1420" },
         ],
         DAY + 2 * HOUR,
+      ),
+    ],
+  },
+  {
+    id: "t-preview-cleanup",
+    title: "Clean up stale preview deployments",
+    workspaceId: "ws-infra",
+    status: "needs-input",
+    routedTo: ["coder"],
+    updatedAt: now - 12 * MIN,
+    messages: [
+      msg("user", [text("We have a pile of old PR preview stacks in staging. Find the stale ones and remove them.")], 16 * MIN),
+      msg(
+        "assistant",
+        [
+          { type: "reasoning", duration: 3, text: "Infra cleanup in staging. List first, then delete only what's safely stale. Deleting stacks is destructive, so it needs approval." },
+          {
+            type: "tool",
+            name: "aws_list_stacks",
+            state: "output-available",
+            input: { region: "us-east-1", prefix: "preview-pr-", status: "CREATE_COMPLETE" },
+            output: { total: 31, olderThan14Days: 12, monthlyCostUsd: 418 },
+          },
+          text("There are **31** preview stacks. **12** belong to pull requests that closed more than 14 days ago and cost about **$418 a month**. Coder is ready to delete those 12 and leave the rest."),
+          { type: "request", itemId: "in-preview-stacks" },
+        ],
+        12 * MIN,
+      ),
+    ],
+  },
+  {
+    id: "t-sentry-triage",
+    title: "Triage this week's Sentry issues",
+    workspaceId: "ws-api",
+    status: "error",
+    routedTo: ["researcher"],
+    updatedAt: now - 2 * DAY,
+    messages: [
+      msg("user", [text("Go through this week's new Sentry issues for the API and group them by root cause.")], 2 * DAY + 5 * MIN),
+      msg(
+        "assistant",
+        [
+          {
+            type: "tool",
+            name: "sentry_list_issues",
+            state: "output-error",
+            input: { project: "orders-api", firstSeen: "7d", status: "unresolved" },
+            errorText: "401 Unauthorized: the auth token has expired.",
+          },
+          text("I can't read Sentry right now. The server's token has expired, and the same failure is stopping three cards in the Orders API factory."),
+          { type: "request", itemId: "in-sentry" },
+        ],
+        2 * DAY,
       ),
     ],
   },
@@ -577,10 +634,28 @@ export const initialThreads: Thread[] = [
     id: "t-rate-limit",
     title: "Rate limiting for public API",
     workspaceId: "ws-api",
-    status: "idle",
+    status: "needs-input",
     routedTo: ["planner"],
-    updatedAt: now - 20 * DAY,
-    messages: [msg("user", [text("Propose a rate limiting design for the public API.")], 20 * DAY)],
+    updatedAt: now - 20 * MIN,
+    messages: [
+      msg("user", [text("Propose a rate limiting design for the public API.")], 20 * DAY),
+      msg("user", [text("Picking this back up. We need it before the partner launch on the 18th.")], 24 * MIN),
+      msg(
+        "assistant",
+        [
+          {
+            type: "tool",
+            name: "search_codebase",
+            state: "output-available",
+            input: { query: "rate limit OR throttle", paths: ["internal/gateway", "internal/middleware"] },
+            output: { matches: 3, note: "Only a per-IP limiter on /login. Nothing on the public API." },
+          },
+          text("There's no limiter on the public API today, only a per-IP one on `/login`. I've routed this to **Planner**. Before it writes the design it needs six decisions from you, because each one changes the shape of the gateway middleware."),
+          { type: "request", itemId: "in-rate-limit" },
+        ],
+        20 * MIN,
+      ),
+    ],
   },
 ]
 

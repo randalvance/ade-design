@@ -11,8 +11,22 @@ const pages: Record<string, string> = {
   "Thread with tools and code": "#/t/t-flaky-checkout",
   "Thread awaiting review": "#/t/t-auth-pr-review",
   "Missing thread": "#/t/does-not-exist",
+  "Thread with a question": "#/t/t-orders-latency",
+  "Thread with a tool approval": "#/t/t-preview-cleanup",
+  "Thread with a blocker": "#/t/t-sentry-triage",
+  "Inbox: needs you": "#/inbox",
+  "Inbox: question": "#/inbox/needs/in-orders-index",
+  "Inbox: six questions": "#/inbox/needs/in-rate-limit",
+  "Inbox: plan approval": "#/inbox/needs/in-gift-card-plan",
+  "Inbox: merge approval": "#/inbox/needs/in-react-merge",
+  "Inbox: tool approval": "#/inbox/needs/in-preview-stacks",
+  "Inbox: blocker": "#/inbox/needs/in-currency-tests",
+  "Inbox: updates": "#/inbox/updates",
+  "Inbox: done": "#/inbox/done",
+  "Inbox: missing item": "#/inbox/needs/does-not-exist",
   Factories: "#/factories",
   "Factory board": "#/factories/fac-storefront",
+  "Factory board, pointing at a card": "#/factories/fac-storefront/card-react-19",
   "Settings: general": "#/settings",
   "Settings: workspaces": "#/settings/workspaces",
   "Settings: workspace": "#/settings/workspaces/ws-web",
@@ -36,6 +50,8 @@ for (const [name, hash] of Object.entries(pages)) {
     await expect(page.getByRole("heading").first()).toBeVisible()
     // Let entrances and code highlighting settle.
     await page.waitForLoadState("networkidle")
+    // Inbox loads its list on first open.
+    await expect(page.locator('[aria-busy="true"]')).toHaveCount(0)
     await page.waitForTimeout(300)
 
     const { violations } = await new AxeBuilder({ page }).analyze()

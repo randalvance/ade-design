@@ -1,5 +1,5 @@
 import type { ToolUIPart } from "ai"
-import type { IconName } from "@primepaw/ui"
+import type { IconName, MergeSummaryProps, RequestAnswers, RequestQuestion, RequestState } from "@primepaw/ui"
 
 /* ── Shared building blocks (used by both workspaces and agents) ───────── */
 
@@ -120,6 +120,8 @@ export interface FactoryCard {
   labels: string[]
   /** Agent is actively working on it. */
   active?: boolean
+  /** A person stopped the task. Agents leave the card alone until it is moved. */
+  stopped?: boolean
   updatedAt: number
 }
 
@@ -147,7 +149,10 @@ export type ToolPart = {
   errorText?: string
 }
 
-export type MessagePart = TextPart | ReasoningPart | ToolPart
+/** A request the agent is stopped on, shown as a card. The item lives in Inbox; this points at it. */
+export type RequestPart = { type: "request"; itemId: string }
+
+export type MessagePart = TextPart | ReasoningPart | ToolPart | RequestPart
 
 export interface ChatMessage {
   id: string
@@ -168,5 +173,113 @@ export interface Thread {
   routedTo: string[]
   updatedAt: number
   pinned?: boolean
+  /** A person stopped the task from a request. */
+  stopped?: boolean
   messages: ChatMessage[]
 }
+
+/* ── Inbox ────────────────────────────────────────────────────────────── */
+
+/** Where an Inbox item came from. */
+export type InboxSource =
+  | { type: "thread"; threadId: string }
+  | { type: "card"; factoryId: string; cardId: string }
+  | { type: "factory"; factoryId: string }
+  | { type: "mcp"; mcpServerId: string }
+
+/** What you decided on a request. */
+export type Decision =
+  | { type: "answer"; answers: RequestAnswers }
+  /** Typed into the thread's composer instead of the card. */
+  | { type: "reply"; text: string }
+  | { type: "approve" }
+  | { type: "request-changes"; note: string }
+  | { type: "allow" }
+  | { type: "deny" }
+  /** A retry got through, on this attempt. */
+  | { type: "retried"; attempts: number }
+  /** Fixed where the problem lives, such as the MCP server's page. */
+  | { type: "fixed" }
+  | { type: "stop" }
+
+interface InboxBase {
+  id: string
+  /** The ask, or the outcome, in one line. */
+  title: string
+  source: InboxSource
+  workspaceId?: string
+  agentId?: string
+  /** Names the source when it can't be looked up any more, such as a merged card: "PAW-79". */
+  sourceLabel?: string
+  createdAt: number
+}
+
+interface RequestBase extends InboxBase {
+  status: RequestState
+  decision?: Decision
+  decidedAt?: number
+  /** While `undo`: when the decision is sent. */
+  undoUntil?: number
+  sendError?: string
+  withdrawnReason?: string
+  /** Mock-only: scripted failures, so the failure states can be seen. */
+  script?: { failFirstSend?: boolean; failNextRetry?: boolean; retryError?: string }
+}
+
+export interface QuestionItem extends RequestBase {
+  kind: "question"
+  /** Context shown above the questions, in Markdown. */
+  body?: string
+  questions: RequestQuestion[]
+}
+
+export type ApprovalSubject =
+  | { type: "plan"; plan: string }
+  | { type: "merge"; merge: Omit<MergeSummaryProps, "className"> }
+  | {
+      type: "tool"
+      name: string
+      title: string
+      input: Record<string, unknown>
+      /** Who is asking and why, shown next to Allow and Deny. */
+      reason: string
+      /** Set once an allowed call has run. */
+      output?: unknown
+    }
+
+export interface ApprovalItem extends RequestBase {
+  kind: "approval"
+  subject: ApprovalSubject
+  /** 2 and up when the agent revised after "Request changes". */
+  revision?: number
+}
+
+export interface BlockerItem extends RequestBase {
+  kind: "blocker"
+  /** What went wrong, in a sentence or two. */
+  body: string
+  error?: string
+  /** Everything this one failure is holding up. */
+  blocking?: InboxSource[]
+  /** Attempts so far, counting the first failure. */
+  attempts: number
+  lastAttemptAt?: number
+  retrying?: boolean
+  /** Where the fix lives when it isn't in Inbox. */
+  fix?: { label: string; href: string }
+}
+
+export type UpdateOutcome = "finished" | "merged" | "recovered" | "drained" | "paused"
+
+export interface UpdateItem extends InboxBase {
+  kind: "update"
+  outcome: UpdateOutcome
+  body: string
+  read: boolean
+}
+
+export type RequestItem = QuestionItem | ApprovalItem | BlockerItem
+export type InboxItem = RequestItem | UpdateItem
+
+export const inboxTabs = ["needs", "updates", "done"] as const
+export type InboxTab = (typeof inboxTabs)[number]

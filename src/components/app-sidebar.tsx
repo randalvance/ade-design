@@ -2,6 +2,7 @@ import {
   ArrowLeftIcon,
   BlocksIcon,
   BotIcon,
+  InboxIcon,
   LayersIcon,
   MoreHorizontalIcon,
   PinIcon,
@@ -45,6 +46,7 @@ import {
 } from "@primepaw/ui"
 
 import { ThemeSwitcher } from "@/components/theme-switcher"
+import { cardState } from "@/data/inbox"
 import { useStore } from "@/data/store"
 import { useCreateFactory } from "@/data/use-create-factory"
 import type { Thread } from "@/data/types"
@@ -54,6 +56,7 @@ import { bucketOrder, dateBucket, relativeTime } from "@/lib/time"
 export function AppSidebar() {
   const route = useRoute()
   const inSettings = isSettingsRoute(route)
+  const { needsYouCount, unreadCount } = useStore()
 
   return (
     <Sidebar collapsible="offcanvas" role="navigation" aria-label="Primepaw">
@@ -79,15 +82,36 @@ export function AppSidebar() {
               </SidebarMenuButton>
             </SidebarMenuItem>
           ) : (
-            <SidebarMenuItem>
-              <SidebarMenuButton asChild isActive={route.name === "home"} tooltip="New thread">
-                <a href={href({ name: "home" })}>
-                  <SquarePenIcon />
-                  <span>New thread</span>
-                  <Kbd className="ml-auto">⌘N</Kbd>
-                </a>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
+            <>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={route.name === "home"} tooltip="New thread">
+                  <a href={href({ name: "home" })}>
+                    <SquarePenIcon />
+                    <span>New thread</span>
+                    <Kbd className="ml-auto">⌘N</Kbd>
+                  </a>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={route.name === "inbox"} tooltip="Inbox">
+                  <a href={href({ name: "inbox", tab: "needs" })}>
+                    <InboxIcon />
+                    <span>Inbox</span>
+                    <span className="ml-auto flex items-center gap-1.5">
+                      {unreadCount > 0 && <span className="size-1.5 rounded-full bg-info" role="img" aria-label="Unread updates" />}
+                      {needsYouCount > 0 ? (
+                        <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-medium text-primary-foreground tabular-nums">
+                          {needsYouCount}
+                          <span className="sr-only"> need you</span>
+                        </span>
+                      ) : (
+                        <Kbd>⌘I</Kbd>
+                      )}
+                    </span>
+                  </a>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </>
           )}
         </SidebarMenu>
       </SidebarHeader>
@@ -172,7 +196,7 @@ function SettingsNav() {
 
 /** Factories and Triage threads. */
 function MainNav() {
-  const { threads, factories } = useStore()
+  const { threads, factories, inbox } = useStore()
   const route = useRoute()
   const createFactory = useCreateFactory()
   const [query, setQuery] = useState("")
@@ -203,7 +227,7 @@ function MainNav() {
           <SidebarGroupContent>
             <SidebarMenu>
               {factories.items.map((f) => {
-                const active = f.cards.filter((c) => c.active).length
+                const active = f.cards.filter((c) => cardState(inbox, f.id, c).active).length
                 return (
                   <SidebarMenuItem key={f.id}>
                     <SidebarMenuButton

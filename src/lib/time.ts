@@ -23,3 +23,9 @@ export function dateBucket(ts: number, now = Date.now()) {
 }
 
 export const bucketOrder = ["Today", "Yesterday", "Previous 7 days", "Previous 30 days", "Older"]
+
+/** "just now", "5m ago", "2d ago": when something happened. */
+export function ago(ts: number, now = Date.now()) {
+  const t = relativeTime(ts, now)
+  return t === "now" ? "just now" : `${t} ago`
+}

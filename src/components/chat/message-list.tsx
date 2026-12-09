@@ -20,6 +20,8 @@ import {
   ToolOutput,
 } from "@primepaw/ui"
 
+import { RequestView } from "@/components/inbox/request-view"
+import { isRequest } from "@/data/inbox"
 import { useStore } from "@/data/store"
 import type { ChatMessage, MessagePart, ToolPart } from "@/data/types"
 
@@ -33,9 +35,14 @@ const toolTitles: Record<string, (p: ToolPart, agentName: (id: string) => string
 }
 
 function Part({ part, streaming }: { part: MessagePart; streaming: boolean }) {
-  const { agents } = useStore()
+  const { agents, inbox } = useStore()
   const agentName = (id: string) => agents.items.find((a) => a.id === id)?.name ?? id
   switch (part.type) {
+    case "request": {
+      // The same card Inbox shows. Deciding in either place settles both.
+      const item = inbox.find((i) => i.id === part.itemId)
+      return item && isRequest(item) ? <RequestView item={item} headingLevel={2} /> : null
+    }
     case "text":
       return <MessageResponse isAnimating={streaming}>{part.text}</MessageResponse>
     case "reasoning":

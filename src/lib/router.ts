@@ -1,10 +1,13 @@
 import { useSyncExternalStore } from "react"
 
+import { inboxTabs, type InboxTab } from "@/data/types"
+
 /**
  * Tiny hash router — enough for a prototype with deep links and back/forward.
  *   #/                              home (new Triage thread)
  *   #/t/:id                         thread
- *   #/factories[/:id]               factory board
+ *   #/inbox[/:tab[/:id]]            inbox: tab is needs (default), updates or done
+ *   #/factories[/:id[/:cardId]]     factory board, optionally pointing at a card
  *   #/settings                      settings → general (appearance)
  *   #/settings/workspaces[/:id]     workspace manager
  *   #/settings/agents[/:id]         agent manager
@@ -14,7 +17,8 @@ import { useSyncExternalStore } from "react"
 export type Route =
   | { name: "home" }
   | { name: "thread"; id: string }
-  | { name: "factories"; id?: string }
+  | { name: "inbox"; tab: InboxTab; id?: string }
+  | { name: "factories"; id?: string; cardId?: string }
   | { name: "settings" }
   | { name: "workspaces"; id?: string }
   | { name: "agents"; id?: string }
@@ -33,8 +37,12 @@ export function parseRoute(hash: string): Route {
   switch (section) {
     case "t":
       return a ? { name: "thread", id: a } : { name: "home" }
+    case "inbox":
+      return (inboxTabs as readonly string[]).includes(a)
+        ? { name: "inbox", tab: a as InboxTab, id: b || undefined }
+        : { name: "inbox", tab: "needs" }
     case "factories":
-      return { name: "factories", id: a || undefined }
+      return { name: "factories", id: a || undefined, cardId: (a && b) || undefined }
     case "settings":
       if ((settingsSections as readonly string[]).includes(a)) return { name: a as SettingsSection, id: b || undefined }
       return { name: "settings" }
@@ -49,8 +57,10 @@ export function href(route: Route): string {
       return "#/"
     case "thread":
       return `#/t/${route.id}`
+    case "inbox":
+      return route.id ? `#/inbox/${route.tab}/${route.id}` : route.tab === "needs" ? "#/inbox" : `#/inbox/${route.tab}`
     case "factories":
-      return `#/factories${route.id ? `/${route.id}` : ""}`
+      return `#/factories${route.id ? `/${route.id}${route.cardId ? `/${route.cardId}` : ""}` : ""}`
     case "settings":
       return "#/settings"
     default:

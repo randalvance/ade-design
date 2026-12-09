@@ -6,6 +6,10 @@ import { SettingsHeader } from "@/components/settings-header"
 
 const shortcuts: { keys: string[]; label: string }[] = [
   { keys: ["⌘", "N"], label: "New thread" },
+  { keys: ["⌘", "I"], label: "Open Inbox" },
+  { keys: ["J"], label: "Next item in Inbox (or ↓)" },
+  { keys: ["K"], label: "Previous item in Inbox (or ↑)" },
+  { keys: ["⌘", "Enter"], label: "Send an answer or approve" },
   { keys: ["⌘", ","], label: "Open settings" },
   { keys: ["Esc"], label: "Leave settings" },
   { keys: ["Enter"], label: "Send to Triage" },

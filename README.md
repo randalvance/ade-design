@@ -29,14 +29,16 @@ devcontainer exec --workspace-folder . pnpm exec nx show projects
 
 | Path | What |
 | --- | --- |
-| `src/App.tsx` | Shell and route switch (home, thread, workspaces, agents, factories) |
-| `src/lib/router.ts` | Hash router: `#/`, `#/t/:id`, `#/factories/:id`, and settings at `#/settings[/workspaces|agents|skills|mcp/:id]` |
-| `src/components/app-sidebar.tsx` | Main mode: new thread, factories, threads. Settings mode: General, Workspaces, Agents, Skills, MCP servers |
+| `src/App.tsx` | Shell and route switch (home, thread, inbox, workspaces, agents, factories), and the toast region |
+| `src/lib/router.ts` | Hash router: `#/`, `#/t/:id`, `#/inbox[/:tab[/:id]]`, `#/factories/:id[/:cardId]`, and settings at `#/settings[/workspaces|agents|skills|mcp/:id]` |
+| `src/components/app-sidebar.tsx` | Main mode: new thread, Inbox (with its count), factories, threads. Settings mode: General, Workspaces, Agents, Skills, MCP servers |
 | `src/components/chat/` | Triage home, composer (prompt + mic + send only), message list |
+| `src/components/inbox/` | `RequestView`, which renders one request as its library card and wires it to the store. Inbox and the message list both use it |
 | `src/components/manage/` | App editors: agent photo editor, skills/MCP checklists, memory, list+editor layout, used-by, confirm delete |
-| `src/pages/` | Factories (Kanban) and the settings pages: General (appearance, shortcuts), Workspaces, Agents, Skills, MCP servers |
+| `src/pages/` | Inbox, Factories (Kanban) and the settings pages: General (appearance, shortcuts), Workspaces, Agents, Skills, MCP servers |
 | `src/data/mock.ts` | Seed workspaces, agents, factories, threads; skill/MCP/model catalogs; canned Triage replies |
-| `src/data/store.tsx` | In-memory store (CRUD per collection) and simulated streaming |
+| `src/data/inbox.ts` | Seed Inbox items of every kind, the items that arrive on timers, and what agents say after you decide |
+| `src/data/store.tsx` | In-memory store (CRUD per collection), simulated streaming, and the Inbox lifecycle: decide, undo, send, retry, withdraw |
 | `libs/ui/` | `@primepaw/ui`: the component library (shadcn primitives, AI Elements, Primepaw components, themes) with a Storybook. A pnpm workspace package with its own `components.json`: `pnpm exec shadcn add <name> --cwd libs/ui`. See `libs/ui/README.md` |
 | `design-system/` | The design system: brand book (`README.md`), `tokens.json`, fonts, Lucide icons, and `@primepaw/ui` built as one script (`window.Primepaw`) with a preview per component. The bundle, types and theme tokens are generated with `pnpm design-system`. Published at [claude.ai/artifact/5H2XcnffC5FCoSaVbk7TEF](https://claude.ai/artifact/5H2XcnffC5FCoSaVbk7TEF) |
 
@@ -59,6 +61,7 @@ Fix what fails rather than switching rules off.
 ## Concepts
 
 - **Triage**: the home composer is just a prompt. Triage picks the workspace, agent and model.
+- **Inbox** (`⌘I`): the one place to see what agents need from you and what they finished. "Needs you" lists questions, approvals and blockers, longest wait first. "Updates" lists outcomes (finished, merged, recovered, paused), one row per source. "Done" is the record of what you decided. An Inbox item and the card in its thread are the same request: deciding in either place settles both. Every decision can be undone for five seconds before it reaches the agent. Factory cards show "Needs you" or "Stopped" and link to the item.
 - **Settings** (`⌘,`, `Esc` to leave): General (theme and shortcuts) plus Workspaces, Agents, Skills and MCP servers.
 - **Workspaces**: icon, folders, instructions, linked tracker (GitHub Issues, Jira, Linear), skills, MCP servers and memory.
 - **Agents**: photo, name, description, default model, system prompt, skills, MCP servers and memory. These use the same editor components as workspaces.
