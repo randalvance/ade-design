@@ -17,7 +17,7 @@ Primepaw is an agentic development environment. You write what you want done, an
 - Surfaces: `background` for the app canvas, `sidebar` for the rail, `card` for raised blocks and the composer, `popover` for menus and dialogs, `muted` for subtle fills, `secondary` for quiet filled controls and the user's chat bubble.
 - Text: `foreground` for primary text and `muted-foreground` for metadata, descriptions and placeholders. On any filled control, use its `*-foreground` pair.
 - `primary` is the theme's accent. Spend it on one action per view, on checked controls and on focus (`ring`). Never use it for large areas.
-- Status: `info` running, `warning` needs input, `success` done or connected, `destructive` error. Always pair the color with a word or icon.
+- Status: `info` running, `warning` needs input, `success` done or connected, `destructive` error. Always pair the color with a word or icon. For status as text, such as a changed file's name, use `warning-foreground` and `success-foreground`: they meet 4.5:1 where `warning` and `success` don't.
 - Entity accents: the ten `entity-*` colors are the one place a person adds color. Use them for workspace and factory icons (glyph on a 20% tint of the same color) and agent avatars (a gradient to 55% black). They are fixed across themes.
 - `syntax-*` tokens color code, so code blocks follow the theme. `chart-1`…`chart-5` are for data series.
 

@@ -356,6 +356,88 @@ export interface CommandShortcutProps {
 }
 export declare function CommandShortcut(props: CommandShortcutProps): React.ReactElement;
 
+export interface ContextMenuProps {
+  // Also takes the props of: ContextMenuProps.
+}
+export declare function ContextMenu(props: ContextMenuProps): React.ReactElement;
+
+export interface ContextMenuCheckboxItemProps {
+  inset?: boolean;
+  // Also takes the props of: HTMLAttributes, MenuItemProps, MenuItemImplProps, MenuCheckboxItemProps.
+}
+export declare function ContextMenuCheckboxItem(props: ContextMenuCheckboxItemProps): React.ReactElement;
+
+export interface ContextMenuContentProps {
+  side?: 'top' | 'right' | 'bottom' | 'left';
+  // Also takes the props of: HTMLAttributes, PopperContentProps, MenuContentProps, MenuContentImplProps.
+}
+export declare function ContextMenuContent(props: ContextMenuContentProps): React.ReactElement;
+
+export interface ContextMenuGroupProps {
+  // Also takes the props of: HTMLAttributes.
+}
+export declare function ContextMenuGroup(props: ContextMenuGroupProps): React.ReactElement;
+
+export interface ContextMenuItemProps {
+  inset?: boolean;
+  variant?: 'default' | 'destructive';
+  // Also takes the props of: HTMLAttributes, MenuItemProps, MenuItemImplProps.
+}
+export declare function ContextMenuItem(props: ContextMenuItemProps): React.ReactElement;
+
+export interface ContextMenuLabelProps {
+  inset?: boolean;
+  // Also takes the props of: HTMLAttributes.
+}
+export declare function ContextMenuLabel(props: ContextMenuLabelProps): React.ReactElement;
+
+export interface ContextMenuPortalProps {
+  // Also takes the props of: MenuPortalProps.
+}
+export declare function ContextMenuPortal(props: ContextMenuPortalProps): React.ReactElement;
+
+export interface ContextMenuRadioGroupProps {
+  // Also takes the props of: HTMLAttributes, MenuRadioGroupProps.
+}
+export declare function ContextMenuRadioGroup(props: ContextMenuRadioGroupProps): React.ReactElement;
+
+export interface ContextMenuRadioItemProps {
+  inset?: boolean;
+  // Also takes the props of: HTMLAttributes, MenuItemProps, MenuItemImplProps, MenuRadioItemProps.
+}
+export declare function ContextMenuRadioItem(props: ContextMenuRadioItemProps): React.ReactElement;
+
+export interface ContextMenuSeparatorProps {
+  // Also takes the props of: HTMLAttributes.
+}
+export declare function ContextMenuSeparator(props: ContextMenuSeparatorProps): React.ReactElement;
+
+export interface ContextMenuShortcutProps {
+  // Also takes the props of: HTMLAttributes.
+}
+export declare function ContextMenuShortcut(props: ContextMenuShortcutProps): React.ReactElement;
+
+export interface ContextMenuSubProps {
+  // Also takes the props of: ContextMenuSubProps.
+}
+export declare function ContextMenuSub(props: ContextMenuSubProps): React.ReactElement;
+
+export interface ContextMenuSubContentProps {
+  // Also takes the props of: HTMLAttributes, PopperContentProps, MenuSubContentProps, MenuContentImplProps.
+}
+export declare function ContextMenuSubContent(props: ContextMenuSubContentProps): React.ReactElement;
+
+export interface ContextMenuSubTriggerProps {
+  inset?: boolean;
+  // Also takes the props of: HTMLAttributes, MenuItemImplProps.
+}
+export declare function ContextMenuSubTrigger(props: ContextMenuSubTriggerProps): React.ReactElement;
+
+export interface ContextMenuTriggerProps {
+  // Also takes the props of: ContextMenuTriggerProps, HTMLAttributes.
+}
+export declare function ContextMenuTrigger(props: ContextMenuTriggerProps): React.ReactElement;
+
 export interface ConversationProps {
   // Also takes the props of: StickToBottomProps, HTMLAttributes, StickToBottomOptions.
 }
@@ -577,6 +659,65 @@ export interface FieldLabelProps {
 }
 export declare function FieldLabel(props: FieldLabelProps): React.ReactElement;
 
+/** The letter and colour that mark a changed file, with the word for assistive technology. */
+export interface FileChangeMarkProps {
+  change: FileChange;
+  className?: string;
+}
+export declare function FileChangeMark(props: FileChangeMarkProps): React.ReactElement;
+
+/** A folder tree for looking around a set of files: folders open in place and can load their entries late, changed files are marked, and each row has a menu of actions. It doesn't scroll by itself; put it in a scrolling container. */
+export interface FileTreeProps {
+  nodes: FileTreeNode[];
+  /** Ids of the folders that are open. */
+  expanded: string[];
+  /** A folder was opened or closed. Read its entries here if they aren't known yet. */
+  onToggle: (node: FileTreeNode, open: boolean) => void;
+  /** The file to highlight: the one being shown elsewhere. */
+  activeId?: string;
+  /** A file was chosen. `preview` is a look (a click, or Space); `keep` means it should stay open (a double-click, or Enter). */
+  onOpen?: ((node: FileTreeNode, how: 'preview' | 'keep') => void);
+  /** Retry reading a folder that failed. */
+  onRetry?: ((node: FileTreeNode) => void);
+  /** The actions for a file or folder: its right-click menu, and its "…" button. */
+  actions?: ((node: FileTreeNode) => MenuAction[]);
+  /** Defines a string value that labels the current element. */
+  "aria-label": string;
+  // Also takes the props of: HTMLAttributes.
+}
+export declare function FileTree(props: FileTreeProps): React.ReactElement;
+
+/** The icon for a file, picked from its name: code, data, text, image, font and so on. */
+export interface FileTypeGlyphProps {
+  /** The file's name or path. Only the name's ending is used. */
+  name: string;
+  // Also takes the props of: LucideProps, SVGAttributes.
+}
+export declare function FileTypeGlyph(props: FileTypeGlyphProps): React.ReactElement;
+
+/** Read-only view of one file: where it is, whether it changed, and its contents. */
+export interface FileViewProps {
+  /** The path as segments from its root: `["web", "e2e", "checkout.spec.ts"]`. The last one is the file. */
+  path: string[];
+  change?: FileChange;
+  /** A short note that the file changed while open: "Tester updated this 8s ago". It is announced. */
+  note?: React.ReactNode;
+  /** Controls at the end of the bar: an "Open in VS Code" button, a "…" menu. */
+  actions?: React.ReactNode;
+  /** `deleted`: the file went away while it was open. */
+  state?: 'loading' | 'deleted' | 'ready' | 'error';
+  /** What went wrong, when `state` is `error`. */
+  error?: string;
+  onRetry?: (() => void);
+  content?: FileViewContent;
+  /** The file's size, already formatted: "2.1 KB". */
+  size?: string;
+  /** Shown when there is no preview, as the one thing left to do with the file. */
+  onCopyPath?: (() => void);
+  // Also takes the props of: HTMLAttributes.
+}
+export declare function FileView(props: FileViewProps): React.ReactElement;
+
 export interface HoverCardProps {
   // Also takes the props of: HoverCardProps.
 }
@@ -749,6 +890,14 @@ export interface LocalReferencedSourcesContextProps {
 }
 export declare function LocalReferencedSourcesContext(props: LocalReferencedSourcesContextProps): React.ReactElement;
 
+/** Renders a list of actions as the items of a dropdown or context menu. */
+export interface MenuActionItemsProps {
+  actions: MenuAction[];
+  /** Which menu the items go in: a `DropdownMenuContent` or a `ContextMenuContent`. */
+  menu: 'dropdown' | 'context';
+}
+export declare function MenuActionItems(props: MenuActionItemsProps): React.ReactElement;
+
 /** What a merge would land: the branch, the size of the diff, the checks and the biggest files. */
 export interface MergeSummaryProps {
   /** The branch being merged. */
@@ -834,6 +983,8 @@ export declare function MessageContent(props: MessageContentProps): React.ReactE
 export interface MessageResponseProps {
   /** Shift the Markdown's heading levels for assistive technology, for a document shown inside a page: with 2, `#` is announced as a level-3 heading. The headings look the same. */
   headingOffset?: number;
+  /** Draw an inline code span yourself: a file path as a link, say. Called with the span's text; return nothing to leave it as it is. Code blocks aren't offered. Keep the function's identity stable, or the Markdown re-renders. */
+  inlineCode?: ((text: string) => ReactNode);
   // Also takes the props of: Options.
 }
 export declare function MessageResponse(props: MessageResponseProps): React.ReactElement;
@@ -1229,6 +1380,26 @@ export interface RequestStopProps {
 }
 export declare function RequestStop(props: RequestStopProps): React.ReactElement;
 
+/** The edge between two panels, for dragging one of them wider or narrower. It is a 1px line with a wider grab area, and works from the keyboard: arrows resize, Home and End jump to the limits. */
+export interface ResizeHandleProps {
+  /** The panel's width in px. */
+  value: number;
+  min: number;
+  max: number;
+  /** Called while dragging and on each key press, with the width clamped to `min` and `max`. */
+  onChange: (value: number) => void;
+  /** Which side of the handle the panel it sizes is on. Dragging away from the panel makes it wider. */
+  panel?: 'right' | 'left';
+  /** Double-click or Enter goes back to this width. */
+  defaultValue?: number;
+  /** Px per arrow key press. */
+  step?: number;
+  /** Defines a string value that labels the current element. */
+  "aria-label": string;
+  // Also takes the props of: HTMLAttributes.
+}
+export declare function ResizeHandle(props: ResizeHandleProps): React.ReactElement;
+
 export interface ScrollAreaProps {
   // Also takes the props of: ScrollAreaProps, HTMLAttributes.
 }
@@ -1558,6 +1729,40 @@ export interface TabsTriggerProps {
 }
 export declare function TabsTrigger(props: TabsTriggerProps): React.ReactElement;
 
+/** A strip of document-style tabs: closable, reorderable, with a menu on each tab and an indicator for tabs that changed while you were elsewhere. It knows nothing about what the tabs hold. Use `Tabs` for the two to four fixed sections of one page. */
+export interface TabStripProps {
+  /** Names the tab and panel elements. Give the same id to `TabStripPanel`. */
+  id: string;
+  tabs: TabStripTab[];
+  /** The id of the selected tab. */
+  value: string;
+  onValueChange: (id: string) => void;
+  /** Makes closable tabs show a close button, and adds Close to their menu. */
+  onClose?: ((id: string) => void);
+  /** Adds "Close others" to the menu. Tabs that can't be closed should stay. */
+  onCloseOthers?: ((id: string) => void);
+  /** Adds "Close all" to the menu. Tabs that can't be closed should stay. */
+  onCloseAll?: (() => void);
+  /** Makes tabs draggable, and adds "Move left" and "Move right" to the menu. Called with every tab id in the new order. */
+  onReorder?: ((ids: string[]) => void);
+  /** A preview tab was double-clicked: stop treating it as a preview. */
+  onKeep?: ((id: string) => void);
+  /** Defines a string value that labels the current element. */
+  "aria-label": string;
+  // Also takes the props of: HTMLAttributes.
+}
+export declare function TabStrip(props: TabStripProps): React.ReactElement;
+
+/** The content of one tab. Render the selected tab's panel, or keep others mounted with `hidden`. */
+export interface TabStripPanelProps {
+  /** The `id` of the `TabStrip` this panel belongs to. */
+  stripId: string;
+  /** The id of the tab that shows this panel. */
+  tabId: string;
+  // Also takes the props of: HTMLAttributes.
+}
+export declare function TabStripPanel(props: TabStripPanelProps): React.ReactElement;
+
 export interface TextareaProps {
   // Also takes the props of: TextareaHTMLAttributes, HTMLAttributes.
 }
@@ -1660,7 +1865,7 @@ export interface TooltipTriggerProps {
 }
 export declare function TooltipTrigger(props: TooltipTriggerProps): React.ReactElement;
 
-// Also exported (functions, hooks and constants): accentColors, applyTheme, badgeVariants, buttonGroupVariants, buttonVariants, cn, DEFAULT_THEME, entityColors, getStatusBadge, getTheme, highlightCode, iconNames, icons, inboxKinds, initials, isAnswered, messagesToMarkdown, statusLabel, syntaxTheme, syntaxThemes, tabsListVariants, THEME_STORAGE_KEY, themes, toast, useIsMobile, usePromptInputAttachments, usePromptInputController, usePromptInputReferencedSources, useProviderAttachments, useReasoning, useSidebar, useTheme.
+// Also exported (functions, hooks and constants): accentColors, applyTheme, badgeVariants, buttonGroupVariants, buttonVariants, cn, DEFAULT_THEME, entityColors, getStatusBadge, getTheme, highlightCode, iconNames, icons, inboxKinds, initials, isAnswered, messagesToMarkdown, statusLabel, syntaxTheme, syntaxThemes, tabsListVariants, tabStripIds, THEME_STORAGE_KEY, themes, toast, useIsMobile, usePromptInputAttachments, usePromptInputController, usePromptInputReferencedSources, useProviderAttachments, useReasoning, useSidebar, useTheme.
 
 declare global {
   interface Window {

@@ -60,6 +60,8 @@
   --destructive-foreground: #fa8983;
   --link: #4daafc;
   --input-fill: #3c3c3c;
+  --success-foreground: #3fb950;
+  --warning-foreground: #cca700;
   --shadow-xs: 0 1px 2px 0 rgba(0,0,0,0.05);
   --shadow-sm: 0 1px 3px 0 rgba(0,0,0,0.1), 0 1px 2px -1px rgba(0,0,0,0.1);
   --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
@@ -111,6 +113,8 @@
   --destructive-foreground: #b72a0e;
   --link: #005fb8;
   --input-fill: #cecece;
+  --success-foreground: #1a6e30;
+  --warning-foreground: #7d5a00;
 }
 
 [data-theme="darcula"] {
@@ -158,6 +162,8 @@
   --destructive-foreground: #e6b2b0;
   --link: #71acf7;
   --input-fill: #5e6060;
+  --success-foreground: #9db88c;
+  --warning-foreground: #bbb529;
 }
 
 [data-theme="one-dark-pro"] {
@@ -209,6 +215,8 @@
   --destructive-foreground: #edaaaf;
   --link: #61afef;
   --input-fill: #3e4452;
+  --success-foreground: #98c379;
+  --warning-foreground: #e5c07b;
 }
 
 [data-theme="nord"] {
@@ -260,6 +268,8 @@
   --destructive-foreground: #e3bbbf;
   --link: #88c0d0;
   --input-fill: #4c566a;
+  --success-foreground: #a3be8c;
+  --warning-foreground: #ebcb8b;
 }
 
 :root {

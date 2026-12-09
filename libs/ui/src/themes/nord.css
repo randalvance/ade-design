@@ -26,7 +26,9 @@
   --ring: #88c0d0;
 
   --success: #a3be8c;      /* nord14 */
+  --success-foreground: #a3be8c; /* success as text, for WCAG AA on background and sidebar */
   --warning: #ebcb8b;      /* nord13 */
+  --warning-foreground: #ebcb8b; /* warning as text, for WCAG AA on background and sidebar */
   --info: #81a1c1;         /* nord9 */
   --link: #88c0d0; /* nord8 */
 

@@ -26,7 +26,9 @@
   --ring: #5e94d0; /* editor: #3d6185; adjusted for WCAG AA (3:1) */
 
   --success: #809972; /* editor: #6a8759; adjusted for WCAG AA */
+  --success-foreground: #9db88c; /* success as text, for WCAG AA on background and sidebar */
   --warning: #bbb529;
+  --warning-foreground: #bbb529; /* warning as text, for WCAG AA on background and sidebar */
   --info: #6897bb;
   --link: #71acf7; /* editor: #589df6; adjusted for WCAG AA */
 

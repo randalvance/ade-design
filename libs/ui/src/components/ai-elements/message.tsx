@@ -19,7 +19,7 @@ import { math } from "@streamdown/math";
 import { mermaid } from "@streamdown/mermaid";
 import type { UIMessage } from "ai";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import type { ComponentProps, ComponentType, HTMLAttributes, ReactElement } from "react";
+import type { ComponentProps, ComponentType, HTMLAttributes, ReactElement, ReactNode } from "react";
 import {
   createContext,
   memo,
@@ -327,6 +327,12 @@ export type MessageResponseProps = ComponentProps<typeof Streamdown> & {
    * heading. The headings look the same.
    */
   headingOffset?: number;
+  /**
+   * Draw an inline code span yourself: a file path as a link, say. Called with
+   * the span's text; return nothing to leave it as it is. Code blocks aren't
+   * offered. Keep the function's identity stable, or the Markdown re-renders.
+   */
+  inlineCode?: (text: string) => ReactNode;
 };
 
 const code = createCodePlugin({ themes: syntaxThemes });
@@ -342,23 +348,49 @@ const offsetHeadings = (offset: number): Components =>
     }),
   );
 
+const DefaultCode = defaultComponents.code as ComponentType<ComponentProps<"code">>;
+/** Streamdown marks a fenced block's `code` with `data-block`; an inline span has none. */
+const inlineCodeWith = (render: (text: string) => ReactNode) => {
+  const Code = (props: ComponentProps<"code">) => {
+    const text = !("data-block" in props) && typeof props.children === "string" ? props.children : null;
+    const own = text === null ? null : render(text);
+    return own ?? <DefaultCode {...props} />;
+  };
+  // Streamdown types its components by an index signature that no one tag's props fit.
+  return { code: Code } as Components;
+};
+
 export const MessageResponse = memo(
-  ({ className, headingOffset, components, ...props }: MessageResponseProps) => (
-    <Streamdown
-      className={cn(
-        "size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
-        className
-      )}
-      plugins={streamdownPlugins}
-      shikiTheme={syntaxThemes}
-      components={headingOffset ? { ...offsetHeadings(headingOffset), ...components } : components}
-      {...props}
-    />
-  ),
+  ({ className, headingOffset, inlineCode, components, ...props }: MessageResponseProps) => {
+    const merged = useMemo(
+      () =>
+        headingOffset || inlineCode
+          ? {
+              ...(headingOffset ? offsetHeadings(headingOffset) : null),
+              ...(inlineCode ? inlineCodeWith(inlineCode) : null),
+              ...components,
+            }
+          : components,
+      [headingOffset, inlineCode, components]
+    );
+    return (
+      <Streamdown
+        className={cn(
+          "size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0",
+          className
+        )}
+        plugins={streamdownPlugins}
+        shikiTheme={syntaxThemes}
+        components={merged}
+        {...props}
+      />
+    );
+  },
   (prevProps, nextProps) =>
     prevProps.children === nextProps.children &&
     nextProps.isAnimating === prevProps.isAnimating &&
-    nextProps.headingOffset === prevProps.headingOffset
+    nextProps.headingOffset === prevProps.headingOffset &&
+    nextProps.inlineCode === prevProps.inlineCode
 );
 
 MessageResponse.displayName = "MessageResponse";

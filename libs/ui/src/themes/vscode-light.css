@@ -26,7 +26,9 @@
   --ring: #005fb8;
 
   --success: #2ea043;
+  --success-foreground: #1a6e30; /* success as text, for WCAG AA on background and sidebar */
   --warning: #bf8803;
+  --warning-foreground: #7d5a00; /* warning as text, for WCAG AA on background and sidebar */
   --info: #005fb8;
   --link: #005fb8; /* textLink.foreground */
 
