@@ -116,7 +116,10 @@ export function GitPanel({ thread, files, sheet, onPicked }: GitPanelProps) {
               className="border-b"
               strong
             >
-              <Repo thread={thread} root={root} level={4} onPicked={onPicked} />
+              {/* Indented under the folder's chevron, with a guide line, so its sections read as inside it. */}
+              <div className="ml-[15px] border-l pb-1">
+                <Repo thread={thread} root={root} level={4} onPicked={onPicked} />
+              </div>
             </Section>
           ),
         )}
