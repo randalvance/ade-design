@@ -10,6 +10,7 @@ A folder tree for looking around a set of files. It sits on `sidebar`, in a pane
 - A click or Space previews a file (`onOpen(node, "preview")`). A double-click or Enter keeps it (`"keep"`).
 - `actions` fills two menus with the same items: right-click (Shift+F10) on the row, and a "…" button that shows on hover or focus.
 - It is a grid of rows, so each row can hold a real button. Arrow keys move between rows, Right and Left open and close folders, Home and End jump, and typing a name goes to it.
+- `trailing` on a node puts something at the end of its row, before the change mark: a `DiffStat`, a size. It isn't interactive.
 - It doesn't scroll by itself. Put it in a scrolling container.
 
 From `libs/ui/src/components/primepaw/file-tree.tsx` in `@primepaw/ui`: `FileTree`, `FileChangeMark`. Icons come from `FileTypeGlyph` (`file-icon.tsx`).

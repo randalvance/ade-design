@@ -1,4 +1,4 @@
-<!-- @dsCard group="Forms" height=150 -->
+<!-- @dsCard group="Forms" height=226 -->
 <!doctype html>
 <html>
 <head><meta charset="utf-8"><title>Tabs — preview</title></head>
@@ -21,7 +21,13 @@ mount(h('div', { className: 'flex flex-col gap-6' },
         h(P.TabsTrigger, { value: 'json' }, h(L.CodeIcon), 'mcp.json')),
       h(P.TabsContent, { value: 'tools', className: 'text-sm text-muted-foreground' }, '12 tools'),
       h(P.TabsContent, { value: 'env', className: 'text-sm text-muted-foreground' }, '2 variables'),
-      h(P.TabsContent, { value: 'json', className: 'text-sm text-muted-foreground' }, 'Raw config'))));
+      h(P.TabsContent, { value: 'json', className: 'text-sm text-muted-foreground' }, 'Raw config')),
+    h(P.Tabs, { defaultValue: 'files' },
+      h(P.TabsList, { variant: 'icon', 'aria-label': 'Panel view' },
+        h(P.TabsTrigger, { value: 'files', 'aria-label': 'Files' }, h(L.FolderTreeIcon)),
+        h(P.TabsTrigger, { value: 'git', 'aria-label': 'Git' }, h(L.GitBranchIcon))),
+      h(P.TabsContent, { value: 'files', className: 'text-sm text-muted-foreground' }, 'The files in this folder.'),
+      h(P.TabsContent, { value: 'git', className: 'text-sm text-muted-foreground' }, 'The branch and what changed on it.'))));
 </script>
 </body>
 </html>

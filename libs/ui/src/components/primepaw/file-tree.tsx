@@ -30,6 +30,8 @@ export interface FileTreeNode {
   hint?: string
   /** A label after a top-level folder's name: "Worktree · fix/flaky-checkout", "Folder". */
   badge?: React.ReactNode
+  /** Anything to show at the end of the row, before the change mark: a count, a size. Not interactive. */
+  trailing?: React.ReactNode
 }
 
 export interface FileTreeProps extends Omit<React.ComponentProps<"div">, "onToggle"> {
@@ -343,6 +345,7 @@ export function FileTree({ nodes, expanded, onToggle, activeId, onOpen, onRetry,
                 </span>
               )}
               <span className="ml-auto flex shrink-0 items-center gap-1.5 pl-1">
+                {node.trailing}
                 {node.change && <FileChangeMark change={node.change} />}
                 {folder && node.containsChanges && (
                   <>

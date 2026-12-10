@@ -67,6 +67,18 @@ export interface BadgeProps {
 }
 export declare function Badge(props: BadgeProps): React.ReactElement;
 
+/** A branch's name as a code chip with the branch icon, and optionally the branch it merges into. */
+export interface BranchRefProps {
+  /** The branch's name: "fix/flaky-checkout". */
+  name: string;
+  /** The branch it merges into. Adds "into main". */
+  into?: string;
+  /** Leave out the branch icon, where one is already next to it. */
+  hideIcon?: boolean;
+  // Also takes the props of: HTMLAttributes.
+}
+export declare function BranchRef(props: BranchRefProps): React.ReactElement;
+
 export interface ButtonProps {
   variant?: 'link' | 'default' | 'secondary' | 'destructive' | 'outline' | 'ghost' | null;
   size?: 'sm' | 'lg' | 'default' | 'xs' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg' | null;
@@ -132,6 +144,27 @@ export interface CheckboxProps {
   // Also takes the props of: CheckboxProps, ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function Checkbox(props: CheckboxProps): React.ReactElement;
+
+/** The checks on a change, such as a CI run: a count, then a bordered row for each. Renders nothing without checks. */
+export interface CheckListProps {
+  checks: Check[];
+  /** The word before the count. Defaults to "Checks". */
+  title?: React.ReactNode;
+  // Also takes the props of: HTMLAttributes.
+}
+export declare function CheckList(props: CheckListProps): React.ReactElement;
+
+/** One check: a status icon, its name, then the status in words and how long it took. Put it in a `CheckList`. */
+export interface CheckRowProps {
+  name: string;
+  status: CheckStatus;
+  /** Already formatted: "2m 14s". */
+  duration?: string;
+  /** Where its log or details are. Makes the name a link. */
+  href?: string;
+  // Also takes the props of: LiHTMLAttributes, HTMLAttributes.
+}
+export declare function CheckRow(props: CheckRowProps): React.ReactElement;
 
 export interface CodeBlockProps {
   code: string;
@@ -445,6 +478,44 @@ export interface DialogTriggerProps {
   // Also takes the props of: ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function DialogTrigger(props: DialogTriggerProps): React.ReactElement;
+
+/** The size of a change: lines added and removed, as `+14 −9`. A side with nothing is left out, unless both are. */
+export interface DiffStatProps {
+  /** Lines added. */
+  additions: number;
+  /** Lines removed. */
+  deletions: number;
+  // Also takes the props of: HTMLAttributes.
+}
+export declare function DiffStat(props: DiffStatProps): React.ReactElement;
+
+/** Read-only view of what changed in one file: unified or side by side, with unchanged stretches folded away. */
+export interface DiffViewProps {
+  /** The path as segments from its root: `["web", "e2e", "checkout.spec.ts"]`. The last one is the file. */
+  path: string[];
+  /** For a renamed file: the path it had before, as one string. */
+  previousPath?: string;
+  change?: DiffChange;
+  /** What is being compared, in a few words: "Working tree vs HEAD". */
+  comparison?: React.ReactNode;
+  /** A short note that the diff changed while open: "Tester updated this 8s ago". It is announced. */
+  note?: React.ReactNode;
+  /** Controls at the end of the bar: a "View file" button, a "…" menu. */
+  actions?: React.ReactNode;
+  state?: 'loading' | 'ready' | 'error';
+  /** What went wrong, when `state` is `error`. */
+  error?: string;
+  onRetry?: (() => void);
+  content?: DiffViewContent;
+  /** `unified`: one column, removed and added lines interleaved. `split`: before on the left, after on the right. */
+  layout?: DiffLayout;
+  /** Called by the Unified and Split switch. Without it the view keeps its own layout. */
+  onLayoutChange?: ((layout: DiffLayout) => void);
+  /** Called by "Load anyway" on a large diff. */
+  onLoadLarge?: (() => void);
+  // Also takes the props of: HTMLAttributes.
+}
+export declare function DiffView(props: DiffViewProps): React.ReactElement;
 
 export interface DropdownMenuProps {
   // Also takes the props of: DropdownMenuProps.
@@ -1486,7 +1557,7 @@ export interface TabsContentProps {
 export declare function TabsContent(props: TabsContentProps): React.ReactElement;
 
 export interface TabsListProps {
-  variant?: 'line' | 'default' | null;
+  variant?: 'line' | 'default' | 'icon' | null;
   // Also takes the props of: TabsListProps, HTMLAttributes.
 }
 export declare function TabsList(props: TabsListProps): React.ReactElement;
@@ -1605,7 +1676,7 @@ export interface TooltipTriggerProps {
 }
 export declare function TooltipTrigger(props: TooltipTriggerProps): React.ReactElement;
 
-// Also exported (functions, hooks and constants): accentColors, applyTheme, badgeVariants, buttonGroupVariants, buttonVariants, cn, DEFAULT_THEME, entityColors, getStatusBadge, getTheme, highlightCode, iconNames, icons, initials, messagesToMarkdown, statusLabel, syntaxTheme, syntaxThemes, tabsListVariants, tabStripIds, THEME_STORAGE_KEY, themes, toast, useIsMobile, usePromptInputAttachments, usePromptInputController, usePromptInputReferencedSources, useProviderAttachments, useReasoning, useSidebar, useTheme.
+// Also exported (functions, hooks and constants): accentColors, applyTheme, badgeVariants, buttonGroupVariants, buttonVariants, checkSummary, cn, countDiff, DEFAULT_THEME, diffLines, entityColors, getStatusBadge, getTheme, highlightCode, iconNames, icons, initials, messagesToMarkdown, statusLabel, syntaxTheme, syntaxThemes, tabsListVariants, tabStripIds, THEME_STORAGE_KEY, themes, toast, useIsMobile, usePromptInputAttachments, usePromptInputController, usePromptInputReferencedSources, useProviderAttachments, useReasoning, useSidebar, useTheme.
 
 declare global {
   interface Window {

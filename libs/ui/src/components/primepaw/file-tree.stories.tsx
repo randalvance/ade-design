@@ -4,6 +4,7 @@ import { useState } from "react"
 import { expect, fn, screen, waitFor, within } from "storybook/test"
 
 import { FileTree, type FileTreeNode } from "@ui/components/primepaw/file-tree"
+import { DiffStat } from "@ui/components/primepaw/diff-stat"
 import type { MenuAction } from "@ui/components/primepaw/menu-actions"
 
 const f = (id: string, extra: Partial<FileTreeNode> = {}): FileTreeNode => ({ id, name: id.split("/").pop() ?? id, kind: "file", ...extra })
@@ -279,4 +280,27 @@ export const Filtered: Story = {
 
 export const EmptyFolder: Story = {
   args: { nodes: [d("e2e/fixtures", []), f("package.json")], expanded: ["e2e/fixtures"], activeId: undefined },
+}
+
+/** `trailing` puts something at the end of a row, before the change mark: here, the size of each change. */
+export const Trailing: Story = {
+  args: {
+    "aria-label": "Changed files",
+    activeId: undefined,
+    expanded: ["e2e", "e2e/support"],
+    nodes: [
+      d(
+        "e2e",
+        [
+          d("e2e/support", [f("e2e/support/throttle.ts", { change: "added", trailing: <DiffStat additions={12} deletions={0} /> })], { containsChanges: true }),
+          f("e2e/checkout.spec.ts", { change: "modified", trailing: <DiffStat additions={14} deletions={9} /> }),
+        ],
+        { containsChanges: true },
+      ),
+      f("playwright.config.ts", { change: "modified", trailing: <DiffStat additions={2} deletions={1} /> }),
+    ],
+  },
+  play: async ({ canvas }) => {
+    await expect(within(canvas.getByRole("row", { name: /checkout\.spec\.ts/ })).getByText("14 lines added, 9 lines removed")).toBeInTheDocument()
+  },
 }

@@ -36,5 +36,9 @@
   "PromptInput": "src/components/ai-elements/prompt-input.tsx",
   "Shimmer": "src/components/ai-elements/shimmer.tsx",
   "KanbanCard": "src/components/primepaw/kanban.tsx",
-  "KanbanColumn": "src/components/primepaw/kanban.tsx"
+  "KanbanColumn": "src/components/primepaw/kanban.tsx",
+  "DiffView": "src/components/primepaw/diff-view.tsx",
+  "DiffStat": "src/components/primepaw/diff-stat.tsx",
+  "CheckList": "src/components/primepaw/check-list.tsx",
+  "BranchRef": "src/components/primepaw/branch-ref.tsx"
 }
