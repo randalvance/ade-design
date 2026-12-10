@@ -35,6 +35,7 @@ import {
   Switch,
 } from "@primepaw/ui"
 
+import { InboxKindIcon } from "@/components/inbox/request-card"
 import { ConfirmDelete } from "@/components/manage/confirm-delete"
 import { cardState, inboxHref } from "@/data/inbox"
 import { useStore } from "@/data/store"
@@ -190,7 +191,7 @@ function Board({ factory, cardId }: { factory: Factory; cardId?: string }) {
               hint={meta.hint}
               count={cards.length}
               dropTarget={isTarget && !!dragId}
-              footer={col === "todo" && <KanbanAddCard onAdd={addCard} />}
+              footer={col === "todo" && <KanbanAddCard onAdd={addCard} placeholder="What should the factory build?" />}
               onDragOver={(e) => {
                 // Cards stop propagation, so this only fires over empty column space → drop at the end.
                 e.preventDefault()
@@ -270,7 +271,7 @@ function BoardCard({
       updated={relativeTime(card.updatedAt)}
       agent={agent}
       active={active}
-      needsYou={request && { kind: request.kind, href: inboxHref(request) }}
+      needsYou={request && { icon: <InboxKindIcon kind={request.kind} className="size-3.5" />, href: inboxHref(request) }}
       stopped={card.stopped}
       highlighted={highlighted}
       ready={card.column === "merge" && !request && !card.stopped}

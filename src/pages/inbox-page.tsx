@@ -20,9 +20,6 @@ import {
   EmptyMedia,
   EmptyTitle,
   EntityIcon,
-  InboxKindIcon,
-  inboxKinds,
-  InboxRow,
   MessageResponse,
   PageHeader,
   PageTitle,
@@ -33,14 +30,15 @@ import {
   TabsList,
   TabsTrigger,
   toast,
-  type RequestKind,
 } from "@primepaw/ui"
 
+import { InboxRow } from "@/components/inbox/inbox-row"
+import { InboxKindIcon, inboxKinds } from "@/components/inbox/request-card"
 import { RequestView } from "@/components/inbox/request-view"
 import { useSourceInfo, useSourceLine } from "@/components/inbox/source"
 import { decisionLabel, isRequest, needsYou, PAGE_SIZE, sourceKey, tabOf, UNDO_MS } from "@/data/inbox"
 import { useStore } from "@/data/store"
-import type { Decision, InboxItem, InboxTab, RequestItem, UpdateItem, UpdateOutcome } from "@/data/types"
+import type { Decision, InboxItem, InboxTab, RequestItem, RequestKind, UpdateItem, UpdateOutcome } from "@/data/types"
 import { href, navigate } from "@/lib/router"
 import { ago, relativeTime } from "@/lib/time"
 

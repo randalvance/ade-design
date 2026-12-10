@@ -1,23 +1,11 @@
-import {
-  ApprovalCard,
-  Badge,
-  BlockerCard,
-  MergeSummary,
-  MessageResponse,
-  QuestionCard,
-  RequestBody,
-  RequestCard,
-  Tool,
-  ToolApproval,
-  ToolContent,
-  ToolHeader,
-  ToolInput,
-  ToolOutput,
-  type ApprovalOutcome,
-  type BlockerOutcome,
-  type RequestLifecycleProps,
-} from "@primepaw/ui"
+import { Badge, MessageResponse, Tool, ToolContent, ToolHeader, ToolInput, ToolOutput } from "@primepaw/ui"
 
+import { ApprovalCard, type ApprovalOutcome } from "@/components/inbox/approval-card"
+import { BlockerCard, type BlockerOutcome } from "@/components/inbox/blocker-card"
+import { MergeSummary } from "@/components/inbox/merge-summary"
+import { QuestionCard } from "@/components/inbox/question-card"
+import { RequestBody, RequestCard, type RequestLifecycleProps } from "@/components/inbox/request-card"
+import { ToolApproval } from "@/components/inbox/tool-approval"
 import { useSourceInfo } from "@/components/inbox/source"
 import { UNDO_MS } from "@/data/inbox"
 import { useStore } from "@/data/store"

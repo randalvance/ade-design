@@ -29,44 +29,6 @@ export interface AppMarkProps {
 }
 export declare function AppMark(props: AppMarkProps): React.ReactElement;
 
-/** A gated step the agent wants permission for: a plan before it implements, a merge before it lands. Approve, send it back with a note, or stop the task. For a single tool call, use `Tool` with `ToolApproval` inside a `RequestCard`. */
-export interface ApprovalCardProps {
-  /** What is being approved: the plan, or a `MergeSummary`. */
-  children: React.ReactNode;
-  /** The primary button: "Approve plan", "Merge". */
-  approveLabel?: string;
-  /** What the folded-away request is called on the record: "Show the plan". */
-  recapLabel?: string;
-  onApprove?: (() => void);
-  /** Called with the note. The agent revises and asks again. */
-  onRequestChanges?: ((note: string) => void);
-  onStop?: (() => void);
-  outcome?: ApprovalOutcome;
-  /** The note sent with "Request changes", shown on the record. */
-  changesNote?: string;
-  /** Where the request is in its life. Defaults to `open`. */
-  state?: RequestState;
-  /** When you decided, already formatted: "2m ago". */
-  decidedAt?: string;
-  /** `undo`: milliseconds left before the decision is sent. Drives the countdown bar. */
-  undoMs?: number;
-  onUndo?: (() => void);
-  /** `failed`: why the decision didn't reach the agent. */
-  sendError?: string;
-  /** `failed`: send the same decision again. */
-  onRetrySend?: (() => void);
-  /** `failed`: go back to the open card with the decision kept, to change it. */
-  onEdit?: (() => void);
-  /** `withdrawn`: why the request no longer matters. */
-  withdrawnReason?: string;
-  /** The ask in one line: "Restore the dropped index on orders?" */
-  title: React.ReactNode;
-  /** Render the title as a heading of this level. Without it the title is a paragraph, which suits a card inside a message. */
-  headingLevel?: 2 | 3 | 4;
-  // Also takes the props of: HTMLAttributes.
-}
-export declare function ApprovalCard(props: ApprovalCardProps): React.ReactElement;
-
 export interface AvatarProps {
   size?: 'sm' | 'lg' | 'default';
   // Also takes the props of: HTMLAttributes.
@@ -104,49 +66,6 @@ export interface BadgeProps {
   // Also takes the props of: HTMLAttributes.
 }
 export declare function Badge(props: BadgeProps): React.ReactElement;
-
-/** Something failed and the agent can't continue without you. Retry, go to where the fix lives, or stop the task. A retry that fails keeps the blocker open and shows the attempt count with the latest error. */
-export interface BlockerCardProps {
-  /** What went wrong and what the agent needs, in a sentence or two. */
-  children?: React.ReactNode;
-  /** The raw error or log excerpt, shown in mono. */
-  error?: string;
-  /** What this is holding up. One failure that stops several things is one blocker. */
-  blocking?: { label: React.ReactNode; href?: string; }[];
-  /** Attempts so far, counting the first failure. */
-  attempts?: number;
-  /** When the last attempt failed, already formatted: "1m ago". */
-  lastAttempt?: string;
-  /** A retry is running. */
-  retrying?: boolean;
-  onRetry?: (() => void);
-  /** Where the fix lives when it isn't here, such as the MCP server's page. */
-  fix?: { label: string; href: string; };
-  /** Leave out when stopping makes no sense, as for a failure that blocks several tasks. */
-  onStop?: (() => void);
-  outcome?: BlockerOutcome;
-  /** Where the request is in its life. Defaults to `open`. */
-  state?: RequestState;
-  /** When you decided, already formatted: "2m ago". */
-  decidedAt?: string;
-  /** `undo`: milliseconds left before the decision is sent. Drives the countdown bar. */
-  undoMs?: number;
-  onUndo?: (() => void);
-  /** `failed`: why the decision didn't reach the agent. */
-  sendError?: string;
-  /** `failed`: send the same decision again. */
-  onRetrySend?: (() => void);
-  /** `failed`: go back to the open card with the decision kept, to change it. */
-  onEdit?: (() => void);
-  /** `withdrawn`: why the request no longer matters. */
-  withdrawnReason?: string;
-  /** The ask in one line: "Restore the dropped index on orders?" */
-  title: React.ReactNode;
-  /** Render the title as a heading of this level. Without it the title is a paragraph, which suits a card inside a message. */
-  headingLevel?: 2 | 3 | 4;
-  // Also takes the props of: HTMLAttributes.
-}
-export declare function BlockerCard(props: BlockerCardProps): React.ReactElement;
 
 export interface ButtonProps {
   variant?: 'link' | 'default' | 'secondary' | 'destructive' | 'outline' | 'ghost' | null;
@@ -210,7 +129,7 @@ export interface CardTitleProps {
 export declare function CardTitle(props: CardTitleProps): React.ReactElement;
 
 export interface CheckboxProps {
-  // Also takes the props of: CheckboxProps, HTMLAttributes, ButtonHTMLAttributes.
+  // Also takes the props of: CheckboxProps, ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function Checkbox(props: CheckboxProps): React.ReactElement;
 
@@ -278,7 +197,7 @@ export declare function CodeBlockLanguageSelectorItem(props: CodeBlockLanguageSe
 
 export interface CodeBlockLanguageSelectorTriggerProps {
   size?: 'sm' | 'default';
-  // Also takes the props of: HTMLAttributes, ButtonHTMLAttributes.
+  // Also takes the props of: ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function CodeBlockLanguageSelectorTrigger(props: CodeBlockLanguageSelectorTriggerProps): React.ReactElement;
 
@@ -303,7 +222,7 @@ export interface CollapsibleContentProps {
 export declare function CollapsibleContent(props: CollapsibleContentProps): React.ReactElement;
 
 export interface CollapsibleTriggerProps {
-  // Also takes the props of: HTMLAttributes, ButtonHTMLAttributes.
+  // Also takes the props of: ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function CollapsibleTrigger(props: CollapsibleTriggerProps): React.ReactElement;
 
@@ -332,7 +251,7 @@ export interface CommandGroupProps {
 export declare function CommandGroup(props: CommandGroupProps): React.ReactElement;
 
 export interface CommandInputProps {
-  // Also takes the props of: HTMLAttributes, InputHTMLAttributes.
+  // Also takes the props of: InputHTMLAttributes, HTMLAttributes.
 }
 export declare function CommandInput(props: CommandInputProps): React.ReactElement;
 
@@ -455,7 +374,7 @@ export interface ConversationDownloadProps {
   messages: UIMessage<unknown, UIDataTypes, UITools>[];
   filename?: string;
   formatMessage?: ((message: UIMessage, index: number) => string);
-  // Also takes the props of: HTMLAttributes, ButtonHTMLAttributes.
+  // Also takes the props of: ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function ConversationDownload(props: ConversationDownloadProps): React.ReactElement;
 
@@ -481,7 +400,7 @@ export interface DialogProps {
 export declare function Dialog(props: DialogProps): React.ReactElement;
 
 export interface DialogCloseProps {
-  // Also takes the props of: HTMLAttributes, ButtonHTMLAttributes.
+  // Also takes the props of: ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function DialogClose(props: DialogCloseProps): React.ReactElement;
 
@@ -523,7 +442,7 @@ export interface DialogTitleProps {
 export declare function DialogTitle(props: DialogTitleProps): React.ReactElement;
 
 export interface DialogTriggerProps {
-  // Also takes the props of: HTMLAttributes, ButtonHTMLAttributes.
+  // Also takes the props of: ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function DialogTrigger(props: DialogTriggerProps): React.ReactElement;
 
@@ -604,7 +523,7 @@ export interface DropdownMenuSubTriggerProps {
 export declare function DropdownMenuSubTrigger(props: DropdownMenuSubTriggerProps): React.ReactElement;
 
 export interface DropdownMenuTriggerProps {
-  // Also takes the props of: HTMLAttributes, ButtonHTMLAttributes.
+  // Also takes the props of: ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function DropdownMenuTrigger(props: DropdownMenuTriggerProps): React.ReactElement;
 
@@ -752,35 +671,6 @@ export interface IconPickerProps {
 }
 export declare function IconPicker(props: IconPickerProps): React.ReactElement;
 
-/** The icon for a kind of Inbox item, in its status color. Decorative unless you pass `aria-label`. */
-export interface InboxKindIconProps {
-  kind: InboxKind;
-  // Also takes the props of: SVGAttributes.
-}
-export declare function InboxKindIcon(props: InboxKindIconProps): React.ReactElement;
-
-/** One row in the Inbox list. It is a link: give it the item's `href`. */
-export interface InboxRowProps {
-  kind: InboxKind;
-  /** The ask or the outcome in one line, not the name of the thread it came from. */
-  title: React.ReactNode;
-  /** Where it came from: "Orders API · /api/orders latency regression". */
-  source?: React.ReactNode;
-  /** Relative time, already formatted. In "Needs you" it is how long the agent has been stopped. */
-  time?: string;
-  agent?: { name: string; color?: string; photo?: string; };
-  /** A short trailing note: "Blocking 4", "3 updates", "Approved". */
-  note?: React.ReactNode;
-  /** Not opened yet. Bold title and an `info` dot. */
-  unread?: boolean;
-  /** The row shown in the detail pane. */
-  selected?: boolean;
-  /** Your decision didn't reach the agent. */
-  failed?: boolean;
-  // Also takes the props of: HTMLAttributes, AnchorHTMLAttributes.
-}
-export declare function InboxRow(props: InboxRowProps): React.ReactElement;
-
 export interface InputProps {
   // Also takes the props of: InputHTMLAttributes, HTMLAttributes.
 }
@@ -801,7 +691,7 @@ export interface InputGroupButtonProps {
   asChild?: boolean;
   variant?: 'link' | 'default' | 'secondary' | 'destructive' | 'outline' | 'ghost' | null;
   size?: 'sm' | 'xs' | 'icon-xs' | 'icon-sm' | null;
-  // Also takes the props of: HTMLAttributes, ButtonHTMLAttributes.
+  // Also takes the props of: ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function InputGroupButton(props: InputGroupButtonProps): React.ReactElement;
 
@@ -843,7 +733,7 @@ export interface KanbanCardProps {
   /** Being dragged: 40% opacity. */
   dragging?: boolean;
   /** The agent is stopped on a person: `warning` left edge and a "Needs you" link to the request. Give `href` or `onClick` to open it. */
-  needsYou?: { kind?: RequestKind; label?: string; href?: string; onClick?: React.MouseEventHandler<HTMLAnchorElement>; };
+  needsYou?: { icon?: React.ReactNode; label?: string; href?: string; onClick?: React.MouseEventHandler<HTMLAnchorElement>; };
   /** A person stopped the task. Agents leave the card alone until it is moved. */
   stopped?: boolean;
   /** Ringed, to point at the card after arriving from somewhere else. */
@@ -881,7 +771,7 @@ export interface KbdGroupProps {
 export declare function KbdGroup(props: KbdGroupProps): React.ReactElement;
 
 export interface LabelProps {
-  // Also takes the props of: HTMLAttributes, LabelHTMLAttributes.
+  // Also takes the props of: LabelHTMLAttributes, HTMLAttributes.
 }
 export declare function Label(props: LabelProps): React.ReactElement;
 
@@ -897,23 +787,6 @@ export interface MenuActionItemsProps {
   menu: 'dropdown' | 'context';
 }
 export declare function MenuActionItems(props: MenuActionItemsProps): React.ReactElement;
-
-/** What a merge would land: the branch, the size of the diff, the checks and the biggest files. */
-export interface MergeSummaryProps {
-  /** The branch being merged. */
-  branch: string;
-  /** The branch it merges into. */
-  base?: string;
-  commits?: number;
-  files: number;
-  additions: number;
-  deletions: number;
-  checks?: MergeCheck[];
-  /** The files that changed most, largest first. */
-  changes?: { path: string; additions: number; deletions: number; }[];
-  className?: string;
-}
-export declare function MergeSummary(props: MergeSummaryProps): React.ReactElement;
 
 export interface MessageProps {
   from: 'system' | 'user' | 'assistant';
@@ -1042,7 +915,7 @@ export interface PopoverTitleProps {
 export declare function PopoverTitle(props: PopoverTitleProps): React.ReactElement;
 
 export interface PopoverTriggerProps {
-  // Also takes the props of: HTMLAttributes, ButtonHTMLAttributes.
+  // Also takes the props of: ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function PopoverTrigger(props: PopoverTriggerProps): React.ReactElement;
 
@@ -1097,7 +970,7 @@ export interface PromptInputActionMenuTriggerProps {
   variant?: 'link' | 'default' | 'secondary' | 'destructive' | 'outline' | 'ghost' | null;
   size?: 'sm' | 'xs' | 'icon-xs' | 'icon-sm' | null;
   tooltip?: PromptInputButtonTooltip;
-  // Also takes the props of: HTMLAttributes, ButtonHTMLAttributes.
+  // Also takes the props of: ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function PromptInputActionMenuTrigger(props: PromptInputActionMenuTriggerProps): React.ReactElement;
 
@@ -1111,7 +984,7 @@ export interface PromptInputButtonProps {
   variant?: 'link' | 'default' | 'secondary' | 'destructive' | 'outline' | 'ghost' | null;
   size?: 'sm' | 'xs' | 'icon-xs' | 'icon-sm' | null;
   tooltip?: PromptInputButtonTooltip;
-  // Also takes the props of: HTMLAttributes, ButtonHTMLAttributes.
+  // Also takes the props of: ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function PromptInputButton(props: PromptInputButtonProps): React.ReactElement;
 
@@ -1131,7 +1004,7 @@ export interface PromptInputCommandGroupProps {
 export declare function PromptInputCommandGroup(props: PromptInputCommandGroupProps): React.ReactElement;
 
 export interface PromptInputCommandInputProps {
-  // Also takes the props of: HTMLAttributes, InputHTMLAttributes.
+  // Also takes the props of: InputHTMLAttributes, HTMLAttributes.
 }
 export declare function PromptInputCommandInput(props: PromptInputCommandInputProps): React.ReactElement;
 
@@ -1198,7 +1071,7 @@ export declare function PromptInputSelectItem(props: PromptInputSelectItemProps)
 
 export interface PromptInputSelectTriggerProps {
   size?: 'sm' | 'default';
-  // Also takes the props of: HTMLAttributes, ButtonHTMLAttributes.
+  // Also takes the props of: ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function PromptInputSelectTrigger(props: PromptInputSelectTriggerProps): React.ReactElement;
 
@@ -1213,7 +1086,7 @@ export interface PromptInputSubmitProps {
   size?: 'sm' | 'xs' | 'icon-xs' | 'icon-sm' | null;
   status?: ChatStatus;
   onStop?: (() => void);
-  // Also takes the props of: HTMLAttributes, ButtonHTMLAttributes.
+  // Also takes the props of: ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function PromptInputSubmit(props: PromptInputSubmitProps): React.ReactElement;
 
@@ -1252,46 +1125,6 @@ export interface PromptInputToolsProps {
 }
 export declare function PromptInputTools(props: PromptInputToolsProps): React.ReactElement;
 
-/** An agent's question, or several, that it needs answered to continue. You pick, add context or answer in your own words, then send: picking never sends on its own. */
-export interface QuestionCardProps {
-  /** Any number of questions. They are all shown, and sent together. */
-  questions: RequestQuestion[];
-  /** Context shown above the questions. */
-  children?: React.ReactNode;
-  /** Controlled answers. Lift them to keep a draft when the card unmounts. */
-  answers?: RequestAnswers;
-  defaultAnswers?: RequestAnswers;
-  onAnswersChange?: ((answers: RequestAnswers) => void);
-  /** Called with every answer once each question has one. */
-  onSubmit?: ((answers: RequestAnswers) => void);
-  onStop?: (() => void);
-  /** How it ended. `stopped` when you stopped the task instead of answering. */
-  outcome?: 'stopped' | 'answered';
-  /** Set when the answer was typed somewhere else, such as the thread's composer. Shown in place of per-question answers. */
-  reply?: string;
-  /** Where the request is in its life. Defaults to `open`. */
-  state?: RequestState;
-  /** When you decided, already formatted: "2m ago". */
-  decidedAt?: string;
-  /** `undo`: milliseconds left before the decision is sent. Drives the countdown bar. */
-  undoMs?: number;
-  onUndo?: (() => void);
-  /** `failed`: why the decision didn't reach the agent. */
-  sendError?: string;
-  /** `failed`: send the same decision again. */
-  onRetrySend?: (() => void);
-  /** `failed`: go back to the open card with the decision kept, to change it. */
-  onEdit?: (() => void);
-  /** `withdrawn`: why the request no longer matters. */
-  withdrawnReason?: string;
-  /** The ask in one line: "Restore the dropped index on orders?" */
-  title: React.ReactNode;
-  /** Render the title as a heading of this level. Without it the title is a paragraph, which suits a card inside a message. */
-  headingLevel?: 2 | 3 | 4;
-  // Also takes the props of: HTMLAttributes.
-}
-export declare function QuestionCard(props: QuestionCardProps): React.ReactElement;
-
 export interface ReasoningProps {
   defaultOpen?: boolean;
   open?: boolean;
@@ -1310,75 +1143,9 @@ export declare function ReasoningContent(props: ReasoningContentProps): React.Re
 
 export interface ReasoningTriggerProps {
   getThinkingMessage?: ((isStreaming: boolean, duration?: number) => ReactNode);
-  // Also takes the props of: HTMLAttributes, ButtonHTMLAttributes.
-}
-export declare function ReasoningTrigger(props: ReasoningTriggerProps): React.ReactElement;
-
-/** The action row at the foot of an open request. Put `RequestStop` first and the primary action last. */
-export interface RequestActionsProps {
-  // Also takes the props of: HTMLAttributes.
-}
-export declare function RequestActions(props: RequestActionsProps): React.ReactElement;
-
-/** The padded body of a request card. */
-export interface RequestBodyProps {
-  // Also takes the props of: HTMLAttributes.
-}
-export declare function RequestBody(props: RequestBodyProps): React.ReactElement;
-
-/** The shell every request shares: kind, the ask, then whatever the kind needs. `QuestionCard`, `ApprovalCard` and `BlockerCard` are built on it. Use it directly to wrap something else an agent is waiting on, such as a `Tool` with `ToolApproval`. */
-export interface RequestCardProps {
-  kind: RequestKind;
-  /** The ask in one line: "Restore the dropped index on orders?" */
-  title: React.ReactNode;
-  state?: RequestState;
-  /** Render the title as a heading of this level. Without it the title is a paragraph, which suits a card inside a message. */
-  headingLevel?: 2 | 3 | 4;
-  // Also takes the props of: HTMLAttributes.
-}
-export declare function RequestCard(props: RequestCardProps): React.ReactElement;
-
-/** What a request shows once you have decided: the decision, and where it has got to. Renders nothing while the request is `open`. */
-export interface RequestOutcomeProps {
-  /** What you decided, in a few words: "You approved this". */
-  summary: React.ReactNode;
-  /** More about the decision: the answers you gave, the note you sent. */
-  children?: React.ReactNode;
-  className?: string;
-  /** Where the request is in its life. Defaults to `open`. */
-  state?: RequestState;
-  /** When you decided, already formatted: "2m ago". */
-  decidedAt?: string;
-  /** `undo`: milliseconds left before the decision is sent. Drives the countdown bar. */
-  undoMs?: number;
-  onUndo?: (() => void);
-  /** `failed`: why the decision didn't reach the agent. */
-  sendError?: string;
-  /** `failed`: send the same decision again. */
-  onRetrySend?: (() => void);
-  /** `failed`: go back to the open card with the decision kept, to change it. */
-  onEdit?: (() => void);
-  /** `withdrawn`: why the request no longer matters. */
-  withdrawnReason?: string;
-}
-export declare function RequestOutcome(props: RequestOutcomeProps): React.ReactElement;
-
-/** The original ask, folded away once the request is decided. It keeps the record compact and still lets you check what you agreed to. */
-export interface RequestRecapProps {
-  label?: string;
-  children: React.ReactNode;
-  className?: string;
-}
-export declare function RequestRecap(props: RequestRecapProps): React.ReactElement;
-
-/** The button that ends the task. It sits apart from the actions that move the task on. */
-export interface RequestStopProps {
-  variant?: 'link' | 'default' | 'secondary' | 'destructive' | 'outline' | 'ghost' | null;
-  size?: 'sm' | 'lg' | 'default' | 'xs' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg' | null;
-  asChild?: boolean;
   // Also takes the props of: ButtonHTMLAttributes, HTMLAttributes.
 }
-export declare function RequestStop(props: RequestStopProps): React.ReactElement;
+export declare function ReasoningTrigger(props: ReasoningTriggerProps): React.ReactElement;
 
 /** The edge between two panels, for dragging one of them wider or narrower. It is a 1px line with a wider grab area, and works from the keyboard: arrows resize, Home and End jump to the limits. */
 export interface ResizeHandleProps {
@@ -1463,7 +1230,7 @@ export declare function SelectSeparator(props: SelectSeparatorProps): React.Reac
 
 export interface SelectTriggerProps {
   size?: 'sm' | 'default';
-  // Also takes the props of: HTMLAttributes, ButtonHTMLAttributes.
+  // Also takes the props of: ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function SelectTrigger(props: SelectTriggerProps): React.ReactElement;
 
@@ -1483,7 +1250,7 @@ export interface SheetProps {
 export declare function Sheet(props: SheetProps): React.ReactElement;
 
 export interface SheetCloseProps {
-  // Also takes the props of: HTMLAttributes, ButtonHTMLAttributes.
+  // Also takes the props of: ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function SheetClose(props: SheetCloseProps): React.ReactElement;
 
@@ -1515,7 +1282,7 @@ export interface SheetTitleProps {
 export declare function SheetTitle(props: SheetTitleProps): React.ReactElement;
 
 export interface SheetTriggerProps {
-  // Also takes the props of: HTMLAttributes, ButtonHTMLAttributes.
+  // Also takes the props of: ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function SheetTrigger(props: SheetTriggerProps): React.ReactElement;
 
@@ -1693,7 +1460,7 @@ export interface SuggestionProps {
   size?: 'sm' | 'lg' | 'default' | 'xs' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg' | null;
   suggestion: string;
   onClick?: ((suggestion: string) => void);
-  // Also takes the props of: HTMLAttributes, ButtonHTMLAttributes.
+  // Also takes the props of: ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function Suggestion(props: SuggestionProps): React.ReactElement;
 
@@ -1704,7 +1471,7 @@ export declare function Suggestions(props: SuggestionsProps): React.ReactElement
 
 export interface SwitchProps {
   size?: 'sm' | 'default';
-  // Also takes the props of: SwitchProps, HTMLAttributes, ButtonHTMLAttributes.
+  // Also takes the props of: SwitchProps, ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function Switch(props: SwitchProps): React.ReactElement;
 
@@ -1725,7 +1492,7 @@ export interface TabsListProps {
 export declare function TabsList(props: TabsListProps): React.ReactElement;
 
 export interface TabsTriggerProps {
-  // Also takes the props of: TabsTriggerProps, HTMLAttributes, ButtonHTMLAttributes.
+  // Also takes the props of: TabsTriggerProps, ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function TabsTrigger(props: TabsTriggerProps): React.ReactElement;
 
@@ -1789,33 +1556,6 @@ export interface ToolProps {
 }
 export declare function Tool(props: ToolProps): React.ReactElement;
 
-/** Allow or deny one tool call. It sits at the foot of a `Tool`, outside `ToolContent`, so you can answer without opening the parameters. The decision covers this call only. Once made, the row shows it and where it has got to. */
-export interface ToolApprovalProps {
-  /** Where the request is in its life. Defaults to `open`. */
-  state?: RequestState;
-  /** When you decided, already formatted: "2m ago". */
-  decidedAt?: string;
-  /** `undo`: milliseconds left before the decision is sent. Drives the countdown bar. */
-  undoMs?: number;
-  onUndo?: (() => void);
-  /** `failed`: why the decision didn't reach the agent. */
-  sendError?: string;
-  /** `failed`: send the same decision again. */
-  onRetrySend?: (() => void);
-  /** `failed`: go back to the open card with the decision kept, to change it. */
-  onEdit?: (() => void);
-  /** `withdrawn`: why the request no longer matters. */
-  withdrawnReason?: string;
-  /** Who is asking and why: "Coder wants to run this against staging." */
-  children?: ReactNode;
-  onAllow?: (() => void);
-  onDeny?: (() => void);
-  /** What you chose, once you have. */
-  outcome?: 'allowed' | 'denied';
-  className?: string;
-}
-export declare function ToolApproval(props: ToolApprovalProps): React.ReactElement;
-
 export interface ToolContentProps {
   // Also takes the props of: CollapsibleContentProps, HTMLAttributes.
 }
@@ -1861,11 +1601,11 @@ export interface TooltipProviderProps {
 export declare function TooltipProvider(props: TooltipProviderProps): React.ReactElement;
 
 export interface TooltipTriggerProps {
-  // Also takes the props of: HTMLAttributes, ButtonHTMLAttributes.
+  // Also takes the props of: ButtonHTMLAttributes, HTMLAttributes.
 }
 export declare function TooltipTrigger(props: TooltipTriggerProps): React.ReactElement;
 
-// Also exported (functions, hooks and constants): accentColors, applyTheme, badgeVariants, buttonGroupVariants, buttonVariants, cn, DEFAULT_THEME, entityColors, getStatusBadge, getTheme, highlightCode, iconNames, icons, inboxKinds, initials, isAnswered, messagesToMarkdown, statusLabel, syntaxTheme, syntaxThemes, tabsListVariants, tabStripIds, THEME_STORAGE_KEY, themes, toast, useIsMobile, usePromptInputAttachments, usePromptInputController, usePromptInputReferencedSources, useProviderAttachments, useReasoning, useSidebar, useTheme.
+// Also exported (functions, hooks and constants): accentColors, applyTheme, badgeVariants, buttonGroupVariants, buttonVariants, cn, DEFAULT_THEME, entityColors, getStatusBadge, getTheme, highlightCode, iconNames, icons, initials, messagesToMarkdown, statusLabel, syntaxTheme, syntaxThemes, tabsListVariants, tabStripIds, THEME_STORAGE_KEY, themes, toast, useIsMobile, usePromptInputAttachments, usePromptInputController, usePromptInputReferencedSources, useProviderAttachments, useReasoning, useSidebar, useTheme.
 
 declare global {
   interface Window {

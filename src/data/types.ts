@@ -1,5 +1,5 @@
 import type { ToolUIPart } from "ai"
-import type { IconName, MergeSummaryProps, RequestAnswers, RequestQuestion, RequestState } from "@primepaw/ui"
+import type { IconName } from "@primepaw/ui"
 
 /* ── Shared building blocks (used by both workspaces and agents) ───────── */
 
@@ -196,6 +196,72 @@ export interface Editor {
 
 /* ── Inbox ────────────────────────────────────────────────────────────── */
 
+/** The three things an agent can stop on. */
+export type RequestKind = "question" | "approval" | "blocker"
+
+/** Everything Inbox lists: the three requests, plus updates that need no action. */
+export type InboxKind = RequestKind | "update"
+
+/**
+ * Where a request is in its life.
+ * - `open`: waiting on you.
+ * - `undo`: you decided; it is held back for a few seconds so you can take it back.
+ * - `sending`: on its way to the agent.
+ * - `failed`: it didn't reach the agent. Your decision is kept.
+ * - `answered`: the agent has it. The card is a read-only record.
+ * - `withdrawn`: the thing it was about went away before you decided.
+ */
+export type RequestState = "open" | "undo" | "sending" | "failed" | "answered" | "withdrawn"
+
+export interface RequestOption {
+  id: string
+  label: string
+  /** One line on what picking this means: the trade-off the agent should spell out. */
+  description?: string
+}
+
+export interface RequestQuestion {
+  id: string
+  prompt: string
+  /** `single`: pick one. `multi`: pick any. `text`: free text only. */
+  type: "single" | "multi" | "text"
+  /** For `single` and `multi`. */
+  options?: RequestOption[]
+}
+
+/** One question's answer. With options picked, `text` is extra context; with none, it is the answer. */
+export interface RequestAnswer {
+  optionIds: string[]
+  text: string
+}
+
+/** Answers by question id. */
+export type RequestAnswers = Record<string, RequestAnswer>
+
+export type CheckStatus = "passed" | "failed" | "running" | "skipped"
+
+export interface MergeCheck {
+  name: string
+  status: CheckStatus
+  /** Already formatted: "2m 14s". */
+  duration?: string
+}
+
+/** What a merge would land. */
+export interface MergeInfo {
+  /** The branch being merged. */
+  branch: string
+  /** The branch it merges into. */
+  base?: string
+  commits?: number
+  files: number
+  additions: number
+  deletions: number
+  checks?: MergeCheck[]
+  /** The files that changed most, largest first. */
+  changes?: { path: string; additions: number; deletions: number }[]
+}
+
 /** Where an Inbox item came from. */
 export type InboxSource =
   | { type: "thread"; threadId: string }
@@ -251,7 +317,7 @@ export interface QuestionItem extends RequestBase {
 
 export type ApprovalSubject =
   | { type: "plan"; plan: string }
-  | { type: "merge"; merge: Omit<MergeSummaryProps, "className"> }
+  | { type: "merge"; merge: MergeInfo }
   | {
       type: "tool"
       name: string

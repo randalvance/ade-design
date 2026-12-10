@@ -36,9 +36,5 @@
   "PromptInput": "src/components/ai-elements/prompt-input.tsx",
   "Shimmer": "src/components/ai-elements/shimmer.tsx",
   "KanbanCard": "src/components/primepaw/kanban.tsx",
-  "KanbanColumn": "src/components/primepaw/kanban.tsx",
-  "InboxRow": "src/components/primepaw/inbox-row.tsx",
-  "QuestionCard": "src/components/primepaw/question-card.tsx",
-  "ApprovalCard": "src/components/primepaw/approval-card.tsx",
-  "BlockerCard": "src/components/primepaw/blocker-card.tsx"
+  "KanbanColumn": "src/components/primepaw/kanban.tsx"
 }

@@ -1,6 +1,6 @@
 import type { ChatStatus } from "ai"
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react"
-import { toast, type RequestAnswers } from "@primepaw/ui"
+import { toast } from "@primepaw/ui"
 
 import { uid } from "@/lib/id"
 import { navigate, useRoute } from "@/lib/router"
@@ -45,6 +45,7 @@ import {
   type Thread,
   type ThreadStatus,
   type Workspace,
+  type RequestAnswers,
 } from "./types"
 
 /** Generic in-memory CRUD for a list of `{ id }` records. */

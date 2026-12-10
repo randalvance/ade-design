@@ -1,4 +1,3 @@
-import type { RequestAnswers } from "@primepaw/ui"
 
 import { href } from "@/lib/router"
 
@@ -18,6 +17,7 @@ import type {
   Thread,
   UpdateItem,
   UpdateOutcome,
+  RequestAnswers,
 } from "./types"
 
 const MIN = 60 * 1000

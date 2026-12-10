@@ -20,8 +20,7 @@ mount(h('div', { className: 'grid w-[40rem] gap-2' },
     h(P.Tool, { defaultOpen: true },
       h(P.ToolHeader, { type: 'dynamic-tool', toolName: 'aws_delete_stacks', title: 'Delete CloudFormation stacks', state: 'approval-requested' }),
       h(P.ToolContent, null,
-        h(P.ToolInput, { input: { region: 'us-east-1', account: 'staging', count: 12 } }),
-        h(P.ToolApproval, { onAllow: function () {}, onDeny: function () {} }, 'Coder wants to delete the 12 preview stacks whose pull requests closed more than 14 days ago.')))));
+        h(P.ToolInput, { input: { region: 'us-east-1', account: 'staging', count: 12 } })))));
 </script>
 </body>
 </html>

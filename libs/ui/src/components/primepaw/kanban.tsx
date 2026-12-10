@@ -7,7 +7,6 @@ import { Button } from "@ui/components/ui/button"
 import { Input } from "@ui/components/ui/input"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@ui/components/ui/tooltip"
 import { AgentAvatar } from "@ui/components/primepaw/agent-avatar"
-import { InboxKindIcon, type RequestKind } from "@ui/components/primepaw/request-card"
 
 export interface KanbanCardProps extends Omit<React.ComponentProps<"article">, "title"> {
   title: React.ReactNode
@@ -27,7 +26,7 @@ export interface KanbanCardProps extends Omit<React.ComponentProps<"article">, "
    * The agent is stopped on a person: `warning` left edge and a "Needs you" link
    * to the request. Give `href` or `onClick` to open it.
    */
-  needsYou?: { kind?: RequestKind; label?: string; href?: string; onClick?: React.MouseEventHandler<HTMLAnchorElement> }
+  needsYou?: { icon?: React.ReactNode; label?: string; href?: string; onClick?: React.MouseEventHandler<HTMLAnchorElement> }
   /** A person stopped the task. Agents leave the card alone until it is moved. */
   stopped?: boolean
   /** Ringed, to point at the card after arriving from somewhere else. */
@@ -76,7 +75,7 @@ export function KanbanCard({
           draggable={false}
           className="-mx-1 flex w-fit items-center gap-1.5 rounded-md px-1 py-0.5 text-xs font-medium outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          <InboxKindIcon kind={needsYou.kind ?? "question"} className="size-3.5" />
+          {needsYou.icon}
           {needsYou.label ?? "Needs you"}
         </a>
       )}
@@ -191,7 +190,7 @@ export interface KanbanAddCardProps {
 }
 
 /** "Add card" button that turns into a one-line form. */
-export function KanbanAddCard({ onAdd, placeholder = "What should the factory build?" }: KanbanAddCardProps) {
+export function KanbanAddCard({ onAdd, placeholder = "Card title" }: KanbanAddCardProps) {
   const [open, setOpen] = React.useState(false)
   const [title, setTitle] = React.useState("")
   if (!open)

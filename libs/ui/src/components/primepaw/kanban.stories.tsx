@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
-import { CircleDashedIcon, CodeIcon, EyeIcon, FlaskConicalIcon, GitMergeIcon, ListTodoIcon } from "lucide-react"
+import { CircleDashedIcon, CodeIcon, EyeIcon, FlaskConicalIcon, GitMergeIcon, ListTodoIcon, OctagonAlertIcon, ShieldCheckIcon } from "lucide-react"
 import { useState } from "react"
 import { expect, fn, within } from "storybook/test"
 
@@ -46,7 +46,7 @@ export const Dragging: Story = {
 }
 /** The agent is stopped on a person. The marker links to the request in Inbox. */
 export const NeedsYou: Story = {
-  args: { needsYou: { kind: "approval", href: "#" }, agent: agents.planner, title: "Gift card balance check", labels: ["feature"], ticket: "#1439", updated: "38m" },
+  args: { needsYou: { icon: <ShieldCheckIcon aria-hidden className="size-3.5 text-warning" />, href: "#" }, agent: agents.planner, title: "Gift card balance check", labels: ["feature"], ticket: "#1439", updated: "38m" },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole("link", { name: "Needs you" })).toBeVisible()
   },
@@ -95,7 +95,7 @@ function BoardDemo() {
           <KanbanCard key="c" title="Fix the flaky checkout e2e test" labels={["frontend", "flaky"]} ticket="PAW-84" updated="2m" agent={agents.coder} active />
         </KanbanColumn>
         <KanbanColumn {...columns[3]} dropTarget>
-          <KanbanCard key="r" title="Session token refactor" ticket="#1431" updated="20m" agent={agents.reviewer} needsYou={{ kind: "blocker", href: "#" }} />
+          <KanbanCard key="r" title="Session token refactor" ticket="#1431" updated="20m" agent={agents.reviewer} needsYou={{ icon: <OctagonAlertIcon aria-hidden className="size-3.5 text-destructive" />, href: "#" }} />
         </KanbanColumn>
         <KanbanColumn {...columns[4]} />
         <KanbanColumn {...columns[5]}>

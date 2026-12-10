@@ -1,11 +1,7 @@
-import { useControllableState } from "@radix-ui/react-use-controllable-state"
 import { CheckIcon } from "lucide-react"
 import * as React from "react"
+import { cn, Button, Kbd, KbdGroup, Textarea } from "@primepaw/ui"
 
-import { cn } from "@ui/lib/utils"
-import { Button } from "@ui/components/ui/button"
-import { Kbd, KbdGroup } from "@ui/components/ui/kbd"
-import { Textarea } from "@ui/components/ui/textarea"
 import {
   RequestActions,
   RequestBody,
@@ -15,32 +11,8 @@ import {
   RequestStop,
   type RequestCardProps,
   type RequestLifecycleProps,
-} from "@ui/components/primepaw/request-card"
-
-export interface RequestOption {
-  id: string
-  label: string
-  /** One line on what picking this means: the trade-off the agent should spell out. */
-  description?: string
-}
-
-export interface RequestQuestion {
-  id: string
-  prompt: string
-  /** `single`: pick one. `multi`: pick any. `text`: free text only. */
-  type: "single" | "multi" | "text"
-  /** For `single` and `multi`. */
-  options?: RequestOption[]
-}
-
-/** One question's answer. With options picked, `text` is extra context; with none, it is the answer. */
-export interface RequestAnswer {
-  optionIds: string[]
-  text: string
-}
-
-/** Answers by question id. */
-export type RequestAnswers = Record<string, RequestAnswer>
+} from "@/components/inbox/request-card"
+import type { RequestAnswer, RequestAnswers, RequestQuestion } from "@/data/types"
 
 const emptyAnswer: RequestAnswer = { optionIds: [], text: "" }
 
@@ -85,11 +57,13 @@ export function QuestionCard({
   state = "open",
   ...lifecycle
 }: QuestionCardProps) {
-  const [answers = {}, setAnswers] = useControllableState<RequestAnswers>({
-    prop: answersProp,
-    defaultProp: defaultAnswers ?? {},
-    onChange: onAnswersChange,
-  })
+  // Controlled when `answers` is passed; otherwise the card keeps its own.
+  const [own, setOwn] = React.useState<RequestAnswers>(defaultAnswers ?? {})
+  const answers = answersProp ?? own
+  const setAnswers = (next: RequestAnswers) => {
+    if (answersProp === undefined) setOwn(next)
+    onAnswersChange?.(next)
+  }
   const answered = questions.filter((q) => isAnswered(answers[q.id])).length
   const complete = answered === questions.length
 

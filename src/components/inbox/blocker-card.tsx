@@ -1,10 +1,7 @@
 import { ArrowUpRightIcon, RotateCwIcon } from "lucide-react"
 import type * as React from "react"
+import { cn, Button, Kbd, KbdGroup, Spinner } from "@primepaw/ui"
 
-import { cn } from "@ui/lib/utils"
-import { Button } from "@ui/components/ui/button"
-import { Kbd, KbdGroup } from "@ui/components/ui/kbd"
-import { Spinner } from "@ui/components/ui/spinner"
 import {
   RequestActions,
   RequestBody,
@@ -14,7 +11,7 @@ import {
   RequestStop,
   type RequestCardProps,
   type RequestLifecycleProps,
-} from "@ui/components/primepaw/request-card"
+} from "@/components/inbox/request-card"
 
 export type BlockerOutcome = "retried" | "fixed" | "stopped"
 

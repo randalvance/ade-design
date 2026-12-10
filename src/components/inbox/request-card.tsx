@@ -13,28 +13,9 @@ import {
   type LucideIcon,
 } from "lucide-react"
 import * as React from "react"
+import { cn, Button, Collapsible, CollapsibleContent, CollapsibleTrigger, Spinner } from "@primepaw/ui"
 
-import { cn } from "@ui/lib/utils"
-import { Button } from "@ui/components/ui/button"
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@ui/components/ui/collapsible"
-import { Spinner } from "@ui/components/ui/spinner"
-
-/** The three things an agent can stop on. */
-export type RequestKind = "question" | "approval" | "blocker"
-
-/** Everything Inbox lists: the three requests, plus updates that need no action. */
-export type InboxKind = RequestKind | "update"
-
-/**
- * Where a request is in its life.
- * - `open`: waiting on you.
- * - `undo`: you decided; it is held back for a few seconds so you can take it back.
- * - `sending`: on its way to the agent.
- * - `failed`: it didn't reach the agent. Your decision is kept.
- * - `answered`: the agent has it. The card is a read-only record.
- * - `withdrawn`: the thing it was about went away before you decided.
- */
-export type RequestState = "open" | "undo" | "sending" | "failed" | "answered" | "withdrawn"
+import type { InboxKind, RequestKind, RequestState } from "@/data/types"
 
 export const inboxKinds: Record<InboxKind, { label: string; icon: LucideIcon; className: string }> = {
   question: { label: "Question", icon: MessageCircleQuestionMarkIcon, className: "text-info" },

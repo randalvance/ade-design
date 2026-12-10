@@ -7,7 +7,7 @@ UI prototype for **Primepaw**, an Agentic Development Environment. It runs entir
 - **[Nx](https://nx.dev)** monorepo: the app at the root (`ade-design`) and the component library in `libs/ui` (`ui`)
 - **Vite + React 19 + TypeScript**
 - **Tailwind CSS v4**
-- **[shadcn/ui](https://ui.shadcn.com)** (Radix base, Nova preset) and **[AI Elements](https://ai-sdk.dev/elements)** (shadcn-registry chat components), both in the `@primepaw/ui` library (`libs/ui`). The app imports every UI component, the themes and the stylesheet from `@primepaw/ui`. Like other shadcn components, they're copied into the repo, so you own and can edit them.
+- **[shadcn/ui](https://ui.shadcn.com)** (Radix base, Nova preset) and **[AI Elements](https://ai-sdk.dev/elements)** (shadcn-registry chat components), both in the `@primepaw/ui` library (`libs/ui`). The app imports its primitives, the themes and the stylesheet from `@primepaw/ui`, and composes them into its own domain components under `src/components/`. Like other shadcn components, they're copied into the repo, so you own and can edit them.
 
 Development runs in a dev container (see `AGENTS.md`). You need Docker (or OrbStack) and the [Dev Containers CLI](https://github.com/devcontainers/cli) on the host.
 
@@ -34,7 +34,7 @@ devcontainer exec --workspace-folder . pnpm exec nx show projects
 | `src/components/app-sidebar.tsx` | Main mode: new thread, Inbox (with its count), factories, threads. Settings mode: General, Workspaces, Agents, Skills, MCP servers |
 | `src/components/chat/` | Triage home, composer (prompt + mic + send only), message list |
 | `src/components/thread/` | The thread screen: the tab strip (Conversation plus open files), the Files panel (tree, filter, Changed), a file tab, the four file actions and the path links in a conversation |
-| `src/components/inbox/` | `RequestView`, which renders one request as its library card and wires it to the store. Inbox and the message list both use it |
+| `src/components/inbox/` | The request cards (`RequestCard`, `QuestionCard`, `ApprovalCard`, `BlockerCard`), `MergeSummary`, `ToolApproval` and `InboxRow`, and `RequestView`, which renders one request as its card and wires it to the store. Inbox and the message list both use it |
 | `src/components/manage/` | App editors: agent photo editor, skills/MCP checklists, memory, list+editor layout, used-by, confirm delete |
 | `src/pages/` | Inbox, Factories (Kanban) and the settings pages: General (appearance, default editor, shortcuts), Workspaces, Agents, Skills, MCP servers |
 | `src/data/mock.ts` | Seed workspaces, agents, factories, threads; skill/MCP/model catalogs; canned Triage replies |
@@ -42,7 +42,7 @@ devcontainer exec --workspace-folder . pnpm exec nx show projects
 | `src/data/files.ts`, `files-content.ts` | Mock folders on disk for each workspace and worktree, with the calls a real one would need (list a folder, read a file, search, what changed, watch), their latency and scripted failures, and an agent that keeps writing in one thread |
 | `src/data/files-store.tsx` | What each thread remembers about its tabs and tree, the Files panel's width, the default editor, and the folders and files loaded so far, refreshed as agents write |
 | `src/data/store.tsx` | In-memory store (CRUD per collection), simulated streaming, and the Inbox lifecycle: decide, undo, send, retry, withdraw |
-| `libs/ui/` | `@primepaw/ui`: the component library (shadcn primitives, AI Elements, Primepaw components, themes) with a Storybook. A pnpm workspace package with its own `components.json`: `pnpm exec shadcn add <name> --cwd libs/ui`. See `libs/ui/README.md` |
+| `libs/ui/` | `@primepaw/ui`: the component library (shadcn primitives, AI Elements, Primepaw atoms, themes; atomic parts only) with a Storybook. A pnpm workspace package with its own `components.json`: `pnpm exec shadcn add <name> --cwd libs/ui`. See `libs/ui/README.md` |
 | `design-system/` | The design system: brand book (`README.md`), `tokens.json`, fonts, Lucide icons, and `@primepaw/ui` built as one script (`window.Primepaw`) with a preview per component. The bundle, types and theme tokens are generated with `pnpm design-system`. Published at [claude.ai/artifact/5H2XcnffC5FCoSaVbk7TEF](https://claude.ai/artifact/5H2XcnffC5FCoSaVbk7TEF) |
 
 ## CI
@@ -57,6 +57,7 @@ devcontainer exec --workspace-folder . pnpm exec nx show projects
 Both run in all five themes, as one project per theme, because contrast depends on the theme's colors:
 
 - **Components**: every Storybook story in `libs/ui` (Vitest). See `libs/ui/README.md`.
+- **App components**: `e2e/inbox.spec.ts` (Playwright) uses the request cards and the Inbox row on the mock items: answering, requesting changes, undo, a failed send, retry.
 - **Pages**: `e2e/pages.a11y.spec.ts` (Playwright) opens each page of the app's production build and runs axe on it, which adds the page-level rules (one `h1`, landmarks, heading order, unique ids). Add a page to its list when you add a route. `nx run ade-design:test` builds first; run one theme with `pnpm exec playwright test --project nord`. A failing test attaches the full axe results.
 
 Fix what fails rather than switching rules off.

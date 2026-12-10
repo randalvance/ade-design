@@ -8,7 +8,7 @@ It's a pnpm workspace package (`@primepaw/ui`) and an Nx project (`ui`).
 | --- | --- |
 | `src/components/ui` | shadcn primitives (Radix, `radix-nova` style): button, input, select, tabs, dialog, menus, sidebar, … |
 | `src/components/ai-elements` | AI Elements: message, conversation, prompt input, reasoning, tool, code block, shimmer, suggestion |
-| `src/components/primepaw` | Product components: `Icon`, `EntityIcon`/`IconPicker`, `AgentAvatar`, `StatusDot`, `Section`, `PageHeader`, `AppMark`, `KanbanCard`/`KanbanColumn`/`KanbanAddCard`, `InboxRow`, the request cards (`RequestCard`, `QuestionCard`, `ApprovalCard`, `BlockerCard`), `TabStrip` (document tabs), `FileTree`, `FileView`, `FileTypeGlyph`, `ResizeHandle`, `MenuActionItems`, `ThemeProvider` |
+| `src/components/primepaw` | Primepaw's own atoms: `Icon`, `EntityIcon`/`IconPicker`, `AgentAvatar`, `StatusDot`, `Section`, `PageHeader`, `AppMark`, `KanbanCard`/`KanbanColumn`/`KanbanAddCard`, `TabStrip` (document tabs), `FileTree`, `FileView`, `FileTypeGlyph`, `ResizeHandle`, `MenuActionItems`, `ThemeProvider` |
 | `src/themes` | The five themes (CSS) and the theme registry |
 | `src/styles.css` | Tailwind v4 + tokens + themes + fonts. The one stylesheet to import |
 | `src/base.css` | `styles.css` without the font files, for hosts that declare the fonts themselves |
@@ -16,6 +16,12 @@ It's a pnpm workspace package (`@primepaw/ui`) and an Nx project (`ui`).
 | `design-system/` | Builds the Design System artifact's files in the repo's `design-system/` from this library |
 
 Every component has a `*.stories.tsx` next to it.
+
+## What belongs here
+
+Atomic parts only. A component belongs in this library when it takes plain values and callbacks, knows no Primepaw domain concept (thread, agent, inbox, request, pull request, worktree), and could be used on a screen that doesn't exist yet. Size isn't the test: `FileTree` and `TabStrip` are large and generic.
+
+Anything that composes these around a domain concept lives in the app, under `src/components/<area>/`. The request cards, `InboxRow`, `MergeSummary` and `ToolApproval` are there, in `src/components/inbox/`. New compositions start in the app and move here later, as their own change, once they have settled and a second screen needs them.
 
 ## Commands
 
@@ -37,7 +43,7 @@ devcontainer exec --workspace-folder . pnpm design-system      # nx run ui:desig
 Every story is a test. `nx run ui:test` runs `vitest run` with Storybook's Vitest addon in headless Chromium (Playwright). Each story must:
 
 1. **Render** without throwing.
-2. **Pass its `play` function**, if it has one. Interactive stories have them: clicking Button, Checkbox and Switch; switching Tabs; opening and closing Dialog and DropdownMenu; submitting PromptInput; picking in IconPicker; adding a card to the Kanban board; expanding Reasoning; answering a QuestionCard; approving and requesting changes on an ApprovalCard; retrying a BlockerCard; allowing a tool call; undoing from a toast; closing, reordering and using the menu of a TabStrip; opening folders, moving by keyboard and using the row menu of a FileTree; switching a Markdown FileView to its source; resizing with ResizeHandle; opening a ContextMenu.
+2. **Pass its `play` function**, if it has one. Interactive stories have them: clicking Button, Checkbox and Switch; switching Tabs; opening and closing Dialog and DropdownMenu; submitting PromptInput; picking in IconPicker; adding a card to the Kanban board; expanding Reasoning; undoing from a toast; closing, reordering and using the menu of a TabStrip; opening folders, moving by keyboard and using the row menu of a FileTree; switching a Markdown FileView to its source; resizing with ResizeHandle; opening a ContextMenu.
 3. **Pass the axe accessibility checks.** `a11y.test` is `"error"` in `.storybook/preview.tsx`, so a violation fails the test.
 
 The checks run in all five themes (see below). In Storybook, the Testing widget in the sidebar runs the same tests, and the Accessibility panel shows violations for whichever theme you've picked.

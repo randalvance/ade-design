@@ -1,8 +1,8 @@
 import type * as React from "react"
+import { cn, AgentAvatar } from "@primepaw/ui"
 
-import { cn } from "@ui/lib/utils"
-import { AgentAvatar } from "@ui/components/primepaw/agent-avatar"
-import { InboxKindIcon, inboxKinds, type InboxKind } from "@ui/components/primepaw/request-card"
+import { InboxKindIcon, inboxKinds } from "@/components/inbox/request-card"
+import type { InboxKind } from "@/data/types"
 
 export interface InboxRowProps extends Omit<React.ComponentProps<"a">, "title"> {
   kind: InboxKind
