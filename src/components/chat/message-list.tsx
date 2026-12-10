@@ -1,4 +1,4 @@
-import { CopyIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react"
+import { CopyIcon, GitPullRequestIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react"
 import {
   AgentAvatar,
   FileTypeGlyph,
@@ -48,10 +48,10 @@ function Part({ part, streaming, links }: { part: MessagePart; streaming: boolea
       return item && isRequest(item) ? <RequestView item={item} headingLevel={2} /> : null
     }
     case "text":
-      // A path the agent wrote as code opens that file.
+      // A path the agent wrote as code opens that file, and a mention of the thread's pull request opens the Git view at it.
       return (
         <MessageResponse isAnimating={streaming} inlineCode={links.inlineCode}>
-          {part.text}
+          {links.mark(part.text)}
         </MessageResponse>
       )
     case "reasoning":
@@ -64,6 +64,7 @@ function Part({ part, streaming, links }: { part: MessagePart; streaming: boolea
     case "tool": {
       // The files the call was about, so they can be opened without unfolding it.
       const files = links.refsIn(part.input)
+      const pulls = part.state === "output-available" ? links.pullRequestsIn(part.input, part.output) : []
       return (
         <div className="space-y-1.5">
           <Tool defaultOpen={part.state === "output-error"} className="mb-0">
@@ -78,6 +79,18 @@ function Part({ part, streaming, links }: { part: MessagePart; streaming: boolea
               <ToolOutput output={part.output} errorText={part.errorText} />
             </ToolContent>
           </Tool>
+          {pulls.length > 0 && (
+            <ul aria-label="Pull requests in this call" className="flex flex-wrap gap-1.5">
+              {pulls.map((n) => (
+                <li key={n}>
+                  <FileLink title={`Show pull request #${n} in the Git view`} onClick={() => links.openPullRequest(n)} className="flex items-center gap-1.5 font-sans text-xs">
+                    <GitPullRequestIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
+                    PR #{n}
+                  </FileLink>
+                </li>
+              ))}
+            </ul>
+          )}
           {files.length > 0 && (
             <ul aria-label="Files in this call" className="flex flex-wrap gap-1.5">
               {files.map(({ text, ref }) => (

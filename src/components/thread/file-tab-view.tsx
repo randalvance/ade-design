@@ -1,4 +1,4 @@
-import { EllipsisIcon, ExternalLinkIcon } from "lucide-react"
+import { EllipsisIcon, ExternalLinkIcon, FileDiffIcon } from "lucide-react"
 import { useEffect, useState } from "react"
 import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuTrigger, FileView, MenuActionItems } from "@primepaw/ui"
 
@@ -47,7 +47,9 @@ export function FileTabView({ threadId, root, path }: { threadId: string; root: 
 
   if (!root) return <FileView path={segments} state="deleted" className="h-full" />
 
-  const menu = actionsFor({ root, path, kind: "file", gone: state?.status === "deleted" }, { view: false })
+  const change = changes[root.diskId]?.find((c) => c.path === path)?.change
+  const menu = actionsFor({ root, path, kind: "file", gone: state?.status === "deleted", changed: Boolean(change) }, { view: false })
+  const viewChanges = menu.find((a) => a.id === "changes")
   const openInEditor = menu.find((a) => a.id === "editor")
   const by = state?.updated ? (agents.items.find((a) => a.id === state.updated?.by)?.name ?? "An agent") : null
 
@@ -55,7 +57,7 @@ export function FileTabView({ threadId, root, path }: { threadId: string; root: 
     <FileView
       className="h-full"
       path={[root.name, ...segments]}
-      change={changes[root.diskId]?.find((c) => c.path === path)?.change}
+      change={change}
       state={!state || state.status === "loading" ? "loading" : state.status}
       error={state?.error}
       onRetry={() => loadFile(root.diskId, path, true)}
@@ -73,6 +75,12 @@ export function FileTabView({ threadId, root, path }: { threadId: string; root: 
       }
       actions={
         <>
+          {viewChanges && (
+            <Button variant="ghost" size="xs" onClick={viewChanges.onSelect}>
+              <FileDiffIcon data-icon="inline-start" />
+              {viewChanges.label}
+            </Button>
+          )}
           {openInEditor && (
             <Button variant="ghost" size="xs" disabled={openInEditor.disabled} onClick={openInEditor.onSelect}>
               <ExternalLinkIcon data-icon="inline-start" />

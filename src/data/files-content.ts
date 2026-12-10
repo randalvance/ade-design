@@ -593,3 +593,80 @@ export const picture = (hue: number, w: number, h: number) =>
   `data:image/svg+xml,${encodeURIComponent(
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="hsl(${hue} 70% 42%)"/><circle cx="${w * 0.78}" cy="${h * 0.28}" r="${h * 0.38}" fill="hsl(${hue} 80% 58%)"/><rect x="${w * 0.08}" y="${h * 0.6}" width="${w * 0.44}" height="${h * 0.09}" rx="${h * 0.02}" fill="#fff"/><rect x="${w * 0.08}" y="${h * 0.74}" width="${w * 0.28}" height="${h * 0.05}" rx="${h * 0.015}" fill="hsl(${hue} 90% 88%)"/></svg>`,
   )}`
+
+/** The orders fixture the checkout tests load. The fixed test needs the tax lines. */
+export const ordersFixture = (withTax: boolean) => `{
+  "customer": { "id": "cus_8842", "postcode": "94107" },
+  "orders": [
+    {
+      "id": "ord_1041",
+      "lines": [
+        { "sku": "TEE-BLK-M", "name": "Everyday tee", "quantity": 2, "unitPrice": 18.0 },
+        { "sku": "CAP-NVY", "name": "Dad cap", "quantity": 1, "unitPrice": 14.0 }
+      ],
+      "subtotal": 50.0${withTax ? `,
+      "tax": { "rate": 0.0825, "amount": 4.13 },
+      "total": 54.13` : ""}
+    },
+    {
+      "id": "ord_1042",
+      "lines": [{ "sku": "MUG-WHT", "name": "Enamel mug", "quantity": 4, "unitPrice": 9.5 }],
+      "subtotal": 38.0${withTax ? `,
+      "tax": { "rate": 0.0825, "amount": 3.14 },
+      "total": 41.14` : ""}
+    }
+  ]
+}
+`
+
+export const retrySupportTs = `import type { Page } from "@playwright/test"
+
+/** Reload and try again when the total hasn't appeared. Hides the race instead of fixing it. */
+export async function retryUntilTotal(page: Page, attempts = 3) {
+  for (let i = 0; i < attempts; i++) {
+    const total = await page.getByTestId("order-total").textContent()
+    if (total && total !== "$0.00") return total
+    await page.reload()
+    await page.waitForTimeout(1500)
+  }
+  throw new Error("The order total never appeared")
+}
+`
+
+export const migration0088 = `-- 0088_restore_orders_customer_created_idx.sql
+-- 0087 dropped this index by mistake. Without it, GET /api/orders scans the table.
+-- CONCURRENTLY keeps writes going while it builds, so this can't run in a transaction.
+
+CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_orders_customer_created
+  ON orders (customer_id, created_at DESC);
+
+ANALYZE orders;
+`
+
+export const runbookOnCall = `# On call
+
+Who to page, and in what order.
+
+1. The primary, through PagerDuty.
+2. The secondary, after 10 minutes with no acknowledgement.
+3. The infrastructure lead, for anything that touches production data.
+
+## Before you change anything
+
+- Check CloudTrail for who changed it last.
+- Plans only against production. Applies go through the release train.
+`
+
+export const runbookIncident = `# RDS failover, 2 November 2026
+
+**Impact:** 4 minutes of failed writes to orders.
+
+## What happened
+
+A minor version upgrade started inside the maintenance window and the writer failed over. The API's pool held dead connections for longer than the failover took.
+
+## What we changed
+
+- The pool now drops a connection after one failed health check.
+- Upgrades are announced in #infra a day ahead.
+`

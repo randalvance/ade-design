@@ -38,6 +38,12 @@ interface Disk {
   root: DiskDir
   /** Changes since the branch point (a worktree) or since the last commit (a folder). */
   status: Map<string, FileChange>
+  /** What the last commit holds for each file changed since it: the file as it was, or null if it wasn't there. */
+  head: Map<string, DiskFile | null>
+  /** Changes since the last commit. */
+  dirty: Map<string, FileChange>
+  /** Files a commit on the branch moved: new path to old path. */
+  renames: Map<string, string>
   /** Goes up on every write, to refresh what was derived from the tree. */
   rev: number
 }
@@ -52,13 +58,15 @@ const SHARED_UI = "~/dev/primepaw/shared-ui"
 const API = "~/dev/primepaw/api"
 const INFRA = "~/dev/primepaw/infra"
 const DESIGN = "~/dev/primepaw/design-system"
+const RUNBOOKS = "~/dev/primepaw/runbooks"
 
 const webRoot = () =>
   dir("web", [
     dir(".github", [dir("workflows", files("ci.yml", "e2e.yml"))]),
     dir("e2e", [
-      dir("fixtures", files("orders.json", "products.json", "slow-network.json")),
-      dir("support", [file("auth.ts", c.authSupportTs)]),
+      dir("__screenshots__", [file("checkout-total.png", undefined, { image: { src: c.picture(217, 800, 500), width: 800, height: 500, bytes: 41_208 } })]),
+      dir("fixtures", [file("orders.json", c.ordersFixture(false)), file("products.json"), file("slow-network.json")]),
+      dir("support", [file("auth.ts", c.authSupportTs), file("retry.ts", c.retrySupportTs)]),
       file("cart.spec.ts"),
       file("checkout.spec.ts", c.checkoutSpecBase),
       file("search.spec.ts"),
@@ -135,6 +143,12 @@ const baseDisks: Record<string, () => DiskDir> = {
       file("README.md", c.infraReadme),
       file("terragrunt.hcl"),
     ]),
+  [RUNBOOKS]: () =>
+    dir("runbooks", [
+      dir("incidents", [file("2026-11-02-rds-failover.md", c.runbookIncident), file("2026-11-19-preview-quota.md")]),
+      file("on-call.md", c.runbookOnCall),
+      file("preview-stacks.md"),
+    ]),
   [DESIGN]: () =>
     dir("design-system", [
       dir(".storybook", files("main.ts", "preview.ts")),
@@ -183,6 +197,14 @@ function putFile(disk: Disk, path: string, content: string) {
   disk.rev++
 }
 
+/** Puts a file that isn't plain text, such as a picture, at a path whose folders exist. */
+function putNode(disk: Disk, path: string, node: DiskFile) {
+  const parent = findNode(disk.root, parentOf(path))
+  if (parent?.kind !== "dir") return
+  parent.children = [...parent.children.filter((n) => n.name !== node.name), node]
+  disk.rev++
+}
+
 function removeFile(disk: Disk, path: string) {
   const parent = findNode(disk.root, parentOf(path))
   if (parent?.kind !== "dir") return
@@ -199,18 +221,44 @@ function diskFor(id: string): Disk | undefined {
   const [folder, branch] = id.split("#")
   const make = baseDisks[folder]
   if (!make) return undefined
-  const disk: Disk = { root: make(), status: new Map(), rev: 0 }
+  const disk: Disk = { root: make(), status: new Map(), head: new Map(), dirty: new Map(), renames: new Map(), rev: 0 }
   if (branch === "fix/flaky-checkout") {
-    // What Tester had done in the worktree by the time you open the thread.
+    // What Tester had committed in the worktree by the time you open the thread.
     putFile(disk, "e2e/support/throttle.ts", c.throttleTs)
     putFile(disk, "e2e/checkout.spec.ts", c.checkoutSpecFixed("slow-3g"))
     putFile(disk, "playwright.config.ts", c.playwrightConfig(0, "retain-on-failure"))
     disk.status.set("e2e/support/throttle.ts", "added").set("e2e/checkout.spec.ts", "modified").set("playwright.config.ts", "modified")
+    // The fixture moved and gained tax lines, the retry helper went, the snapshot was retaken and the lockfile moved.
+    removeFile(disk, "e2e/fixtures/orders.json")
+    putFile(disk, "e2e/fixtures/orders-with-tax.json", c.ordersFixture(true))
+    disk.renames.set("e2e/fixtures/orders-with-tax.json", "e2e/fixtures/orders.json")
+    removeFile(disk, "e2e/support/retry.ts")
+    putNode(disk, "e2e/__screenshots__/checkout-total.png", file("checkout-total.png", undefined, { image: { src: c.picture(152, 800, 500), width: 800, height: 500, bytes: 43_770 } }))
+    putNode(disk, "pnpm-lock.yaml", file("pnpm-lock.yaml", undefined, { large: 423_118 }))
+    disk.status
+      .set("e2e/fixtures/orders.json", "deleted")
+      .set("e2e/fixtures/orders-with-tax.json", "added")
+      .set("e2e/support/retry.ts", "deleted")
+      .set("e2e/__screenshots__/checkout-total.png", "modified")
+      .set("pnpm-lock.yaml", "modified")
+    // And what it hasn't committed yet.
+    const cart = "e2e/cart.spec.ts"
+    disk.head.set(cart, file("cart.spec.ts", c.stubFor(cart)))
+    putFile(disk, cart, c.stubFor(cart).replace(/\n$/, "") + "\n\n// TODO(tester): the cart total has the same race. Wait for tax here too.\n")
+    disk.status.set(cart, "modified")
+    disk.dirty.set(cart, "modified")
+  }
+  if (branch === "fix/orders-index") {
+    putFile(disk, "db/migrations/0088_restore_orders_customer_created_idx.sql", c.migration0088)
+    disk.status.set("db/migrations/0088_restore_orders_customer_created_idx.sql", "added")
   }
   if (id === INFRA) {
     // An uncommitted edit left in the folder itself.
-    putFile(disk, "scripts/cleanup-previews.sh", c.stubFor("scripts/cleanup-previews.sh") + "\n# TODO: skip stacks tagged keep=true\n")
-    disk.status.set("scripts/cleanup-previews.sh", "modified")
+    const path = "scripts/cleanup-previews.sh"
+    disk.head.set(path, file("cleanup-previews.sh", c.stubFor(path)))
+    putFile(disk, path, c.stubFor(path) + "\n# TODO: skip stacks tagged keep=true\n")
+    disk.status.set(path, "modified")
+    disk.dirty.set(path, "modified")
   }
   disks.set(id, disk)
   return disk
@@ -452,11 +500,20 @@ function emit(diskId: string, type: FsEvent["type"], path: string, by: string) {
   watchers.forEach((w) => w(event))
 }
 
+/** Before a file changes, keep what the last commit has for it. */
+function keepHead(disk: Disk, path: string) {
+  if (disk.head.has(path)) return
+  const node = findNode(disk.root, path)
+  disk.head.set(path, node?.kind === "file" ? { ...node, content: textOf(node, path) } : null)
+}
+
 function agentWrites(diskId: string, path: string, content: string, by: string) {
   const disk = diskFor(diskId)
   if (!disk) return
   const exists = findNode(disk.root, path)?.kind === "file"
+  keepHead(disk, path)
   putFile(disk, path, content)
+  disk.dirty.set(path, disk.head.get(path) ? "modified" : "added")
   const was = disk.status.get(path)
   disk.status.set(path, exists ? (was === "added" ? "added" : "modified") : was === "deleted" ? "modified" : "added")
   emit(diskId, exists ? "write" : "create", path, by)
@@ -465,7 +522,10 @@ function agentWrites(diskId: string, path: string, content: string, by: string) 
 function agentDeletes(diskId: string, path: string, by: string) {
   const disk = diskFor(diskId)
   if (!disk || findNode(disk.root, path)?.kind !== "file") return
+  keepHead(disk, path)
   removeFile(disk, path)
+  if (disk.head.get(path)) disk.dirty.set(path, "deleted")
+  else disk.dirty.delete(path)
   if (disk.status.get(path) === "added") disk.status.delete(path)
   else disk.status.set(path, "deleted")
   emit(diskId, "delete", path, by)
@@ -504,6 +564,87 @@ export function startAgentActivity(isRunning: (threadId: string) => boolean) {
   }
   next()
   return () => window.clearTimeout(timer)
+}
+
+/* ── Versions: what Git compares ──────────────────────────────────────── */
+
+/** One version of a file: its text, or what it is when it has none to compare. Null when it isn't there. */
+export type FileVersion =
+  | { type: "text"; text: string; language: string }
+  | { type: "image"; src: string; width: number; height: number; bytes: number }
+  | { type: "binary"; bytes: number }
+  | { type: "large"; bytes: number }
+  | null
+
+const versionOf = (node: DiskNode | null | undefined, path: string): FileVersion => {
+  if (node?.kind !== "file") return null
+  if (node.image) return { type: "image", ...node.image }
+  if (node.binary) return { type: "binary", bytes: node.binary.bytes }
+  if (node.large) return { type: "large", bytes: node.large }
+  return { type: "text", text: textOf(node, path), language: languageFor(node.name) }
+}
+
+/** The folder a disk is a copy of, and the branch it is on when it is a worktree. */
+export const diskParts = (diskId: string) => {
+  const [folder, branch] = diskId.split("#")
+  return { folder, branch: branch as string | undefined }
+}
+
+/**
+ * A file at the three points Git compares: `base` is the branch point (the
+ * folder the worktree was copied from), `head` the last commit, and `work` the
+ * file as it is now. In a plain folder, base and head are the same.
+ */
+export function fileVersions(diskId: string, path: string, previousPath?: string): { base: FileVersion; head: FileVersion; work: FileVersion } {
+  const disk = diskFor(diskId)
+  if (!disk) return { base: null, head: null, work: null }
+  const { folder, branch } = diskParts(diskId)
+  const work = versionOf(findNode(disk.root, path), path)
+  const head = disk.head.has(path) ? versionOf(disk.head.get(path), path) : work
+  const from = previousPath ?? path
+  const baseDisk = branch ? diskFor(folder) : undefined
+  const base = baseDisk ? versionOf(findNode(baseDisk.root, from), from) : head
+  return { base, head, work }
+}
+
+export interface GitChanges {
+  /** Changed by commits on the branch, against the branch point. Empty in a plain folder. */
+  committed: { path: string; change: FileChange | "renamed"; previousPath?: string }[]
+  /** Changed since the last commit. */
+  uncommitted: { path: string; change: FileChange }[]
+}
+
+/** What Git would report for a disk, split the way `git status` and `git diff base...` split it. */
+export function gitChanges(diskId: string): GitChanges {
+  const disk = diskFor(diskId)
+  if (!disk) return { committed: [], uncommitted: [] }
+  const { folder, branch } = diskParts(diskId)
+  const baseDisk = branch ? diskFor(folder) : undefined
+  const byPath = <T extends { path: string }>(list: T[]) => list.sort((a, b) => a.path.localeCompare(b.path))
+  const uncommitted = byPath([...disk.dirty].map(([path, change]) => ({ path, change })))
+  if (!baseDisk) return { committed: [], uncommitted }
+
+  const moved = new Set(disk.renames.values())
+  const committed: GitChanges["committed"] = []
+  for (const path of disk.status.keys()) {
+    if (moved.has(path)) continue
+    const previousPath = disk.renames.get(path)
+    const before = findNode(baseDisk.root, previousPath ?? path)?.kind === "file"
+    // What the branch's commits hold: the last commit's copy if it has changed since, else the file as it is.
+    const after = disk.head.has(path) ? disk.head.get(path) !== null : findNode(disk.root, path)?.kind === "file"
+    if (previousPath) committed.push({ path, change: "renamed", previousPath })
+    else if (before && !after) committed.push({ path, change: "deleted" })
+    else if (!before && after) committed.push({ path, change: "added" })
+    else if (before && after && !(disk.dirty.has(path) && sameAsBase(disk, baseDisk, path))) committed.push({ path, change: "modified" })
+  }
+  return { committed: byPath(committed), uncommitted }
+}
+
+/** True when the last commit's copy of a file is what the branch started from, so only uncommitted edits differ. */
+function sameAsBase(disk: Disk, baseDisk: Disk, path: string) {
+  const head = versionOf(disk.head.get(path), path)
+  const base = versionOf(findNode(baseDisk.root, path), path)
+  return head?.type === "text" && base?.type === "text" && head.text === base.text
 }
 
 /* ── Small helpers for the UI ─────────────────────────────────────────── */

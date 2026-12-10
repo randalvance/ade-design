@@ -1,6 +1,6 @@
 import { GitBranchIcon, InfoIcon, RefreshCwIcon, SearchIcon, XIcon } from "lucide-react"
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react"
-import { Button, cn, FileTree, Input, SheetClose, SheetTitle, Skeleton, type FileChange, type FileTreeNode } from "@primepaw/ui"
+import { Button, cn, FileTree, Input, SheetTitle, Skeleton, type FileChange, type FileTreeNode } from "@primepaw/ui"
 
 import { diskKey, parseFileTab, searchFiles, watchFiles, type FileRoot, type ThreadFiles } from "@/data/files"
 import { useFiles, type FolderState } from "@/data/files-store"
@@ -72,7 +72,7 @@ function narrowed(root: FileRoot, items: Found[]) {
 export interface FilesPanelProps {
   thread: Thread
   files: ThreadFiles
-  /** Shown in a sheet over the thread, on a narrow screen: it gets a close button, and closes once a file is chosen. */
+  /** Shown in a sheet over the thread, on a narrow screen: it closes once a file is chosen. */
   sheet?: boolean
   onPicked?: () => void
 }
@@ -240,7 +240,7 @@ export function FilesPanel({ thread, files, sheet, onPicked }: FilesPanelProps) 
     actions: (node: FileTreeNode) => {
       const { rootId, path } = parseNode(node.id)
       const root = rootOf(rootId)
-      return root ? actionsFor({ root, path, kind: node.kind, gone: node.change === "deleted" }) : []
+      return root ? actionsFor({ root, path, kind: node.kind, gone: node.change === "deleted", changed: Boolean(node.change) }) : []
     },
   }
 
@@ -276,13 +276,6 @@ export function FilesPanel({ thread, files, sheet, onPicked }: FilesPanelProps) 
           Changed
           {changedCount !== undefined && <span className="tabular-nums">{changedCount}</span>}
         </button>
-        {sheet && (
-          <SheetClose asChild>
-            <Button variant="ghost" size="icon-xs" aria-label="Close Files">
-              <XIcon />
-            </Button>
-          </SheetClose>
-        )}
       </header>
 
       <div className="relative shrink-0 border-b p-2">

@@ -25,6 +25,9 @@ import { editors } from "./mock"
 import { useStore } from "./store"
 import type { Editor } from "./types"
 
+/** What the thread sidebar can show. */
+export type SidebarView = "files" | "git"
+
 /** What a thread remembers about its tabs and its tree. */
 export interface ThreadTabs {
   /** Tab ids, in the order shown. */
@@ -72,14 +75,17 @@ interface FilesValue {
   editor: Editor
   setEditor: (id: string) => void
 
-  /** The Files panel. Whether it shows and how wide it is carry across threads. */
-  panel: { open: boolean; width: number }
+  /** The thread sidebar. Whether it shows, which view it is on and how wide it is carry across threads. */
+  panel: { open: boolean; width: number; view: SidebarView }
   setPanelOpen: (open: boolean) => void
+  setPanelView: (view: SidebarView) => void
   setPanelWidth: (width: number) => void
 
   tabsFor: (threadId: string) => ThreadTabs
   /** Open a file: a click previews it in the one preview tab, anything deliberate keeps it. */
   openFile: (threadId: string, ref: FileRef, how: "preview" | "keep") => void
+  /** The same, for any tab by its id: a file's diff opens this way. */
+  openTab: (threadId: string, tabId: string, how: "preview" | "keep") => void
   selectTab: (threadId: string, tabId: string) => void
   closeTabs: (threadId: string, tabIds: string[]) => void
   reorderTabs: (threadId: string, order: string[]) => void
@@ -106,7 +112,7 @@ export function FilesProvider({ children }: { children: React.ReactNode }) {
   const viewing = route.name === "thread" ? route.id : null
 
   const [editorId, setEditorId] = useState(editors[0].id)
-  const [panel, setPanel] = useState({ open: false, width: PANEL_DEFAULT })
+  const [panel, setPanel] = useState<FilesValue["panel"]>({ open: false, width: PANEL_DEFAULT, view: "files" })
   const [tabs, setTabs] = useState<Record<string, ThreadTabs>>({})
   const [folders, setFolders] = useState<Record<string, FolderState>>({})
   const [files, setFiles] = useState<Record<string, FileState>>({})
@@ -201,9 +207,11 @@ export function FilesProvider({ children }: { children: React.ReactNode }) {
           if (!state) continue
           const root = rootsFor(thread, now.workspaces.find((w) => w.id === thread.workspaceId)).roots.find((r) => r.diskId === event.diskId)
           if (!root) continue
-          const tabId = fileTabId({ rootId: root.id, path: event.path })
-          if (!state.order.includes(tabId) || (now.viewing === thread.id && state.active === tabId)) continue
-          patch(thread.id, (t) => (t.activity.includes(tabId) ? t : { ...t, activity: [...t.activity, tabId] }))
+          // The file's own tab, and the tab that shows its uncommitted changes.
+          for (const tabId of [fileTabId({ rootId: root.id, path: event.path }), `diff:${root.id}:work:${event.path}`]) {
+            if (!state.order.includes(tabId) || (now.viewing === thread.id && state.active === tabId)) continue
+            patch(thread.id, (t) => (t.activity.includes(tabId) ? t : { ...t, activity: [...t.activity, tabId] }))
+          }
         }
       }),
     [loadChanges, patch],
@@ -234,9 +242,8 @@ export function FilesProvider({ children }: { children: React.ReactNode }) {
 
   /* Tabs */
 
-  const openFile = useCallback(
-    (threadId: string, ref: FileRef, how: "preview" | "keep") => {
-      const id = fileTabId(ref)
+  const openTab = useCallback(
+    (threadId: string, id: string, how: "preview" | "keep") => {
       patch(threadId, (t) => {
         if (t.order.includes(id)) {
           // Already open: go to it. A deliberate open keeps it.
@@ -252,6 +259,8 @@ export function FilesProvider({ children }: { children: React.ReactNode }) {
     },
     [patch],
   )
+
+  const openFile = useCallback((threadId: string, ref: FileRef, how: "preview" | "keep") => openTab(threadId, fileTabId(ref), how), [openTab])
 
   const selectTab = useCallback((threadId: string, tabId: string) => patch(threadId, (t) => (t.active === tabId ? t : { ...t, active: tabId })), [patch])
 
@@ -291,6 +300,7 @@ export function FilesProvider({ children }: { children: React.ReactNode }) {
   const tabsFor = useCallback((threadId: string) => tabs[threadId] ?? emptyTabs, [tabs])
   const setEditor = useCallback((id: string) => setEditorId(id), [])
   const setPanelOpen = useCallback((open: boolean) => setPanel((p) => ({ ...p, open })), [])
+  const setPanelView = useCallback((view: SidebarView) => setPanel((p) => ({ ...p, view })), [])
   const setPanelWidth = useCallback((width: number) => setPanel((p) => ({ ...p, width: Math.min(PANEL_MAX, Math.max(PANEL_MIN, Math.round(width))) })), [])
 
   const value = useMemo<FilesValue>(
@@ -299,9 +309,11 @@ export function FilesProvider({ children }: { children: React.ReactNode }) {
       setEditor,
       panel,
       setPanelOpen,
+      setPanelView,
       setPanelWidth,
       tabsFor,
       openFile,
+      openTab,
       selectTab,
       closeTabs,
       reorderTabs,
@@ -315,7 +327,7 @@ export function FilesProvider({ children }: { children: React.ReactNode }) {
       changes,
       loadChanges,
     }),
-    [editorId, setEditor, panel, setPanelOpen, setPanelWidth, tabsFor, openFile, selectTab, closeTabs, reorderTabs, keepTab, showConversation, patchTabs, folders, loadFolder, files, loadFile, changes, loadChanges],
+    [editorId, setEditor, panel, setPanelOpen, setPanelView, setPanelWidth, tabsFor, openFile, openTab, selectTab, closeTabs, reorderTabs, keepTab, showConversation, patchTabs, folders, loadFolder, files, loadFile, changes, loadChanges],
   )
 
   return <FilesContext.Provider value={value}>{children}</FilesContext.Provider>

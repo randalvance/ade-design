@@ -234,7 +234,7 @@ export const initialWorkspaces: Workspace[] = [
     name: "Infrastructure",
     icon: "cloud",
     color: "#f97316",
-    folders: ["~/dev/primepaw/infra"],
+    folders: ["~/dev/primepaw/infra", "~/dev/primepaw/runbooks"],
     instructions: "Terraform 1.12 + Terragrunt. Never apply to production; plans only. Staging changes need a CloudTrail check first.",
     skillIds: ["sk-review", "sk-docs"],
     mcpServerIds: ["mcp-aws", "mcp-github"],

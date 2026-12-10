@@ -5,6 +5,7 @@ import { AppSidebar } from "@/components/app-sidebar"
 import { Home } from "@/components/chat/home"
 import { ThreadView } from "@/components/thread/thread-view"
 import { FilesProvider } from "@/data/files-store"
+import { GitProvider } from "@/data/git-store"
 import { StoreProvider } from "@/data/store"
 import { getLastAppHash, isSettingsRoute, navigate, useRoute } from "@/lib/router"
 import { AgentsPage } from "@/pages/agents-page"
@@ -79,11 +80,13 @@ export default function App() {
       <TooltipProvider delayDuration={300}>
         <StoreProvider>
           <FilesProvider>
-            <SidebarProvider>
-              <AppSidebar />
-              <Workspace />
-            </SidebarProvider>
-            <Toasts />
+            <GitProvider>
+              <SidebarProvider>
+                <AppSidebar />
+                <Workspace />
+              </SidebarProvider>
+              <Toasts />
+            </GitProvider>
           </FilesProvider>
         </StoreProvider>
       </TooltipProvider>

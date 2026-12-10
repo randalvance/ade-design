@@ -1,4 +1,4 @@
-import { FolderTreeIcon, MessageSquareIcon } from "lucide-react"
+import { FileDiffIcon, MessageSquareIcon, PanelRightIcon } from "lucide-react"
 import { useEffect } from "react"
 import {
   AgentAvatar,
@@ -23,14 +23,17 @@ import { Composer } from "@/components/chat/composer"
 import { MessageList } from "@/components/chat/message-list"
 import { CONVERSATION, PANEL_DEFAULT, PANEL_MAX, PANEL_MIN, parseFileTab } from "@/data/files"
 import { useFiles } from "@/data/files-store"
+import { parseDiffTab } from "@/data/git"
+import { useGit } from "@/data/git-store"
 import { requestFor } from "@/data/inbox"
 import { useStore } from "@/data/store"
 import type { Thread } from "@/data/types"
 import { href } from "@/lib/router"
 import { useMediaQuery } from "@/lib/use-media-query"
 
+import { DiffTabView } from "./diff-tab-view"
 import { FileTabView } from "./file-tab-view"
-import { FilesPanel } from "./files-panel"
+import { ThreadSidebar } from "./thread-sidebar"
 import { useFileActions, useThreadFiles } from "./use-file-actions"
 
 const STRIP = "thread-tabs"
@@ -56,12 +59,14 @@ export function ThreadView() {
 }
 
 /**
- * A thread: its conversation and the files you have opened from it, as tabs in
- * one strip, with the Files panel docked on the right (a sheet on a narrow screen).
+ * A thread: its conversation and the files and diffs you have opened from it, as
+ * tabs in one strip, with the sidebar (Files and Git) docked on the right. On a
+ * narrow screen the sidebar is a sheet.
  */
 function ThreadScreen({ thread }: { thread: Thread }) {
   const { workspaces, agents, inbox } = useStore()
-  const { panel, setPanelOpen, setPanelWidth, tabsFor, selectTab, closeTabs, reorderTabs, keepTab, loadChanges } = useFiles()
+  const { panel, setPanelOpen, setPanelWidth, tabsFor, selectTab, closeTabs, reorderTabs, keepTab, loadChanges, changes } = useFiles()
+  const { unseen } = useGit()
   const files = useThreadFiles(thread)
   const actionsFor = useFileActions(thread.id)
   const wide = useMediaQuery("(min-width: 1024px)")
@@ -87,6 +92,10 @@ function ThreadScreen({ thread }: { thread: Thread }) {
     if (!wide) setPanelOpen(false)
   }, [wide, setPanelOpen])
 
+  // A pull request moved while the sidebar was shut: the button says so.
+  const news = unseen.includes(thread.id) && !panelOpen
+  const toggleLabel = `${panelOpen ? "Hide" : "Show"} sidebar${news ? ": a pull request has news" : ""}`
+
   const openFiles = tabs.order.flatMap((id) => {
     const ref = parseFileTab(id)
     return ref ? [{ id, ref, root: roots.find((r) => r.id === ref.rootId) }] : []
@@ -101,7 +110,28 @@ function ThreadScreen({ thread }: { thread: Thread }) {
     return twins.some((o) => short(o) === short(file)) ? long(file) : short(file)
   }
 
+  const openDiffs = tabs.order.flatMap((id) => {
+    const ref = parseDiffTab(id)
+    return ref ? [{ id, ...ref, root: roots.find((r) => r.id === ref.rootId) }] : []
+  })
+  /** What a diff tab compares, in a word or two, to tell it from the file's own tab and from its other diffs. */
+  const scopeWord = (scope: string) => (scope === "work" ? "uncommitted" : scope === "branch" ? "branch" : scope.slice(2))
+
   const stripTabs: TabStripTab[] = tabs.order.map((id) => {
+    const diff = openDiffs.find((o) => o.id === id)
+    if (diff) {
+      const name = nameOf(diff.path)
+      return {
+        id,
+        label: name,
+        icon: <FileDiffIcon aria-hidden />,
+        hint: scopeWord(diff.scope),
+        title: `Changes to ${[diff.root?.name ?? diff.rootId, diff.path].join("/")}`,
+        preview: tabs.preview === id,
+        indicator: tabs.activity.includes(id) ? "activity" : undefined,
+        indicatorLabel: "Changed since you looked",
+      }
+    }
     const file = openFiles.find((o) => o.id === id)
     if (!file) {
       return {
@@ -123,7 +153,7 @@ function ThreadScreen({ thread }: { thread: Thread }) {
       preview: tabs.preview === id,
       indicator: tabs.activity.includes(id) ? "activity" : undefined,
       indicatorLabel: "Changed since you looked",
-      actions: file.root ? actionsFor({ root: file.root, path: file.ref.path, kind: "file" }) : undefined,
+      actions: file.root ? actionsFor({ root: file.root, path: file.ref.path, kind: "file", changed: changes[file.root.diskId]?.some((c) => c.path === file.ref.path) }) : undefined,
     }
   })
 
@@ -164,17 +194,18 @@ function ThreadScreen({ thread }: { thread: Thread }) {
               <TooltipTrigger asChild>
                 <Button
                   variant="ghost"
-                  size="sm"
-                  aria-pressed={hasFiles ? panelOpen : undefined}
+                  size="icon-sm"
+                  aria-label={toggleLabel}
+                  aria-expanded={hasFiles ? panelOpen : undefined}
                   aria-disabled={!hasFiles || undefined}
                   onClick={() => hasFiles && setPanelOpen(!panel.open)}
-                  className="aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:bg-transparent aria-pressed:bg-accent aria-pressed:text-accent-foreground"
+                  className="relative aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:hover:bg-transparent aria-expanded:bg-accent aria-expanded:text-accent-foreground"
                 >
-                  <FolderTreeIcon data-icon="inline-start" />
-                  Files
+                  <PanelRightIcon aria-hidden />
+                  {news && <span aria-hidden data-slot="news-dot" className="absolute top-1 right-1 size-1.5 rounded-full bg-info" />}
                 </Button>
               </TooltipTrigger>
-              {!hasFiles && <TooltipContent>Triage hasn't picked a workspace yet</TooltipContent>}
+              <TooltipContent>{hasFiles ? toggleLabel : "Triage hasn't picked a workspace yet"}</TooltipContent>
             </Tooltip>
           </div>
         </div>
@@ -184,7 +215,7 @@ function ThreadScreen({ thread }: { thread: Thread }) {
         <div className="flex min-w-0 flex-1 flex-col">
           <TabStrip
             id={STRIP}
-            aria-label="Conversation and open files"
+            aria-label="Conversation, open files and diffs"
             tabs={stripTabs}
             value={tabs.active}
             onValueChange={(id) => selectTab(thread.id, id)}
@@ -210,13 +241,18 @@ function ThreadScreen({ thread }: { thread: Thread }) {
               <FileTabView threadId={thread.id} root={file.root} path={file.ref.path} />
             </TabStripPanel>
           ))}
+          {openDiffs.map((diff) => (
+            <TabStripPanel key={`${thread.id}:${diff.id}`} stripId={STRIP} tabId={diff.id} hidden={tabs.active !== diff.id} className="flex min-h-0 flex-1 flex-col">
+              <DiffTabView threadId={thread.id} root={diff.root} scope={diff.scope} path={diff.path} />
+            </TabStripPanel>
+          ))}
         </div>
 
         {wide && panelOpen && (
           <>
-            <ResizeHandle value={panel.width} min={PANEL_MIN} max={PANEL_MAX} defaultValue={PANEL_DEFAULT} onChange={setPanelWidth} panel="right" aria-label="Resize the Files panel" />
+            <ResizeHandle value={panel.width} min={PANEL_MIN} max={PANEL_MAX} defaultValue={PANEL_DEFAULT} onChange={setPanelWidth} panel="right" aria-label="Resize the sidebar" />
             <div className="flex shrink-0 flex-col" style={{ width: panel.width }}>
-              <FilesPanel key={thread.id} thread={thread} files={files} />
+              <ThreadSidebar thread={thread} files={files} />
             </div>
           </>
         )}
@@ -230,7 +266,7 @@ function ThreadScreen({ thread }: { thread: Thread }) {
             aria-describedby={undefined}
             className="gap-0 bg-sidebar p-0 text-sidebar-foreground data-[side=right]:w-full"
           >
-            <FilesPanel key={thread.id} thread={thread} files={files} sheet onPicked={() => setPanelOpen(false)} />
+            <ThreadSidebar thread={thread} files={files} sheet onPicked={() => setPanelOpen(false)} />
           </SheetContent>
         </Sheet>
       )}

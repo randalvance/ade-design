@@ -166,6 +166,11 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   }, [])
 
   /** Fake a streamed assistant message: parts appear one by one, text streams in chunks. */
+  const workspacesRef = useRef(workspaces.items)
+  useEffect(() => {
+    workspacesRef.current = workspaces.items
+  })
+
   const streamParts = useCallback(
     (threadId: string, parts: MessagePart[], onDone?: () => void, onTool?: (name: string) => void) => {
       const messageId = uid()
@@ -213,6 +218,16 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
               patchMessage((ps) =>
                 ps.map((p) => (p.type === "tool" && p.name === part.name && p.state === "input-available" ? part : p)),
               ),
+            )
+          }
+          // Work routed into a worktree gives the thread that worktree: its files and its Git view follow.
+          const branch = part.state === "output-available" && typeof part.input.worktree === "string" ? part.input.worktree : null
+          if (branch) {
+            schedule(0, () =>
+              updateThread(threadId, (th) => {
+                const folder = workspacesRef.current.find((w) => w.id === th.workspaceId)?.folders[0]
+                return th.worktree || !folder ? th : { ...th, worktree: { branch, folder, state: "active" } }
+              }),
             )
           }
           if (onTool) schedule(0, () => onTool(part.name))
